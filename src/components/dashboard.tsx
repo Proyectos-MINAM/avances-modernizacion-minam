@@ -61,6 +61,7 @@ import { driveFile, driveFolder, mesaFolders, treeFiles, diagnosisFiles, meeting
 import { Button, Card, Input, Select, Textarea, Pill } from './ui';
 
 function statusTone(st: string): 'success' | 'warning' | 'danger' | 'neutral' {
+  if (/por confirmar/i.test(st)) return 'warning';
   if (/cumplido|aprobada|aprobado|finalizado|entregado|realizada|activo|confirmado/i.test(st)) return 'success';
   if (/vencid|retraso|rojo|retrasado/i.test(st)) return 'danger';
   if (/pendiente|curso|revisi|elaboraci|validaci|programad|ámbar|convocatoria/i.test(st)) return 'warning';
@@ -173,7 +174,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
   // Filters
   const [search, setSearch] = useState('');
   const [cooperanteFilter, setCooperanteFilter] = useState('all');
-  const [dialogoFilter, setDialogoFilter] = useState<'todos' | 'realizados' | 'proximos'>('todos');
+  const [dialogoFilter, setDialogoFilter] = useState<'todos' | 'realizados' | 'proximos' | 'por-confirmar'>('todos');
   const [galleryEventId, setGalleryEventId] = useState<string | null>(null);
   const [mesaFilter, setMesaFilter] = useState('all');
   const [tipoSesionFilter, setTipoSesionFilter] = useState('all');
@@ -291,6 +292,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
     return espaciosDialogoReales.filter((e) => {
       if (dialogoFilter === 'realizados' && e.estado !== 'Realizado') return false;
       if (dialogoFilter === 'proximos' && e.estado !== 'Programado') return false;
+      if (dialogoFilter === 'por-confirmar' && e.estado !== 'Por confirmar') return false;
       if (!search.trim()) return true;
       const q = search.toLowerCase();
       return (
@@ -733,6 +735,12 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               </div>
 
               <MilestoneTimeline milestones={filteredHitos} />
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                Estado de hitos actualizado con instrucciones de SG al 22/11/2026. La validación IDP del 27/11
+                sigue sin acta que confirme su ejecución; el cronograma v3 del 25/11 propone una ventana
+                diferente (11–17/12).
+                {' '}<a href="https://drive.google.com/file/d/1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP/view" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar cronograma v3</a>
+              </p>
             </>
           )}
 
@@ -1197,14 +1205,14 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
             <>
               <Heading
                 title="Cuadro de Correspondencia entre Cooperantes y Mesas"
-                subtitle="Correspondencia por mesa y organismo, actualizada con el documento de integrantes, cooperantes y estado recibido el 21/11/2026"
+                subtitle="Correspondencia por mesa y organismo; seguimiento de reuniones complementado con la agenda del 27/11/2026"
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Mesas Asistidas" value="11 mesas" detail="100% con cooperante" icon={TableProperties} color="green" />
                 <Kpi title="Organismos Cooperantes" value="5 organismos" detail="BM, BID, UE, GIZ, SERVIR" icon={Handshake} color="blue" />
                 <Kpi title="Vínculos de Cooperación" value={correspondenciaCooperantesMesas.length} detail="Incluye apoyos múltiples en mesas 7 y 11" icon={Users} color="green" />
-                <Kpi title="Corte Documental" value="20/11/2026" detail="Últimos avances consignados" icon={CalendarDays} color="gold" />
+                <Kpi title="Corte Documental" value="27/11/2026" detail="Últimos avances corroborados en agenda" icon={CalendarDays} color="gold" />
               </div>
 
               {/* Filtro */}
@@ -1238,7 +1246,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               <Card className="overflow-hidden">
                 <div className="border-b border-border px-6 py-4">
                   <h2 className="text-sm font-bold text-ink">Matriz de Asignación y Acompañamiento Técnico Internacional</h2>
-                  <p className="mt-1 text-xs text-muted">Fuente: «Mesas de trabajo: integrantes, cooperantes y estado» (archivo recibido el 21/11/2026, con registros hasta el 20/11). Las Mesas 7 y 11 tienen dos organismos; el apoyo metodológico de GIZ a la Mesa 5 no se presenta como reasignación formal.</p>
+                  <p className="mt-1 text-xs text-muted">Fuentes: «Mesas de trabajo: integrantes, cooperantes y estado» (21/11) y agenda del 27/11 para las reuniones BM de mesas 1, 4 y 6. Las Mesas 7 y 11 tienen dos organismos; el apoyo metodológico de GIZ a la Mesa 5 no implica una reasignación formal.</p>
                 </div>
                 <Table headers={['Mesa', 'Eje Temático', 'Líder MINAM', 'Organismo Cooperante', 'Profesional Responsable', 'Alcance del Apoyo Técnico', 'Últimos Avances']}>
                   {filteredCorrespondencia.map((c) => (
@@ -1337,11 +1345,17 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Reuniones Registradas" value={reunionesCooperantesReales.length} detail="Sesiones técnicas y bilaterales" icon={CalendarCheck} color="green" />
+                <Kpi title="Reuniones Registradas" value={reunionesCooperantesReales.length} detail="Realizadas y programadas identificadas" icon={CalendarCheck} color="green" />
                 <Kpi title="Institutos Articulados" value="4 IPIs" detail="SENAMHI, IIAP, INAIGEM, IGP" icon={Building2} color="blue" />
-                <Kpi title="Organismos en Mesa" value="5 entidades" detail="BM, BID, UE, GIZ, SERVIR" icon={Handshake} color="green" />
-                <Kpi title="Corte Documental" value="20/11/2026" detail="Último avance consignado" icon={CalendarDays} color="gold" />
+                <Kpi title="Reuniones Realizadas" value={reunionesCooperantesReales.filter(r => r.estado === 'Realizada').length} detail="Según registros disponibles" icon={Handshake} color="green" />
+                <Kpi title="Corte Documental" value="27/11/2026" detail="Agenda y programación de eventos" icon={CalendarDays} color="gold" />
               </div>
+              <p className="mb-5 text-xs leading-relaxed text-muted">
+                La agenda del 27/11 documenta reuniones del Banco Mundial el 25 y 27 de noviembre y
+                otras reuniones programadas con la Unión Europea y el Banco Mundial para diciembre.
+                No se presume su ejecución por el transcurso de la fecha.
+                {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Ver agenda de respaldo</a>
+              </p>
 
               {/* Filtro */}
               <Card className="mb-6 p-4">
@@ -1409,14 +1423,14 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
             <>
               <Heading
                 title="Espacios de Diálogo Multiactor"
-                subtitle="Agenda y resultados del 17 de noviembre al 11 de diciembre de 2026 · Facilitación por GIZ"
+                subtitle="Resultados y programación del 17 de noviembre al 15 de diciembre de 2026 · Facilitación por GIZ"
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19 y 20 de noviembre" icon={MessagesSquare} color="green" />
-                <Kpi title="Próximos Encuentros" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="23 de noviembre al 11 de diciembre" icon={CalendarDays} color="blue" />
-                <Kpi title="Asistentes Reportados" value="55" detail="41 jóvenes y 14 de sociedad civil" icon={Users} color="green" />
-                <Kpi title="Facilitación" value="GIZ" detail="OGASA coordina grupos indígenas" icon={Handshake} color="gold" />
+                <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23 y 24 de noviembre" icon={MessagesSquare} color="green" />
+                <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="4, 14 y 15 de diciembre" icon={CalendarDays} color="blue" />
+                <Kpi title="Por Confirmar" value={espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length} detail="Fechas o realización sin confirmar" icon={Handshake} color="gold" />
+                <Kpi title="Asistentes Reportados" value="55" detail="Solo jornadas del 17 al 20/11" icon={Users} color="green" />
               </div>
 
               <Card className="mb-5 p-4">
@@ -1425,7 +1439,8 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                     {([
                       ['todos', 'Todos', espaciosDialogoReales.length],
                       ['realizados', 'Realizados', espaciosDialogoReales.filter(e => e.estado === 'Realizado').length],
-                      ['proximos', 'Próximos', espaciosDialogoReales.filter(e => e.estado === 'Programado').length],
+                      ['proximos', 'Programados', espaciosDialogoReales.filter(e => e.estado === 'Programado').length],
+                      ['por-confirmar', 'Por confirmar', espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length],
                     ] as const).map(([value, label, count]) => (
                       <button type="button" key={value} aria-pressed={dialogoFilter === value}
                         onClick={() => setDialogoFilter(value)}
@@ -1441,9 +1456,11 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                   </div>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-muted">
-                  Fuente: Ayuda Memoria del 23 de noviembre de 2026, sección «Etapa participativa externa».
+                  Fuentes: Ayuda Memoria del 23/11, programación del 25/11 y agenda institucional
+                  actualizada el 27/11. Las sesiones del 23 y 24/11 constan como realizadas en esta última.
                   Los 14 asistentes de sociedad civil corresponden al total conjunto del 19 y 20 de noviembre.
-                  Los espacios futuros se muestran como programados, no como realizados.
+                  «Por confirmar» indica fecha no ratificada o ejecución no acreditada; no significa cancelación.
+                  {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar agenda del 27/11</a>
                 </p>
               </Card>
 

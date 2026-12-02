@@ -77,7 +77,7 @@ export interface ReunionCooperanteReal {
   tema: string;
   acuerdos: string;
   participantesMINAM: string;
-  estado: 'Realizada' | 'Confirmada / Programada';
+  estado: 'Realizada' | 'Programada' | 'Confirmada / Programada';
   documentoRef?: string;
 }
 
@@ -87,7 +87,7 @@ export interface EspacioDialogoReal {
   fecha: string;
   objetivo: string;
   facilitacion: string;
-  estado: 'Realizado' | 'Programado';
+  estado: 'Realizado' | 'Programado' | 'Por confirmar';
   participantes: string;
   modalidad: string;
 }
@@ -326,7 +326,7 @@ export const mesasReales: MesaTrabajoReal[] = [
       'DGCCD: Huaranca Rosales',
     ],
     cooperante: 'Banco Mundial',
-    estadoTrabajo: 'Banco Mundial: reunión técnica el 29/10; árboles y diagnósticos compartidos el 06/11. El 19/11 se acordaron ámbitos de aporte y plazos de entrega con los expertos del BM.',
+    estadoTrabajo: 'Banco Mundial: reunión técnica el 29/10; árboles y diagnósticos compartidos el 06/11. El 19/11 se acordaron aportes y plazos; seguimiento técnico de la Mesa 1 realizado el 25/11 (agenda del 27/11).',
     arbolAprobado: true,
     diagnosticoPreliminar: true,
     imagenArbol: '/minam-docs/arbol-mesa-1.png',
@@ -379,7 +379,7 @@ export const mesasReales: MesaTrabajoReal[] = [
       'OGPP: Sicchar Rondinelli',
     ],
     cooperante: 'Banco Mundial',
-    estadoTrabajo: 'Árbol y acta de diagnóstico preliminar aprobados. Profesional responsable del Banco Mundial: Eun Joo Allison Yi (Especialista Senior en Medio Ambiente).',
+    estadoTrabajo: 'Árbol y acta de diagnóstico preliminar aprobados. Banco Mundial: Eun Joo Allison Yi y reunión de seguimiento técnico de la Mesa 4 el 25/11 (agenda del 27/11).',
     arbolAprobado: true,
     diagnosticoPreliminar: true,
     imagenActa: '/minam-docs/acta-mesa-4.png',
@@ -411,7 +411,7 @@ export const mesasReales: MesaTrabajoReal[] = [
       'DGECIA: Álvarez Ramos',
     ],
     cooperante: 'Banco Mundial',
-    estadoTrabajo: 'Banco Mundial: acompañamiento de Nagaraja Rao Harshadeep; reunión el 29/10, remisión de árboles y diagnósticos el 06/11 y coordinación de aportes y plazos el 19/11.',
+    estadoTrabajo: 'Banco Mundial: acompañamiento de Nagaraja Rao Harshadeep; reunión del 29/10, remisión de diagnósticos el 06/11, coordinación de aportes el 19/11 y seguimiento técnico de la Mesa 6 realizado el 27/11 (agenda del 27/11).',
     arbolAprobado: true,
     diagnosticoPreliminar: true,
   },
@@ -708,7 +708,7 @@ export const correspondenciaCooperantesMesas: CorrespondenciaCooperanteMesa[] = 
     profesionalResponsable: 'Samuel Garoni (Especialista Senior en Gobernanza)',
     contacto: 'sgaroni@worldbankgroup.org',
     alcanceApoyo: 'Asistencia técnica en reformas de administración pública, descentralización, gobernanza multinivel y rectoría de sistemas funcionales.',
-    ultimosAvances: '29/10: reunión con OGPP, SG y OGCAI. 06/11: árboles y diagnósticos compartidos. 19/11: acordados ámbitos de aporte y plazos con expertos del BM.',
+    ultimosAvances: '29/10: reunión con OGPP, SG y OGCAI. 06/11: árboles y diagnósticos compartidos. 19/11: acordados aportes y plazos. 25/11: reunión bilateral de seguimiento técnico con Banco Mundial (registro de agenda).',
   },
   {
     mesaId: 2,
@@ -738,7 +738,7 @@ export const correspondenciaCooperantesMesas: CorrespondenciaCooperanteMesa[] = 
     profesionalResponsable: 'Eun Joo Allison Yi (Especialista Senior en Medio Ambiente)',
     contacto: 'eyi@worldbankgroup.org',
     alcanceApoyo: 'Acompañamiento técnico del Banco Mundial a la Mesa 4 sobre cierre de brechas sectoriales.',
-    ultimosAvances: '29/10: reunión con el BM. 06/11: árboles y diagnósticos compartidos. 19/11: acordados aportes y plazos con expertos del BM.',
+    ultimosAvances: '29/10: reunión con el BM. 06/11: árboles y diagnósticos compartidos. 19/11: acordados aportes y plazos. 25/11: reunión bilateral de seguimiento técnico con Banco Mundial (registro de agenda).',
   },
   {
     mesaId: 5,
@@ -758,7 +758,7 @@ export const correspondenciaCooperantesMesas: CorrespondenciaCooperanteMesa[] = 
     profesionalResponsable: 'Nagaraja Rao Harshadeep (Especialista Líder en IA y Tecnologías Digitales)',
     contacto: 'harsh@worldbankgroup.org',
     alcanceApoyo: 'Acompañamiento del especialista del Banco Mundial en tecnologías digitales, datos y gestión ambiental.',
-    ultimosAvances: '29/10: reunión técnica BM. 06/11: árboles y diagnósticos compartidos. 19/11: acordados ámbitos de aporte y plazos.',
+    ultimosAvances: '29/10: reunión técnica BM. 06/11: árboles y diagnósticos compartidos. 19/11: acordados aportes y plazos. 27/11: reunión de seguimiento técnico con Banco Mundial (registro de agenda).',
   },
   {
     mesaId: 7,
@@ -1145,14 +1145,101 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     participantesMINAM: 'OPM e integrantes de las mesas; GIZ',
     estado: 'Realizada',
   },
+  // Agenda_Reforma_Sector_Ambiental, actualización del 27/11/2026 a las 15:53.
+  // La agenda acredita celebración y horario, NO acuerdos ni asistentes nominales.
+  {
+    id: 'RC-18',
+    fecha: '2026-11-25',
+    organismo: 'Banco Mundial',
+    tipo: 'Mesa Técnica',
+    tema: 'Seguimiento técnico MINAM – Banco Mundial, Mesa 1 (15:00–16:00, Microsoft Teams).',
+    acuerdos: 'Reunión registrada como realizada en la agenda del 27/11. No constan acuerdos o compromisos específicos.',
+    participantesMINAM: 'Mesa 1; participantes individuales no detallados en la agenda.',
+    estado: 'Realizada',
+  },
+  {
+    id: 'RC-19',
+    fecha: '2026-11-25',
+    organismo: 'Banco Mundial',
+    tipo: 'Mesa Técnica',
+    tema: 'Seguimiento técnico MINAM – Banco Mundial, Mesa 4 (15:00–16:00, Microsoft Teams).',
+    acuerdos: 'Reunión registrada como realizada en la agenda del 27/11. No constan acuerdos o compromisos específicos.',
+    participantesMINAM: 'Mesa 4; participantes individuales no detallados en la agenda.',
+    estado: 'Realizada',
+  },
+  {
+    id: 'RC-20',
+    fecha: '2026-11-27',
+    organismo: 'Banco Mundial',
+    tipo: 'Mesa Técnica',
+    tema: 'Seguimiento técnico MINAM – Banco Mundial, Mesa 6 (11:00–12:00, Microsoft Teams).',
+    acuerdos: 'Reunión registrada como realizada en la agenda del 27/11. No constan acuerdos o compromisos específicos.',
+    participantesMINAM: 'Mesa 6; participantes individuales no detallados en la agenda.',
+    estado: 'Realizada',
+  },
+  // Eventos programados en la agenda del 27/11; se requiere acta o confirmación
+  // posterior para cambiar su estado a «Realizada».
+  {
+    id: 'RC-21',
+    fecha: '2026-12-01',
+    organismo: 'Unión Europea',
+    tipo: 'Mesa Técnica',
+    tema: 'Mesa 9: reunión de experto UE con SG y GA (15:00–16:00, virtual).',
+    acuerdos: 'Programada según agenda del 27/11; realización y acuerdos pendientes de verificación.',
+    participantesMINAM: 'SG y GA según agenda; no se detalla nómina.',
+    estado: 'Programada',
+  },
+  {
+    id: 'RC-22',
+    fecha: '2026-12-02',
+    organismo: 'Unión Europea',
+    tipo: 'Mesa Técnica',
+    tema: 'Mesa 3: revisión preliminar de alternativas de reforma con equipo UE (16:00–17:30, Sala SG).',
+    acuerdos: 'Programada según agenda del 27/11; realización y acuerdos pendientes de verificación.',
+    participantesMINAM: 'Mesa 3; no se detalla nómina.',
+    estado: 'Programada',
+  },
+  {
+    id: 'RC-23',
+    fecha: '2026-12-04',
+    organismo: 'Unión Europea',
+    tipo: 'Mesa Técnica',
+    tema: 'Mesa 9: reunión con cooperante UE y SM (15:00–16:00, despacho ministerial).',
+    acuerdos: 'Programada según agenda del 27/11; acuerdos aún no disponibles.',
+    participantesMINAM: 'SM según agenda; no se detalla nómina.',
+    estado: 'Programada',
+  },
+  {
+    id: 'RC-24',
+    fecha: '2026-12-04',
+    organismo: 'Unión Europea',
+    tipo: 'Mesa Técnica',
+    tema: 'Mesa 3: reunión con cooperante UE y SM (16:00–17:00, despacho ministerial).',
+    acuerdos: 'Programada según agenda del 27/11; acuerdos aún no disponibles.',
+    participantesMINAM: 'SM según agenda; no se detalla nómina.',
+    estado: 'Programada',
+  },
+  {
+    id: 'RC-25',
+    fecha: '2026-12-07',
+    organismo: 'Banco Mundial',
+    tipo: 'Mesa Técnica',
+    tema: 'Reunión Banco Mundial con SM (15:00–16:00; lugar por confirmar).',
+    acuerdos: 'Programada según agenda del 27/11; no se consignan acuerdos.',
+    participantesMINAM: 'SM según agenda; no se detalla nómina.',
+    estado: 'Programada',
+  },
 ];
 
 // -------------------------------------------------------------
-// 8. ESPACIOS DE DIÁLOGO CIUDADANO (Ayuda Memoria, 23/11/2026, págs. 4-5)
-// El documento confirma 2 sesiones juveniles y jornadas ONG el 19 y 20/11.
+// 8. ESPACIOS DE DIÁLOGO CIUDADANO
+// Fuente inicial: Ayuda Memoria 23/11; actualizada con agenda institucional
+// fechada 27/11/2026 a las 15:53 h y «Reuniones programadas» del 25/11.
+// La agenda confirma como realizadas las sesiones del 23 y 24/11.
 // Los 14 representantes ONG corresponden al conjunto de ambos días: no
 // atribuir 14 participantes a cada jornada ni sumar esa cifra dos veces.
-// Los futuros encuentros se mantienen programados, sin anticipar su ejecución.
+// Actividades con fecha pasada o no ratificadas en la agenda reciente quedan
+// «Por confirmar» y NO se contabilizan como realizadas.
 // -------------------------------------------------------------
 export const espaciosDialogoReales: EspacioDialogoReal[] = [
   {
@@ -1199,71 +1286,91 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     id: 'ED-05',
     grupoActor: 'Equipos de trabajo con trayectoria en el sector ambiental',
     fecha: '2026-11-23',
-    objetivo: 'Espacio de diálogo previsto con equipos de trabajo con trayectoria en el sector ambiental.',
+    objetivo: 'Encuentro realizado con especialistas del sector el 23/11 de 16:30 a 18:00 en Sala Coworking, según agenda del 27/11.',
     facilitacion: 'GIZ',
-    estado: 'Programado',
-    participantes: 'Sin cifra de asistentes consignada en la Ayuda Memoria.',
-    modalidad: 'No especificada',
+    estado: 'Realizado',
+    participantes: 'Sin cifra de asistentes consignada en la agenda institucional.',
+    modalidad: 'Presencial (Sala Coworking)',
   },
   {
     id: 'ED-06',
     grupoActor: 'Academia, centros de investigación y colegios profesionales',
     fecha: '2026-11-24',
-    objetivo: 'Espacio de diálogo previsto con academia, centros de investigación y colegios profesionales.',
+    objetivo: 'Encuentro con la academia realizado el 24/11 de 16:00 a 18:00 en el Auditorio SENAMHI, según agenda del 27/11.',
     facilitacion: 'GIZ',
-    estado: 'Programado',
-    participantes: 'Sin cifra de asistentes consignada en la Ayuda Memoria.',
-    modalidad: 'No especificada',
+    estado: 'Realizado',
+    participantes: 'Sin cifra de asistentes consignada en la agenda institucional.',
+    modalidad: 'Presencial (Auditorio SENAMHI)',
   },
   {
     id: 'ED-07',
     grupoActor: 'Actores del Poder Ejecutivo',
     fecha: '2026-11-30',
-    objetivo: 'Espacio de diálogo previsto con actores del Poder Ejecutivo.',
+    objetivo: 'Programado para el 30/11 de 15:00 a 16:30 en Auditorio SENAMHI (agenda del 27/11). Se requiere confirmación de ejecución.',
     facilitacion: 'GIZ',
-    estado: 'Programado',
-    participantes: 'Sin cifra de asistentes consignada en la Ayuda Memoria.',
-    modalidad: 'No especificada',
+    estado: 'Por confirmar',
+    participantes: 'La agenda del 27/11 no aporta lista de asistentes ni confirma realización.',
+    modalidad: 'Presencial (Auditorio SENAMHI)',
   },
   {
     id: 'ED-08',
     grupoActor: 'Pueblos indígenas u originarios — Grupo 01',
     fecha: '2026-12-02',
-    objetivo: 'Primer espacio de diálogo previsto con representantes de pueblos indígenas u originarios.',
+    objetivo: 'Encuentro del grupo 01 mencionado para el 02/12 en la Ayuda Memoria del 23/11. No aparece en la agenda actualizada el 27/11: fecha y realización por confirmar.',
     facilitacion: 'GIZ (facilitación) / OGASA (coordinación)',
-    estado: 'Programado',
-    participantes: 'Coordinado con la Oficina General de Asuntos Socioambientales (OGASA). Sin cifra de asistentes consignada.',
+    estado: 'Por confirmar',
+    participantes: 'Programación preliminar del 23/11; falta confirmación de OGASA y relación de asistentes.',
     modalidad: 'Virtual',
   },
   {
     id: 'ED-09',
     grupoActor: 'Pueblos indígenas u originarios — Grupo 02',
     fecha: '2026-12-04',
-    objetivo: 'Segundo espacio de diálogo previsto con representantes de pueblos indígenas u originarios.',
+    objetivo: 'Sesión del grupo 02 prevista en la agenda del 27/11 de 11:00 a 13:00, Sala GIZ (piso 16).',
     facilitacion: 'GIZ (facilitación) / OGASA (coordinación)',
     estado: 'Programado',
-    participantes: 'Coordinado con OGASA. Sin cifra de asistentes consignada.',
-    modalidad: 'No especificada',
+    participantes: 'Coordinación con OGASA; sin cifra de asistentes consignada.',
+    modalidad: 'Presencial (Sala GIZ, piso 16)',
   },
   {
     id: 'ED-10',
     grupoActor: 'Pueblos indígenas u originarios — Grupo 03',
     fecha: '2026-12-07',
-    objetivo: 'Tercer espacio de diálogo previsto con representantes de pueblos indígenas u originarios.',
+    objetivo: 'Encuentro del grupo 03 previsto para el 07/12 en la Ayuda Memoria del 23/11. No consta en la agenda del 27/11: fecha por confirmar.',
     facilitacion: 'GIZ (facilitación) / OGASA (coordinación)',
-    estado: 'Programado',
-    participantes: 'Coordinado con OGASA. Sin cifra de asistentes consignada.',
+    estado: 'Por confirmar',
+    participantes: 'Programación preliminar del 23/11; pendiente de ratificación por OGASA.',
     modalidad: 'No especificada',
   },
   {
     id: 'ED-11',
-    grupoActor: 'Gremios',
+    grupoActor: 'Pueblos indígenas u originarios — sesión virtual adicional',
     fecha: '2026-12-11',
-    objetivo: 'Espacio de diálogo previsto con gremios.',
-    facilitacion: 'GIZ',
+    objetivo: 'La programación del 25/11 menciona una sesión virtual de pueblos indígenas para el 11/12, no incluida en la agenda del 27/11. Vigencia por confirmar.',
+    facilitacion: 'GIZ / OGASA (coordinación por confirmar)',
+    estado: 'Por confirmar',
+    participantes: 'Sin cifras de asistentes; requiere ratificación con OGASA.',
+    modalidad: 'Virtual (según programación del 25/11)',
+  },
+  {
+    id: 'ED-12',
+    grupoActor: 'Actores del Poder Ejecutivo — segunda convocatoria',
+    fecha: '2026-12-14',
+    objetivo: 'Encuentro adicional con actores del Ejecutivo, previsto en la agenda del 27/11 de 11:00 a 12:00. Lugar por confirmar.',
+    facilitacion: 'GIZ (según programación general)',
     estado: 'Programado',
-    participantes: 'Sin cifra de asistentes consignada en la Ayuda Memoria.',
-    modalidad: 'No especificada',
+    participantes: 'Participantes y lugar pendientes de confirmación.',
+    modalidad: 'Por definir',
+  },
+  {
+    id: 'ED-13',
+    grupoActor: 'Gremios — desayuno empresarial',
+    fecha: '2026-12-15',
+    objetivo: 'Espacio con gremios previsto el 15/12 de 08:00 a 10:00 en la Embajada de Canadá, según agenda del 27/11. Sustituye fecha del 11/12 indicada en la programación anterior.',
+    facilitacion: 'GIZ (según programación general)',
+    estado: 'Programado',
+    participantes: 'Asistentes aún no reportados.',
+    modalidad: 'Presencial (Embajada de Canadá)',
   },
 ];
 
