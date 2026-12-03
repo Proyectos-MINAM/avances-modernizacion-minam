@@ -56,6 +56,7 @@ import MilestoneTimeline from './milestone-timeline';
 import GovernanceLibrary from './governance-library';
 import DialogueGallery from './dialogue-gallery';
 import { photosForDialogue } from '@/data/dialogue-photos';
+import { participacionDialogos } from '@/data/dialogue-participation';
 import { sourcesForMesa, sourcesForTree } from '@/data/evidence';
 import { driveFile, driveFolder, mesaFolders, treeFiles, diagnosisFiles, meetingCounts, diagnosisDates, diagnosisCooperation, diagnosisProblems } from '@/data/documentary';
 import { Button, Card, Input, Select, Textarea, Pill } from './ui';
@@ -299,6 +300,10 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
         e.grupoActor.toLowerCase().includes(q) ||
         e.objetivo.toLowerCase().includes(q) ||
         e.participantes.toLowerCase().includes(q) ||
+        e.facilitacion.toLowerCase().includes(q) ||
+        (e.lugar ?? '').toLowerCase().includes(q) ||
+        (participacionDialogos[e.id]?.invitados ?? '').toLowerCase().includes(q) ||
+        (participacionDialogos[e.id]?.asistentes ?? '').toLowerCase().includes(q) ||
         e.fecha.includes(q)
       );
     });
@@ -1427,10 +1432,10 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23 y 24 de noviembre" icon={MessagesSquare} color="green" />
+                <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23, 24 y 30 de noviembre" icon={MessagesSquare} color="green" />
                 <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="4, 14 y 15 de diciembre" icon={CalendarDays} color="blue" />
                 <Kpi title="Por Confirmar" value={espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length} detail="Fechas o realización sin confirmar" icon={Handshake} color="gold" />
-                <Kpi title="Asistentes Reportados" value="55" detail="Solo jornadas del 17 al 20/11" icon={Users} color="green" />
+                <Kpi title="Participaciones Reportadas" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').reduce((total, e) => total + (e.asistentesReportados ?? 0), 0)} detail="Suma por sesión; no personas únicas" icon={Users} color="green" />
               </div>
 
               <Card className="mb-5 p-4">
@@ -1456,9 +1461,11 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                   </div>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-muted">
-                  Fuentes: Ayuda Memoria del 23/11, programación del 25/11 y agenda institucional
-                  actualizada el 27/11. Las sesiones del 23 y 24/11 constan como realizadas en esta última.
-                  Los 14 asistentes de sociedad civil corresponden al total conjunto del 19 y 20 de noviembre.
+                  Fuentes: Ayuda Memoria del 23/11, agenda institucional del 27/11 y documentos
+                  «Espacios de diálogo realizados» e «Invitados y asistentes» recibidos el 02/12.
+                  Se confirman siete encuentros, incluido el del 30/11. Los dos bloques de ONG registran
+                  5 y 9 asistentes en el consolidado. Hay dos diferencias entre consolidado y nómina
+                  (juventudes virtuales y primer bloque ONG), detalladas en cada ficha.
                   «Por confirmar» indica fecha no ratificada o ejecución no acreditada; no significa cancelación.
                   {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar agenda del 27/11</a>
                 </p>
@@ -1475,7 +1482,44 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                         <div className="record-side"><Pill tone={statusTone(e.estado)}>{e.estado}</Pill><span className="record-label mt-2">Facilitación</span><span>{e.facilitacion}</span></div>
                         <span className="record-action">Ver detalle <ChevronDown size={16}/></span>
                       </summary>
-                      <div className="record-expanded"><p className="record-label mb-1">Participantes y coordinación</p><p className="text-sm leading-relaxed">{e.participantes}</p><p className="mt-3 record-label">Descripción del espacio</p><p className="text-sm leading-relaxed">{e.objetivo}</p></div>
+                      <div className="record-expanded">
+                        {e.asistentesReportados !== undefined && (
+                          <div className="mb-3 flex flex-wrap gap-3 rounded-md border border-[#d4e7da] bg-[#f2faf4] px-4 py-3">
+                            <div><p className="record-label mb-1">Asistentes reportados</p><strong className="text-lg text-pine">{e.asistentesReportados}</strong></div>
+                            <div><p className="record-label mb-1">Hora de inicio</p><strong className="text-sm text-ink">{e.horario}</strong></div>
+                            <div><p className="record-label mb-1">Lugar</p><strong className="text-sm text-ink">{e.lugar}</strong></div>
+                          </div>
+                        )}
+                        <p className="record-label mb-1">Participación y coordinación</p>
+                        <p className="text-sm leading-relaxed">{e.participantes}</p>
+                        <p className="mt-3 record-label">Descripción del espacio</p>
+                        <p className="text-sm leading-relaxed">{e.objetivo}</p>
+                        {participacionDialogos[e.id] && (
+                          <details className="mt-4 rounded-md border border-[#d8e5de] bg-[#fbfdfb] p-3">
+                            <summary className="cursor-pointer select-none text-sm font-semibold text-pine">
+                              Invitados y asistentes — representación institucional
+                            </summary>
+                            <div className="mt-3 space-y-3">
+                              <div>
+                                <p className="record-label mb-1">Organizaciones invitadas (selección)</p>
+                                <p className="text-sm leading-relaxed text-ink">{participacionDialogos[e.id].invitados}</p>
+                              </div>
+                              <div>
+                                <p className="record-label mb-1">Organizaciones representadas por asistentes</p>
+                                <p className="text-sm leading-relaxed text-ink">{participacionDialogos[e.id].asistentes}</p>
+                              </div>
+                              {participacionDialogos[e.id].nota && (
+                                <p className="rounded-md border border-[#ead9ad] bg-[#fffbef] px-3 py-2 text-xs leading-relaxed text-[#735723]">{participacionDialogos[e.id].nota}</p>
+                              )}
+                              <p className="text-xs leading-relaxed text-muted">
+                                Las listas nominales completas se mantienen fuera de esta plataforma pública,
+                                pendientes de autorización para su publicación. Los nombres de organizaciones
+                                invitadas no deben interpretarse como asistencia confirmada.
+                              </p>
+                            </div>
+                          </details>
+                        )}
+                      </div>
                     </details>
                     <div className="dialogue-gallery-actions">
                       <button

@@ -1,5 +1,44 @@
 # Auditoría documental y actualización del tablero MINAM
 
+## Adenda: actualización con consolidado y nóminas de diálogo (02/12/2026)
+
+Se contrastaron los documentos adjuntos a la conversación
+**«Espacios_de_dialogo_realizados.docx»** y
+**«ESPACIOS DE DIÁLOGOS INVITADOS Y ASISTENTES.docx»**.
+Por tratarse de una web pública sin autenticación de visitantes, sus nóminas
+individuales **no se copiaron al repositorio ni se publicaron**: la plataforma
+contiene cifras, horarios, lugares, facilitadores y organizaciones
+documentadas, con un desglose no nominal de invitados y asistentes.
+
+| Fecha | Grupo | Consolidado | Filas nominales | Facilitación | Lugar |
+|---|---|---:|---:|---|---|
+| 17/11 | Juventudes presencial | 22 | 22 | Zorobabel Cancino (GIZ) | Coworking |
+| 17/11 | Juventudes virtual | 20 | 19 | Zorobabel Cancino (GIZ) | Meet |
+| 19/11 | ONG y sociedad civil, bloque 1 | 5 | 6 | Zorobabel Cancino (GIZ) | SUM 101 |
+| 20/11 | ONG y sociedad civil, bloque 2 | 9 | 9 | Zorobabel Cancino (GIZ) | SUM 101 |
+| 23/11 | Especialistas del sector | 8 | 8 | Zorobabel Cancino (GIZ) | Coworking |
+| 24/11 | Academia y colegios profesionales | 6 | 6 | José Carlos Rodríguez (GIZ) | Auditorio SENAMHI |
+| 30/11 | Gobernanza ambiental | 19 | 19 (una entrada ocupa dos párrafos) | Zorobabel Cancino (GIZ) | Auditorio SENAMHI |
+
+**Total: 7 sesiones, 89 participaciones según el consolidado**, no 89
+personas necesariamente distintas.
+
+**Discrepancias:** el consolidado consigna 20 jóvenes virtuales pero la nómina
+enumera 19 nombres; y consigna 5 asistentes para ONG bloque 1 pero la nómina
+enumera 6. No se corrigieron silenciosamente las cifras: se muestran las
+del consolidado, con advertencia visible de la discrepancia en cada ficha.
+**Se requiere conciliación por el área responsable.**
+
+Queda acreditada la realización del espacio del 30/11 (19 participaciones).
+El grupo de la plataforma fue renombrado a «Actores de la gobernanza ambiental»
+según el título del consolidado, en lugar de la denominación previa del
+Ejecutivo. La segunda convocatoria del Ejecutivo del 14/12 permanece programada.
+
+**Pendiente adicional de acceso público:** validar si corresponde mostrar
+los nombres individuales de asistentes e invitados, así como la forma de
+acceso restringido a esos registros. Los documentos completos siguen
+disponibles únicamente en la fuente aportada por el usuario.
+
 **Fecha de revisión:** 02/12/2026 (Lima). **Corte de la fuente operativa más reciente inspeccionada:** 27/11/2026, 15:53 h. **Importante:** esta fecha de corte no significa que todo lo programado entre el 28/11 y el 02/12 se haya ejecutado.
 
 ## Fuentes documentales inspeccionadas
@@ -29,10 +68,11 @@
 
 - [ ] **Acta o confirmación de la IDP / validación de medidas del 27/11**. Existe divergencia con la ventana 11–17/12 del cronograma v3; no se modificó arbitrariamente el hito pedido por SG.
 - [ ] **Resultado de la presentación de alternativas del 30/11 (17:00–19:00)**: prevista en la agenda del 27/11; no se acreditó ejecución ni consecuencias sobre hitos.
-- [ ] **Realización del diálogo Ejecutivo del 30/11** y registro de asistentes/acta/fotos.
+- [x] **Realización del diálogo de gobernanza ambiental del 30/11**: confirmada con el consolidado recibido el 02/12. Registro de 19 asistentes. Fotografías no incluidas en la carpeta Fotos_ED revisada; no se publican nombres completos sin validación.
 - [ ] **Confirmación/reprogramación de espacios con pueblos indígenas**: sesiones del 02/12, 07/12 y la convocatoria virtual del 11/12 frente a la programación del grupo 02 para el 04/12. Se requiere ratificación de OGASA.
 - [ ] **Realización de reuniones UE 01/12 y 02/12**, y futuras del 04/12, y BM 07/12; conseguir actas, acuerdos y participantes reales.
-- [ ] **Asistentes oficiales de los encuentros del 23 y 24/11**. La agenda confirma realización, no lista ni número de participantes.
+- [x] **Asistentes reportados en los encuentros del 23 y 24/11**: consolidado y relación nominal recibidos el 02/12; cifras de 8 y 6, respectivamente. Las nóminas individuales no se publican en la web abierta.
+- [ ] **Conciliar las diferencias de las nóminas:** virtual de jóvenes (20 vs. 19 entradas) y primer bloque ONG (5 vs. 6 entradas).
 - [ ] **Ejecución definitiva y lugar de Ejecutivo 14/12 y gremios 15/12**; sigue siendo una previsión documental del 27/11.
 - [ ] **Correspondencia evidencia–nodo** de los 12 árboles; las carpetas de evidencias por mesa no prueban individualmente cada nodo.
 - [ ] **Conciliar fechas, productos y estados** de todos los hitos con las actas de SG/OGPP: la selección de medidas está en curso con fecha 11/12, pero la validación fue solicitada para el 27/11; hay diferencia con cronograma v3.

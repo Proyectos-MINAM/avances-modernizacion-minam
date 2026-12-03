@@ -90,6 +90,9 @@ export interface EspacioDialogoReal {
   estado: 'Realizado' | 'Programado' | 'Por confirmar';
   participantes: string;
   modalidad: string;
+  horario?: string;
+  lugar?: string;
+  asistentesReportados?: number;
 }
 
 // -------------------------------------------------------------
@@ -1233,11 +1236,13 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
 
 // -------------------------------------------------------------
 // 8. ESPACIOS DE DIÁLOGO CIUDADANO
-// Fuente inicial: Ayuda Memoria 23/11; actualizada con agenda institucional
-// fechada 27/11/2026 a las 15:53 h y «Reuniones programadas» del 25/11.
-// La agenda confirma como realizadas las sesiones del 23 y 24/11.
-// Los 14 representantes ONG corresponden al conjunto de ambos días: no
-// atribuir 14 participantes a cada jornada ni sumar esa cifra dos veces.
+// Fuentes: Ayuda Memoria 23/11; agenda 27/11 y documentos entregados
+// «Espacios_de_dialogo_realizados.docx» y
+// «ESPACIOS DE DIÁLOGOS INVITADOS Y ASISTENTES.docx» (02/12).
+// Se utilizan las cifras del consolidado: 22, 20, 5, 9, 8, 6, 19 = 89.
+// PENDIENTE: el detalle nominal contiene 19 filas para jóvenes virtuales
+// (consolidado 20) y 6 para ONG grupo 1 (consolidado 5).
+// No publicar nóminas individuales sin autorización específica.
 // Actividades con fecha pasada o no ratificadas en la agenda reciente quedan
 // «Por confirmar» y NO se contabilizan como realizadas.
 // -------------------------------------------------------------
@@ -1247,70 +1252,91 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     grupoActor: 'Jóvenes — encuentro presencial',
     fecha: '2026-11-17',
     objetivo: 'Espacio de diálogo con jóvenes en el marco de la modernización y reorganización del sector ambiental.',
-    facilitacion: 'GIZ',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
     estado: 'Realizado',
-    participantes: '21 asistentes presenciales.',
+    participantes: '22 asistentes presenciales, según consolidado de espacios realizados.',
     modalidad: 'Presencial',
+    horario: '10:00 a. m.',
+    lugar: 'Sala Coworking',
+    asistentesReportados: 22,
   },
   {
     id: 'ED-02',
     grupoActor: 'Jóvenes — encuentro virtual',
     fecha: '2026-11-17',
     objetivo: 'Espacio virtual de diálogo con jóvenes de distintas regiones del país.',
-    facilitacion: 'GIZ',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
     estado: 'Realizado',
-    participantes: '20 asistentes virtuales. Regiones mencionadas: Apurímac, San Martín, Loreto, Ayacucho, Piura y Lima.',
-    modalidad: 'Virtual',
+    participantes: '20 asistentes virtuales, según consolidado. Regiones mencionadas: Apurímac, San Martín, Ayacucho y Lima. La relación nominal recibida tiene 19 registros; pendiente de conciliación.',
+    modalidad: 'Virtual (Meet)',
+    horario: '4:00 p. m.',
+    lugar: 'Google Meet',
+    asistentesReportados: 20,
   },
   {
     id: 'ED-03',
     grupoActor: 'ONG y organizaciones de la sociedad civil — jornada 1',
     fecha: '2026-11-19',
     objetivo: 'Primera jornada presencial de diálogo con ONG y otras organizaciones de la sociedad civil.',
-    facilitacion: 'GIZ',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
     estado: 'Realizado',
-    participantes: '14 representantes de organizaciones en total entre el 19 y el 20 de noviembre; sin desglose por fecha.',
+    participantes: '5 asistentes según el consolidado. La relación nominal registra 6 personas; pendiente de conciliación.',
     modalidad: 'Presencial',
+    horario: '10:00 a. m.',
+    lugar: 'Sala SUM 101',
+    asistentesReportados: 5,
   },
   {
     id: 'ED-04',
     grupoActor: 'ONG y organizaciones de la sociedad civil — jornada 2',
     fecha: '2026-11-20',
     objetivo: 'Segunda jornada presencial de diálogo con ONG y otras organizaciones de la sociedad civil.',
-    facilitacion: 'GIZ',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
     estado: 'Realizado',
-    participantes: '14 representantes de organizaciones en total entre el 19 y el 20 de noviembre; sin desglose por fecha.',
+    participantes: '9 asistentes confirmados en el consolidado del segundo bloque.',
     modalidad: 'Presencial',
+    horario: '10:00 a. m.',
+    lugar: 'Sala SUM 101',
+    asistentesReportados: 9,
   },
   {
     id: 'ED-05',
     grupoActor: 'Equipos de trabajo con trayectoria en el sector ambiental',
     fecha: '2026-11-23',
-    objetivo: 'Encuentro realizado con especialistas del sector el 23/11 de 16:30 a 18:00 en Sala Coworking, según agenda del 27/11.',
-    facilitacion: 'GIZ',
+    objetivo: 'Espacio de diálogo realizado con especialistas del sector ambiental (MINAM, OEFA y SENAMHI).',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
     estado: 'Realizado',
-    participantes: 'Sin cifra de asistentes consignada en la agenda institucional.',
+    participantes: '8 asistentes, según el consolidado y la relación de asistentes.',
     modalidad: 'Presencial (Sala Coworking)',
+    horario: '4:30 p. m.',
+    lugar: 'Sala Coworking',
+    asistentesReportados: 8,
   },
   {
     id: 'ED-06',
     grupoActor: 'Academia, centros de investigación y colegios profesionales',
     fecha: '2026-11-24',
-    objetivo: 'Encuentro con la academia realizado el 24/11 de 16:00 a 18:00 en el Auditorio SENAMHI, según agenda del 27/11.',
-    facilitacion: 'GIZ',
+    objetivo: 'Espacio realizado con academia, centros de investigación y colegios profesionales.',
+    facilitacion: 'José Carlos Rodríguez (GIZ)',
     estado: 'Realizado',
-    participantes: 'Sin cifra de asistentes consignada en la agenda institucional.',
+    participantes: '6 asistentes, según el consolidado y la relación de asistentes.',
     modalidad: 'Presencial (Auditorio SENAMHI)',
+    horario: '4:00 p. m.',
+    lugar: 'Auditorio SENAMHI',
+    asistentesReportados: 6,
   },
   {
     id: 'ED-07',
-    grupoActor: 'Actores del Poder Ejecutivo',
+    grupoActor: 'Actores de la gobernanza ambiental',
     fecha: '2026-11-30',
-    objetivo: 'Programado para el 30/11 de 15:00 a 16:30 en Auditorio SENAMHI (agenda del 27/11). Se requiere confirmación de ejecución.',
-    facilitacion: 'GIZ',
-    estado: 'Por confirmar',
-    participantes: 'La agenda del 27/11 no aporta lista de asistentes ni confirma realización.',
+    objetivo: 'Espacio de diálogo realizado con actores de la gobernanza ambiental; participaron mayoritariamente representantes del sector público.',
+    facilitacion: 'Zorobabel Cancino (GIZ)',
+    estado: 'Realizado',
+    participantes: '19 asistentes reportados en el consolidado, principalmente del sector público.',
     modalidad: 'Presencial (Auditorio SENAMHI)',
+    horario: '3:00 p. m.',
+    lugar: 'Auditorio SENAMHI',
+    asistentesReportados: 19,
   },
   {
     id: 'ED-08',

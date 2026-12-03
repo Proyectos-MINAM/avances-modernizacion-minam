@@ -29,6 +29,8 @@ Abrir **http://localhost:3000**.
 
 ### Trazabilidad de fuentes de la actualización
 
+- **Actualización de diálogos (02/12/2026):** dos documentos adjuntos («Espacios_de_dialogo_realizados.docx» y «ESPACIOS DE DIÁLOGOS INVITADOS Y ASISTENTES.docx») permitieron registrar siete sesiones realizadas, 89 participaciones según el consolidado, fechas, horarios, lugares y facilitadores, incluidos los 19 asistentes reportados para el diálogo de gobernanza ambiental del 30/11. En cada ficha se añadió «Invitados y asistentes» con representación institucional no nominal. Los archivos originales con nóminas personales **no se almacenan en este repositorio público**. Hay discrepancias entre consolidado y nómina de ED-02 (20 vs 19) y ED-03 (5 vs 6); permanecen explícitas hasta su conciliación. Véase `docs/AUDITORIA_ACTUALIZACION_2026-12-02.md`.
+
 - **Actualización 02/12/2026 (último corte documental localizado: 27/11/2026):** se incorporó la agenda de reforma (27/11, 15:53 h) y el cronograma v3 (25/11) en Gobernanza; las jornadas de especialistas 23/11 y academia 24/11 están registradas como realizadas; se actualizan las citas para Ejecutivo y gremios, y se mantienen como «Por confirmar» las sesiones que carecen de evidencia posterior o presentan conflicto de agenda. Se agregaron reuniones BM del 25/11 (mesas 1 y 4) y 27/11 (mesa 6), además de las programadas con UE/BM para diciembre **sin afirmar acuerdos ni ejecución**. La fecha del hito IDP 27/11, indicada directamente por SG, no se sustituye por la ventana 11–17/12 del cronograma v3 mientras no se concilien las fuentes. Véase `docs/AUDITORIA_ACTUALIZACION_2026-12-02.md`.
 
 
