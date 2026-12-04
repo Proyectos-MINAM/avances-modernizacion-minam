@@ -32,9 +32,36 @@ await test('Ayuda Memoria: submenú y vista PDF + documento Word íntegro',async
   await click('main a[download$=".docx"]');await wait(350);
   assert(downloads.some(x=>x.toLowerCase().endsWith('.docx')));
 });
-await test('cronograma estados y panel interactivo',async()=>{await go('/cronograma');assert(await count('.milestone-months button')>=6);assert(await count('.milestone-event')>=20);await click('.milestone-event:nth-child(2)');assert(await js('document.querySelector(".milestone-detail").innerText.includes("HITO 02")'));await textClick('Hitos realizados');await wait(150);assert(await count('.milestone-event.is-upcoming')===0);assert(await count('.milestone-event.is-done')>0);await click('.milestone-months button:nth-child(2)');await wait(150);assert(await count('.milestone-event')>0&&await count('.milestone-event')<20)});
+await test('cronograma visual: 5 indicadores, 9 hitos clave y estados sin porcentajes ficticios',async()=>{
+  await go('/cronograma');
+  assert.equal(await count('[data-testid="cronograma-visual"]'),1);
+  assert.equal(await count('.chronovisual-stat'),5);
+  assert.equal(await count('[data-featured-hito]'),9);
+  assert.equal(await count('.chronovisual-phase'),3);
+  assert(await js('document.querySelector("main h1").textContent.includes("Modernización y Reorganización")'));
+  assert(await js('document.querySelector("[data-testid=cronograma-visual]").textContent.includes("17/24")'));
+  assert(await js('document.querySelector("[data-testid=cronograma-visual]").textContent.includes("No es un porcentaje de avance físico")'));
+  assert.equal(await count('[data-chronogram-view="visual"][aria-pressed="true"]'),1);
+  assert.equal(await count('.milestone-event'),0);
+  assert(await js('document.querySelector(`[data-featured-hito="20"]`).getAttribute("aria-pressed")==="false"'));
+  await click('[data-featured-hito="20"]');
+  assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("27 de noviembre de 2026")'));
+  assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("Pendiente")'));
+  assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("Validación de Medidas")'));
+  await click('[aria-label="Cerrar detalle del hito"]');
+  assert.equal(await count('[data-testid="hito-destacado"]'),0);
+  await click('[data-featured-hito="18"]');
+  assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("En curso")'));
+  await click('[data-chronogram-view="detallada"]');
+  assert.equal(await count('.milestone-event'),24);
+  assert.equal(await count('[data-chronogram-view="detallada"][aria-pressed="true"]'),1);
+  await click('[data-chronogram-view="visual"]');
+  assert.equal(await count('[data-testid="cronograma-visual"]'),1);
+});
+await test('cronograma estados y panel interactivo',async()=>{await go('/cronograma');await click('[data-chronogram-view="detallada"]');assert(await count('.milestone-months button')>=6);assert(await count('.milestone-event')>=20);await click('.milestone-event:nth-child(2)');assert(await js('document.querySelector(".milestone-detail").innerText.includes("HITO 02")'));await textClick('Hitos realizados');await wait(150);assert(await count('.milestone-event.is-upcoming')===0);assert(await count('.milestone-event.is-done')>0);await click('.milestone-months button:nth-child(2)');await wait(150);assert(await count('.milestone-event')>0&&await count('.milestone-event')<20)});
 await test('cronograma 22/11: 24 hitos, estados y fechas actualizados',async()=>{
   await go('/cronograma');
+  await click('[data-chronogram-view="detallada"]');
   assert.equal(await count('.milestone-event'),24);
   assert.equal(await count('.milestone-event.is-done'),17);
   assert.equal(await count('.milestone-event.is-in-progress'),2);
@@ -54,6 +81,19 @@ await test('cronograma 22/11: 24 hitos, estados y fechas actualizados',async()=>
   await textClick('Pendientes (5)');
   await wait(150);
   assert.equal(await count('.milestone-event'),5);
+});
+await test('cronograma visual móvil: sin desbordamiento horizontal y navegación por hitos',async()=>{
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await go('/cronograma');
+  assert.equal(await count('[data-featured-hito]'),9);
+  assert.equal(await count('.chronovisual-stat'),5);
+  assert.equal(await js('document.documentElement.scrollWidth-innerWidth'),0);
+  assert(await js('document.querySelector(".chronovisual-rail").scrollWidth > document.querySelector(".chronovisual-rail").parentElement.clientWidth'));
+  await click('[data-featured-hito="23"]');
+  assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("Aprobación del Informe Final")'));
+  await click('[data-chronogram-view="detallada"]');
+  assert.equal(await count('.milestone-event'),24);
+  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
 });
 await test('gobernanza actualizada, filtro y búsqueda',async()=>{await go('/gobernanza');assert.equal(await count('.governance-item'),22);assert.equal(await count('aside a[href="/gobernanza"]'),1);assert(await js('document.querySelector("main").innerText.includes("Agenda de eventos del Proceso de Modernización")'));assert(await js('document.querySelector("main").innerText.includes("Cronograma del Proceso de Modernización v3")'));assert(await js('[...document.querySelectorAll(".governance-item a")].some(a=>a.href.includes("1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP"))'));await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Normativa").click()');assert.equal(await count('.governance-item'),2);await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Todos").click()');await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.governance-item'),0)});
 await test('mesas 11, detalle, búsqueda y filtro',async()=>{await go('/mesas');assert.equal(await count('.mesa-strip'),11);await click('.mesa-strip:nth-child(7) button');await wait(200);assert(await js('document.querySelector("#detalle-mesa-seleccionada h2").innerText.includes("tecnologías de información")'));await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.mesa-strip'),0);await input('');await wait(150);await select('Banco Mundial');await wait(150);assert(await count('.mesa-strip')>0&&await count('.mesa-strip')<11)});

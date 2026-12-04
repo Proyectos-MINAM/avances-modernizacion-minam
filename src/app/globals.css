@@ -226,6 +226,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid #245a46; outline-offs
   }
 }
 
+/* Cronograma visual: resumen institucional inspirado en la propuesta gráfica.
+   Mantiene la línea de tiempo detallada como vista alternativa accesible. */
+.chronovisual-stat{color:#11674c;box-shadow:0 4px 14px rgba(27,69,48,.04)}
+.chronovisual-stat-icon{background:rgba(255,255,255,.7)}
+.chronovisual-stat--green{background:linear-gradient(137deg,#ecf9f2,#e1f4e8);border-color:#d2ebd9;color:#087f53}
+.chronovisual-stat--blue{background:linear-gradient(137deg,#eff6ff,#e4f0ff);border-color:#d5e5fc;color:#286bb6}
+.chronovisual-stat--gold{background:linear-gradient(137deg,#fffbeb,#fff2d8);border-color:#f5e6c8;color:#b67c12}
+.chronovisual-stat--purple{background:linear-gradient(137deg,#f5f1ff,#eae6fc);border-color:#e4dcf5;color:#7756aa}
+.chronovisual-stat--teal{background:linear-gradient(137deg,#e9faf5,#def3e9);border-color:#cee9df;color:#168265}
+.chronovisual-rail{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0}
+.chronovisual-line{position:absolute;top:58px;left:5.55%;right:5.55%;height:4px;border-radius:3px;background:linear-gradient(to right,#148361 0%,#148361 57%,#d5e2ea 57%,#d5e2ea 100%)}
+.chronovisual-milestone:hover .chronovisual-dot,.chronovisual-milestone.is-selected .chronovisual-dot{box-shadow:0 0 0 5px rgba(45,151,109,.14);transform:scale(1.06)}
+.chronovisual-milestone .chronovisual-dot{transition:transform .15s,box-shadow .15s}
+.chronovisual-milestone:focus-visible{outline:2px solid #1b855e;outline-offset:-1px;border-radius:8px}
+.chronovisual-phase{box-shadow:0 6px 20px rgba(28,58,69,.035)}
+.chronovisual-phase--green{background:linear-gradient(115deg,#e6f8ed,#d6f0e0);border-color:#cbe6d4;color:#0d664b}
+.chronovisual-phase--blue{background:linear-gradient(115deg,#edf6ff,#dbeafa);border-color:#d2e4f7;color:#1c5fa7}
+.chronovisual-phase--purple{background:linear-gradient(115deg,#f5f2ff,#e7e4fa);border-color:#e0ddf4;color:#6047a2}
+.chronovisual-phase-icon{background:rgba(255,255,255,.66)}
+.chronovisual-phase-pill{border-color:currentColor;background:rgba(255,255,255,.65)}
+.chronovisual-phase p{color:#435f61}
+@media(prefers-reduced-motion:reduce){.chronovisual *{scroll-behavior:auto!important;transition:none!important}}
+
 /* Cronograma: exploración temporal por períodos y selección de hito. */
 .milestone-shell{border:1px solid #d9e3df;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 5px 24px rgba(22,53,42,.035)}
 .milestone-top{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:center;padding:28px 30px;background:linear-gradient(117deg,#204f40 0%,#2b6851 75%,#37715d 100%);color:#fff}

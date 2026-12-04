@@ -21,13 +21,16 @@ Abrir **http://localhost:3000**.
 - `/propuestas` — Propuestas y documentos asociados.
 - `/sesiones` — Sesiones y actas.
 - `/actualizar` — Registro de avance por producto, responsable y observación.
-- `/cronograma` — Línea de tiempo interactiva, filtro por mes, búsqueda y ficha de hitos.
+- `/cronograma` — Vista visual institucional (indicadores, 9 hitos clave interactivos, fases y seguimiento prioritario), con selector para recuperar la vista detallada anterior de los 24 hitos, filtros, búsqueda y ficha de cada actividad. Los colores y el indicador de 17/24 expresan **estado de los registros**, no avance físico o porcentual del proceso.
 - `/ayuda-memoria` — Vista previa en PDF (5 páginas) y descarga del Word original «Ayuda_Memoria_vff.docx», adjuntado el 25/11/2026 y fechado el 23/11/2026.
 - `/arboles-problemas` — Árboles interactivos; cada nodo ofrece un abstract descriptivo y enlaces al expediente de su mesa.
 - `/diagnosticos` — Índice de los documentos narrativos de diagnóstico y las actas disponibles en Drive.
 - `/gobernanza` — Biblioteca documental de gobernanza, con filtros, búsqueda, versiones y enlaces a los archivos de Drive.
 
 ### Trazabilidad de fuentes de la actualización
+
+- **Rediseño visual del cronograma (04/12/2026):** pantalla principal más visual con cinco indicadores sustentados en la información de la plataforma (11 mesas, 12 árboles, 57 sesiones reportadas en el informe de los 70 días, 7 espacios de diálogo realizados y 5 organismos de apoyo), nueve hitos seleccionados **sin sustituir los 24 originales**, tres fases descritas cualitativamente y seguimiento prioritario con fechas/status existentes. Se conserva la vista detallada como alternativa accesible. No se presenta porcentaje de avance físico no sustentado; el indicador 17/24 cuenta los hitos con estado «Realizado». El hito IDP del 27/11 no se da por ejecutado y su discrepancia con el cronograma v3 permanece visible.
+
 
 - **Actualización de diálogos (02/12/2026):** dos documentos adjuntos («Espacios_de_dialogo_realizados.docx» y «ESPACIOS DE DIÁLOGOS INVITADOS Y ASISTENTES.docx») permitieron registrar siete sesiones realizadas, 89 participaciones según el consolidado, fechas, horarios, lugares y facilitadores, incluidos los 19 asistentes reportados para el diálogo de gobernanza ambiental del 30/11. En cada ficha se añadió «Invitados y asistentes» con representación institucional no nominal. Los archivos originales con nóminas personales **no se almacenan en este repositorio público**. Hay discrepancias entre consolidado y nómina de ED-02 (20 vs 19) y ED-03 (5 vs 6); permanecen explícitas hasta su conciliación. Véase `docs/AUDITORIA_ACTUALIZACION_2026-12-02.md`.
 

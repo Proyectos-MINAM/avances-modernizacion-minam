@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronRight,
   LayoutGrid,
+  ListChecks,
   CalendarCheck,
   GitFork,
   TableProperties,
@@ -53,6 +54,7 @@ import { cn } from '@/lib/utils';
 import { officialTreeFor } from '@/data/official-trees';
 import ProblemTreeView from './problem-tree';
 import MilestoneTimeline from './milestone-timeline';
+import ChronogramVisual from './chronogram-visual';
 import GovernanceLibrary from './governance-library';
 import DialogueGallery from './dialogue-gallery';
 import { photosForDialogue } from '@/data/dialogue-photos';
@@ -180,6 +182,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
   const [mesaFilter, setMesaFilter] = useState('all');
   const [tipoSesionFilter, setTipoSesionFilter] = useState('all');
   const [tipoHitoFilter, setTipoHitoFilter] = useState<'todos' | 'realizados' | 'en-curso' | 'pendientes'>('todos');
+  const [cronogramaVista, setCronogramaVista] = useState<'visual' | 'detallada'>('visual');
 
   // Selected entities
   const [selectedMesaId, setSelectedMesaId] = useState(1);
@@ -634,6 +637,30 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {(active === 'cronograma' || active === 'resumen') && (
             <>
+              {active === 'cronograma' && (
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d7e6df] bg-white px-4 py-3 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3d6653]">
+                    <LayoutGrid size={17} />
+                    <span>Explorar el cronograma</span>
+                  </div>
+                  <div role="group" aria-label="Seleccionar vista del cronograma" className="flex rounded-lg bg-[#edf4ef] p-1">
+                    <button type="button" data-chronogram-view="visual" aria-pressed={cronogramaVista === 'visual'}
+                      onClick={() => setCronogramaVista('visual')}
+                      className={cn('inline-flex min-h-9 items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition',cronogramaVista==='visual'?'bg-white text-[#176649] shadow-sm':'text-[#5b7166] hover:text-[#176649]')}>
+                      <LayoutGrid size={15}/> Vista visual
+                    </button>
+                    <button type="button" data-chronogram-view="detallada" aria-pressed={cronogramaVista === 'detallada'}
+                      onClick={() => setCronogramaVista('detallada')}
+                      className={cn('inline-flex min-h-9 items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition',cronogramaVista==='detallada'?'bg-white text-[#176649] shadow-sm':'text-[#5b7166] hover:text-[#176649]')}>
+                      <ListChecks size={15}/> Vista detallada
+                    </button>
+                  </div>
+                </div>
+              )}
+              {active === 'cronograma' && cronogramaVista === 'visual' ? (
+                <ChronogramVisual onShowDetailed={() => {setCronogramaVista('detallada'); setTipoHitoFilter('todos'); setSearch('');}} />
+              ) : (
+              <>
               <Heading
                 title="Cronograma de Modernización e Hitos del Sector Ambiente"
                 subtitle="Decreto Supremo N.° 012-2026-MINAM · Plazo total de 120 días calendario (17/09/2026 al 15/01/2027)"
@@ -746,6 +773,8 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                 diferente (11–17/12).
                 {' '}<a href="https://drive.google.com/file/d/1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP/view" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar cronograma v3</a>
               </p>
+              </>
+              )}
             </>
           )}
 
