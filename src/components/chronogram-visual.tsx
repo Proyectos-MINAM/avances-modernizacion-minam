@@ -1,15 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   ArrowRight, BookOpenCheck, CalendarClock, CalendarDays, Check,
   ChevronRight, ClipboardCheck, Clock3, FileCheck2, Flag, GitFork, Handshake,
   Layers3, Leaf, ListChecks, MessagesSquare, SearchCheck, Sparkles, Target,
-  UsersRound
+  UsersRound, Search, FilterX, FilePenLine, ExternalLink
 } from 'lucide-react';
 import type { HitoHojaRuta } from '@/data/minam-real';
 import { cifrasOficiales, espaciosDialogoReales, hitosHojaRuta, mesasReales } from '@/data/minam-real';
 import { cn } from '@/lib/utils';
+import { driveFile } from '@/data/documentary';
 
 const prominentIds = [8, 9, 11, 16, 17, 18, 20, 19, 23];
 const featuredLabels: Record<number, string> = {
@@ -26,9 +28,13 @@ const featuredLabels: Record<number, string> = {
 
 const featuredIcons = [BookOpenCheck, UsersRound, GitFork, ClipboardCheck, FileCheck2, MessagesSquare, Target, Layers3, Flag];
 const featured = prominentIds.map(id => hitosHojaRuta.find(h => h.numero === id)!).filter(Boolean);
-const formatDay = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date)
-  ? new Date(date + 'T12:00:00').toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' })
-  : date;
+const formatDay = (date: string) => {
+  const match = /^\d{4}-(\d{2})-(\d{2})(?: al (\d{2})(?:\/(\d{2}))?)?$/.exec(date);
+  if (!match) return date;
+  const [, month, day, lastDay, lastMonth] = match;
+  if (!lastDay) return `${day}/${month}`;
+  return lastMonth ? `${day}/${month}–${lastDay}/${lastMonth}` : `${day}–${lastDay}/${month}`;
+};
 const prettyDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date)
   ? new Date(date + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' })
   : date;
@@ -44,10 +50,33 @@ const totalRealizados = hitosHojaRuta.filter(h => h.tipo === 'Realizado').length
 const totalEnCurso = hitosHojaRuta.filter(h => h.tipo === 'En Curso').length;
 const totalPendientes = hitosHojaRuta.filter(h => h.tipo === 'Pendiente').length;
 
-export default function ChronogramVisual({ onShowDetailed }: { onShowDetailed: () => void }) {
+type FiltroEstado = 'todos' | HitoHojaRuta['tipo'];
+const mesKey = (fecha: string) => /^\d{4}-\d{2}/.test(fecha) ? fecha.slice(0, 7) : fecha.slice(0, 4);
+const nombreMes = (key: string) => /^\d{4}-\d{2}$/.test(key)
+  ? new Date(key + '-01T12:00:00').toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })
+  : key === '2027' ? 'Posterior / por definir' : key;
+const todosOrdenados = [...hitosHojaRuta].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.numero - b.numero);
+const mesesDisponibles = [...new Set(todosOrdenados.map(h => mesKey(h.fecha)))];
+
+export default function ChronogramVisual() {
   const [selected, setSelected] = useState<number>(18);
   const active = featured.find(h => h.numero === selected) ?? featured[0];
   const [showDetails, setShowDetails] = useState(true);
+  const [filtroEstado, setFiltroEstado] = useState<FiltroEstado>('todos');
+  const [filtroMes, setFiltroMes] = useState('todos');
+  const [busqueda, setBusqueda] = useState('');
+  const [hitoCatalogo, setHitoCatalogo] = useState<number | null>(null);
+  const hitosFiltrados = useMemo(() => {
+    const q = busqueda.trim().toLocaleLowerCase('es');
+    return todosOrdenados.filter(h =>
+      (filtroEstado === 'todos' || h.tipo === filtroEstado)
+      && (filtroMes === 'todos' || mesKey(h.fecha) === filtroMes)
+      && (!q || [h.titulo, h.descripcion, h.entidadResponsable, h.fecha, String(h.numero)]
+        .some(value => value.toLocaleLowerCase('es').includes(q)))
+    );
+  }, [filtroEstado, filtroMes, busqueda]);
+  const hitoActivoCatalogo = hitosFiltrados.find(h => h.numero === hitoCatalogo) ?? hitosFiltrados[0];
+  const resetFiltros = () => { setFiltroEstado('todos'); setFiltroMes('todos'); setBusqueda(''); setHitoCatalogo(null); };
 
   const stats = [
     { icon: UsersRound, number: mesasReales.length, title: 'Mesas de trabajo', caption: 'Instaladas el 7 de octubre', tone: 'green' },
@@ -84,8 +113,13 @@ export default function ChronogramVisual({ onShowDetailed }: { onShowDetailed: (
             </g>)}
           </svg>
           <div className="relative z-10 max-w-[780px]">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#b9dcc9] bg-white/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.13em] text-[#1a6e4b]">
-              <Leaf size={13}/> Proceso de modernización <span className="h-1.5 w-1.5 rounded-full bg-[#36a66b]"/>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#b9dcc9] bg-white/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.13em] text-[#1a6e4b]">
+                <Leaf size={13}/> Proceso de modernización <span className="h-1.5 w-1.5 rounded-full bg-[#36a66b]"/>
+              </span>
+              <Link href="/actualizar" className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#a9d0bb] bg-white/90 px-3.5 py-2 text-xs font-bold text-[#1a684c] transition hover:bg-[#e6f5ec]">
+                <FilePenLine size={15}/> Actualizar avance
+              </Link>
             </div>
             <h1 id="cronovisual-title" className="max-w-[690px] text-[27px] font-extrabold leading-[1.14] tracking-[-.035em] text-[#153a2d] sm:text-[33px] xl:text-[39px]">
               Modernización y Reorganización del Sector Ambiental
@@ -116,9 +150,9 @@ export default function ChronogramVisual({ onShowDetailed }: { onShowDetailed: (
             <h2 id="chronovisual-milestones-title" className="text-xl font-extrabold tracking-[-.02em] sm:text-[24px]">Hitos principales del proceso</h2>
             <p className="mt-1 text-xs text-[#e0f3e8]">Selección de 9 hitos relevantes de los {hitosHojaRuta.length} registrados. Selecciona un punto para consultar su estado.</p>
           </div>
-          <button type="button" onClick={onShowDetailed} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/25">
+          <a href="#todos-los-hitos" onClick={resetFiltros} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/25">
             <ListChecks size={17}/> Consultar los {hitosHojaRuta.length} hitos <ArrowRight size={15}/>
-          </button>
+          </a>
         </div>
 
         <div className="p-4 pb-3 sm:px-6 sm:pt-7">
@@ -223,7 +257,7 @@ export default function ChronogramVisual({ onShowDetailed }: { onShowDetailed: (
         <section className="rounded-[18px] border border-[#dbe7df] bg-white p-5 shadow-[0_8px_25px_rgba(26,68,53,.04)] sm:p-6" aria-labelledby="chronovisual-next-title">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2"><CalendarClock className="text-[#2879b5]" size={20}/><h2 id="chronovisual-next-title" className="text-base font-extrabold text-[#213b30]">Seguimiento prioritario</h2></div>
-            <button onClick={onShowDetailed} type="button" className="inline-flex items-center gap-1 text-xs font-bold text-[#187a50] hover:underline">Cronograma completo <ChevronRight size={16}/></button>
+            <a href="#todos-los-hitos" onClick={resetFiltros} className="inline-flex items-center gap-1 text-xs font-bold text-[#187a50] hover:underline">Cronograma completo <ChevronRight size={16}/></a>
           </div>
           <div className="space-y-2">
             {checkpoints.map(h=>(
@@ -242,6 +276,130 @@ export default function ChronogramVisual({ onShowDetailed }: { onShowDetailed: (
           </p>
         </section>
       </div>
+
+      <section id="todos-los-hitos" className="scroll-mt-24 overflow-hidden rounded-[18px] border border-[#d6e7dd] bg-white shadow-[0_10px_30px_rgba(31,70,54,.055)]" aria-labelledby="cronovisual-catalog-title" data-testid="catalogo-hitos">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#f0faf4] via-[#f9fcfa] to-[#eff6ff] px-5 py-5 sm:px-7">
+          <div>
+            <div className="mb-1 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#2c7859]">
+              <ListChecks size={15}/> Seguimiento completo
+            </div>
+            <h2 id="cronovisual-catalog-title" className="text-[21px] font-extrabold tracking-[-.025em] text-[#214536] sm:text-[24px]">Los 24 hitos del proceso</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[#5c7165]">
+              Busca una actividad, filtra por mes o estado y consulta su responsable, descripción y fecha.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#d0e4d7] bg-white px-4 py-3 text-center">
+            <strong className="block text-[24px] font-extrabold leading-none text-[#197653] tabular-nums">{hitosFiltrados.length}<span className="text-sm text-[#7b9286]">/{hitosHojaRuta.length}</span></strong>
+            <span className="mt-1 block text-[10px] font-semibold text-[#536f5e]">hitos visibles</span>
+          </div>
+        </div>
+
+        <div className="space-y-4 border-y border-[#dfebe4] bg-[#fbfdfb] px-4 py-4 sm:px-6" data-testid="filtros-cronograma">
+          <div role="group" aria-label="Filtrar hitos por estado" className="flex flex-wrap gap-2">
+            {([
+              ['todos', 'Todos', hitosHojaRuta.length],
+              ['Realizado', 'Realizados', totalRealizados],
+              ['En Curso', 'En curso', totalEnCurso],
+              ['Pendiente', 'Pendientes', totalPendientes],
+            ] as const).map(([value,label,total])=>(
+              <button key={value} type="button" data-hito-estado={value} aria-pressed={filtroEstado===value}
+                onClick={()=>{setFiltroEstado(value);setHitoCatalogo(null)}}
+                className={cn('min-h-10 rounded-lg border px-3.5 py-2 text-[12px] font-bold transition',
+                  filtroEstado===value
+                    ? 'border-[#197a56] bg-[#197a56] text-white shadow-sm'
+                    : 'border-[#d6e7dd] bg-white text-[#496358] hover:border-[#70ac8a] hover:bg-[#f1f8f3]')}
+              >{label} <span className="ml-1 tabular-nums opacity-80">({total})</span></button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="relative min-w-[200px] flex-1" htmlFor="busqueda-hitos">
+              <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#628275]"/>
+              <span className="sr-only">Buscar hitos por nombre, descripción o responsable</span>
+              <input id="busqueda-hitos" data-hito-busqueda type="search" value={busqueda} onChange={e=>{setBusqueda(e.target.value);setHitoCatalogo(null)}}
+                placeholder="Buscar hito o responsable..." className="h-11 w-full rounded-lg border border-[#d0e3d6] bg-white py-2 pl-10 pr-3 text-sm text-[#254d39] outline-none transition placeholder:text-[#85988e] focus:border-[#278c63] focus:ring-2 focus:ring-[#d3eadb]"/>
+            </label>
+            <label className="flex min-w-[190px] flex-1 items-center gap-2 rounded-lg border border-[#d0e3d6] bg-white px-3 text-[#426a54] sm:max-w-[260px]">
+              <CalendarDays size={17} className="shrink-0"/>
+              <span className="sr-only">Filtrar hitos por mes</span>
+              <select data-hito-mes aria-label="Filtrar hitos por mes" value={filtroMes} onChange={e=>{setFiltroMes(e.target.value);setHitoCatalogo(null)}}
+                className="h-[42px] min-w-0 flex-1 appearance-none bg-transparent pr-2 text-[12px] font-semibold text-[#38584a] outline-none">
+                <option value="todos">Todos los meses</option>
+                {mesesDisponibles.map(key=>(
+                  <option value={key} key={key}>{nombreMes(key)} ({todosOrdenados.filter(h=>mesKey(h.fecha)===key).length})</option>
+                ))}
+              </select>
+              <ChevronRight size={14} className="rotate-90"/>
+            </label>
+            {(filtroEstado!=='todos'||filtroMes!=='todos'||busqueda) && (
+              <button type="button" onClick={resetFiltros} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#d0e3d6] bg-white px-3 text-xs font-bold text-[#47715b] hover:bg-[#eff7f2]">
+                <FilterX size={16}/> Limpiar filtros
+              </button>
+            )}
+          </div>
+        </div>
+
+        {hitosFiltrados.length > 0 ? (
+          <div className="grid min-w-0 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,.98fr)]">
+            <div className="chronovisual-catalog-list max-h-[680px] min-w-0 overflow-y-auto border-b border-[#dfebe4] bg-[#fcfefd] lg:border-b-0 lg:border-r" aria-label="Listado de hitos filtrados">
+              {hitosFiltrados.map(h=>(
+                <button type="button" key={h.numero} data-hito={h.numero} data-estado={h.tipo} aria-pressed={hitoActivoCatalogo?.numero===h.numero}
+                  onClick={()=>setHitoCatalogo(h.numero)}
+                  className={cn('chronovisual-catalog-row group flex w-full items-start gap-3 border-b border-[#e6eee9] px-4 py-4 text-left transition last:border-b-0 hover:bg-[#f0f8f3] sm:px-5',
+                    hitoActivoCatalogo?.numero===h.numero?'is-selected bg-[#edf7f1]':'')}
+                >
+                  <span className={cn('mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[12px] font-extrabold tabular-nums',
+                    h.tipo==='Realizado'?'border-[#c8e7d3] bg-[#dff4e8] text-[#11774e]':
+                    h.tipo==='En Curso'?'border-[#f4dfaf] bg-[#fff1d2] text-[#95600b]':
+                    'border-[#d2e1f4] bg-[#eaf2fe] text-[#356dab]')}>
+                    {h.tipo==='Realizado'?<Check size={20} strokeWidth={3}/>:String(h.numero).padStart(2,'0')}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="mb-1 flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-bold text-[#436959]">{formatDay(h.fecha)}</span>
+                      <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-semibold',statusColor(h.tipo))}>{statusLabel(h.tipo)}</span>
+                    </span>
+                    <span className="block text-[13px] font-extrabold leading-snug text-[#29483b]">{h.titulo}</span>
+                    <span className="mt-1 block text-[11px] leading-snug text-[#6b8475]">{h.entidadResponsable}</span>
+                  </span>
+                  <ChevronRight size={18} className="mt-3 shrink-0 text-[#598670] transition group-hover:translate-x-0.5"/>
+                </button>
+              ))}
+            </div>
+            {hitoActivoCatalogo && (
+              <article className="min-w-0 bg-white p-5 sm:p-7 lg:sticky lg:top-4 lg:self-start" data-testid="detalle-hito-completo" aria-live="polite">
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-[#eaf6ee] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-[#20704f]">Hito {String(hitoActivoCatalogo.numero).padStart(2,'0')}</span>
+                  <span className={cn('rounded-full border px-3 py-1 text-[11px] font-bold',statusColor(hitoActivoCatalogo.tipo))}>{statusLabel(hitoActivoCatalogo.tipo)}</span>
+                </div>
+                <div className="mb-4 flex items-center gap-2 text-[13px] font-semibold text-[#4c7460]"><CalendarDays size={17}/>{prettyDate(hitoActivoCatalogo.fecha)}</div>
+                <h3 className="text-[19px] font-extrabold leading-snug tracking-[-.02em] text-[#203e30] sm:text-[22px]">{hitoActivoCatalogo.titulo}</h3>
+                <p className="mt-4 text-[13px] leading-[1.75] text-[#50685c]">{hitoActivoCatalogo.descripcion}</p>
+                <div className="mt-6 rounded-xl border border-[#d8e8dc] bg-[#f4faf6] p-4">
+                  <div className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.08em] text-[#416f58]"><UsersRound size={17}/> Responsable registrado</div>
+                  <p className="text-[13px] font-bold text-[#28523a]">{hitoActivoCatalogo.entidadResponsable}</p>
+                </div>
+                <p className="mt-5 text-xs leading-relaxed text-[#718477]">Las fechas y estados provienen de registros de seguimiento; un hito pendiente no se considera realizado por el solo transcurso de su fecha.</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href="https://drive.google.com/file/d/1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP/view" target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#14754f] underline-offset-2 hover:underline">Cronograma v3 <ExternalLink size={14}/></a>
+                  <a href={driveFile('1EcNQ6CqNCZPwBHqVn9dVEvFX1knW5Wnd')} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#256da5] underline-offset-2 hover:underline">Consultar lineamientos <ExternalLink size={14}/></a>
+                </div>
+              </article>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-3 px-6 py-12 text-center" data-testid="sin-hitos">
+            <Search size={28} className="text-[#8ca89a]"/>
+            <h3 className="text-[15px] font-bold text-[#3c5d4a]">No hay hitos que coincidan con los filtros</h3>
+            <p className="text-xs text-[#667a70]">Prueba otro mes, estado o término de búsqueda.</p>
+            <button type="button" onClick={resetFiltros} className="rounded-lg bg-[#197a56] px-4 py-2.5 text-xs font-bold text-white">Mostrar los 24 hitos</button>
+          </div>
+        )}
+        <p className="border-t border-[#e0ebe5] bg-[#fbfdfb] px-5 py-3 text-[11px] leading-relaxed text-[#637b6a] sm:px-7">
+          Fuente: seguimiento institucional y cronograma v3. La validación IDP indicada para el 27/11 permanece pendiente de acta; el cronograma v3 plantea una ventana distinta (11–17/12). Los estados no equivalen a avance físico.
+        </p>
+      </section>
     </div>
   );
 }

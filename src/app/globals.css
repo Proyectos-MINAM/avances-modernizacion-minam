@@ -247,6 +247,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #245a46; outline-offs
 .chronovisual-phase-icon{background:rgba(255,255,255,.66)}
 .chronovisual-phase-pill{border-color:currentColor;background:rgba(255,255,255,.65)}
 .chronovisual-phase p{color:#435f61}
+.chronovisual-catalog-list{scrollbar-width:thin;scrollbar-color:#b6d1c2 #f7faf8}
+.chronovisual-catalog-row.is-selected{box-shadow:inset 4px 0 #198258}
+.chronovisual-catalog-row:focus-visible{outline:2px solid #198258;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.chronovisual *{scroll-behavior:auto!important;transition:none!important}}
 
 /* Cronograma: exploración temporal por períodos y selección de hito. */

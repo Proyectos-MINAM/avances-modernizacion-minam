@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ChevronRight,
   LayoutGrid,
-  ListChecks,
   CalendarCheck,
   GitFork,
   TableProperties,
@@ -41,7 +40,6 @@ import {
 
 import {
   cifrasOficiales,
-  hitosHojaRuta,
   mesasReales,
   sesionesReales,
   arbolesProblemasReal,
@@ -53,7 +51,6 @@ import {
 import { cn } from '@/lib/utils';
 import { officialTreeFor } from '@/data/official-trees';
 import ProblemTreeView from './problem-tree';
-import MilestoneTimeline from './milestone-timeline';
 import ChronogramVisual from './chronogram-visual';
 import GovernanceLibrary from './governance-library';
 import DialogueGallery from './dialogue-gallery';
@@ -181,8 +178,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
   const [galleryEventId, setGalleryEventId] = useState<string | null>(null);
   const [mesaFilter, setMesaFilter] = useState('all');
   const [tipoSesionFilter, setTipoSesionFilter] = useState('all');
-  const [tipoHitoFilter, setTipoHitoFilter] = useState<'todos' | 'realizados' | 'en-curso' | 'pendientes'>('todos');
-  const [cronogramaVista, setCronogramaVista] = useState<'visual' | 'detallada'>('visual');
 
   // Selected entities
   const [selectedMesaId, setSelectedMesaId] = useState(1);
@@ -202,19 +197,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
   const isCoopSub = ['cooperantes', 'reuniones-cooperantes'].includes(active);
 
   // Filtered lists
-  const filteredHitos = useMemo(() => {
-    return hitosHojaRuta.filter((h) => {
-      if (tipoHitoFilter === 'realizados') return h.tipo === 'Realizado';
-      if (tipoHitoFilter === 'en-curso') return h.tipo === 'En Curso';
-      if (tipoHitoFilter === 'pendientes') return h.tipo === 'Pendiente';
-      return true;
-    }).filter((h) => {
-      if (!search.trim()) return true;
-      const q = search.toLowerCase();
-      return h.titulo.toLowerCase().includes(q) || h.descripcion.toLowerCase().includes(q) || h.entidadResponsable.toLowerCase().includes(q);
-    });
-  }, [tipoHitoFilter, search]);
-
   const filteredMesas = useMemo(() => {
     return mesasReales.filter((m) => {
       if (cooperanteFilter !== 'all' && !m.cooperante.toLowerCase().includes(cooperanteFilter.toLowerCase())) return false;
@@ -633,150 +615,9 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
 
         <main className="mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9">
           {/* ========================================================= */}
-          {/* VISTA 1: CRONOGRAMA                                       */}
+          {/* CRONOGRAMA: UNA SOLA VISTA VISUAL, CON 24 HITOS INTEGRADOS */}
           {/* ========================================================= */}
-          {(active === 'cronograma' || active === 'resumen') && (
-            <>
-              {active === 'cronograma' && (
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d7e6df] bg-white px-4 py-3 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#3d6653]">
-                    <LayoutGrid size={17} />
-                    <span>Explorar el cronograma</span>
-                  </div>
-                  <div role="group" aria-label="Seleccionar vista del cronograma" className="flex rounded-lg bg-[#edf4ef] p-1">
-                    <button type="button" data-chronogram-view="visual" aria-pressed={cronogramaVista === 'visual'}
-                      onClick={() => setCronogramaVista('visual')}
-                      className={cn('inline-flex min-h-9 items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition',cronogramaVista==='visual'?'bg-white text-[#176649] shadow-sm':'text-[#5b7166] hover:text-[#176649]')}>
-                      <LayoutGrid size={15}/> Vista visual
-                    </button>
-                    <button type="button" data-chronogram-view="detallada" aria-pressed={cronogramaVista === 'detallada'}
-                      onClick={() => setCronogramaVista('detallada')}
-                      className={cn('inline-flex min-h-9 items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition',cronogramaVista==='detallada'?'bg-white text-[#176649] shadow-sm':'text-[#5b7166] hover:text-[#176649]')}>
-                      <ListChecks size={15}/> Vista detallada
-                    </button>
-                  </div>
-                </div>
-              )}
-              {active === 'cronograma' && cronogramaVista === 'visual' ? (
-                <ChronogramVisual onShowDetailed={() => {setCronogramaVista('detallada'); setTipoHitoFilter('todos'); setSearch('');}} />
-              ) : (
-              <>
-              <Heading
-                title="Cronograma de Modernización e Hitos del Sector Ambiente"
-                subtitle="Decreto Supremo N.° 012-2026-MINAM · Plazo total de 120 días calendario (17/09/2026 al 15/01/2027)"
-                action={
-                  <Link href="/actualizar">
-                    <Button><FilePenLine size={16} /> Actualizar avance</Button>
-                  </Link>
-                }
-              />
-
-              {/* KPI CARDS CON CIFRAS OFICIALES */}
-              <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                <Kpi
-                  title="Mesas de Trabajo"
-                  value={cifrasOficiales.mesasTrabajo}
-                  detail="SG y Viceministerios"
-                  icon={Layers}
-                  color="green"
-                />
-                <Kpi
-                  title="Reuniones del proceso"
-                  value={57}
-                  detail="35 formulación · 11 ministro · 11 aprobación"
-                  icon={CalendarDays}
-                  color="blue"
-                />
-                <Kpi
-                  title="Sesiones con Ministro"
-                  value={cifrasOficiales.sesionesMinistro}
-                  detail="Validación directa en Despacho"
-                  icon={Target}
-                  color="green"
-                />
-                <Kpi
-                  title="Árboles y Diagnósticos"
-                  value={cifrasOficiales.arbolesAprobados}
-                  detail="100% formalizados en actas"
-                  icon={ClipboardCheck}
-                  color="gold"
-                />
-                <Kpi
-                  title="Socios Cooperantes"
-                  value={cifrasOficiales.cooperantes}
-                  detail="BM, BID, UE, GIZ, SERVIR"
-                  icon={Handshake}
-                  color="blue"
-                />
-              </div>
-
-              {/* CRONOGRAMA INTERACTIVO: FILTRO POR REALIZADOS Y PENDIENTES */}
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-lg border border-border bg-white p-1 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setTipoHitoFilter('todos')}
-                    className={cn(
-                      'rounded-md px-3.5 py-1.5 text-xs font-semibold transition',
-                      tipoHitoFilter === 'todos' ? 'bg-pine text-white' : 'text-muted hover:text-ink'
-                    )}
-                  >
-                    Todos los hitos ({hitosHojaRuta.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTipoHitoFilter('realizados')}
-                    className={cn(
-                      'flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition',
-                      tipoHitoFilter === 'realizados' ? 'bg-pine text-white' : 'text-muted hover:text-ink'
-                    )}
-                  >
-                    <CheckCircle2 size={14} /> Hitos realizados ({hitosHojaRuta.filter(h => h.tipo === 'Realizado').length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTipoHitoFilter('en-curso')}
-                    className={cn(
-                      'flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition',
-                      tipoHitoFilter === 'en-curso' ? 'bg-pine text-white' : 'text-muted hover:text-ink'
-                    )}
-                  >
-                    <Clock3 size={14} /> En curso ({hitosHojaRuta.filter(h => h.tipo === 'En Curso').length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTipoHitoFilter('pendientes')}
-                    className={cn(
-                      'flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition',
-                      tipoHitoFilter === 'pendientes' ? 'bg-pine text-white' : 'text-muted hover:text-ink'
-                    )}
-                  >
-                    <Clock3 size={14} /> Pendientes ({hitosHojaRuta.filter(h => h.tipo === 'Pendiente').length})
-                  </button>
-                </div>
-
-                <div className="relative w-full max-w-xs">
-                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                  <Input
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Buscar hito o responsable..."
-                    className="pl-9 h-9 text-xs"
-                  />
-                </div>
-              </div>
-
-              <MilestoneTimeline milestones={filteredHitos} />
-              <p className="mt-3 text-xs leading-relaxed text-muted">
-                Estado de hitos actualizado con instrucciones de SG al 22/11/2026. La validación IDP del 27/11
-                sigue sin acta que confirme su ejecución; el cronograma v3 del 25/11 propone una ventana
-                diferente (11–17/12).
-                {' '}<a href="https://drive.google.com/file/d/1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP/view" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar cronograma v3</a>
-              </p>
-              </>
-              )}
-            </>
-          )}
+          {(active === 'cronograma' || active === 'resumen') && <ChronogramVisual />}
 
           {/* ========================================================= */}
           {/* DOCUMENTO DE SEGUIMIENTO: AYUDA MEMORIA                   */}

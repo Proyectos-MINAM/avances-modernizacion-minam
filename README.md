@@ -21,13 +21,16 @@ Abrir **http://localhost:3000**.
 - `/propuestas` — Propuestas y documentos asociados.
 - `/sesiones` — Sesiones y actas.
 - `/actualizar` — Registro de avance por producto, responsable y observación.
-- `/cronograma` — Vista visual institucional (indicadores, 9 hitos clave interactivos, fases y seguimiento prioritario), con selector para recuperar la vista detallada anterior de los 24 hitos, filtros, búsqueda y ficha de cada actividad. Los colores y el indicador de 17/24 expresan **estado de los registros**, no avance físico o porcentual del proceso.
+- `/cronograma` — Una única vista visual institucional, sin barra de cambio de vistas: indicadores, 9 hitos clave interactivos, fases, seguimiento prioritario y explorador integrado de los 24 hitos (filtro de estado y mes, búsqueda, fecha, ficha y responsable). El indicador de 17/24 expresa **estado de los registros**, no avance físico o porcentual del proceso.
 - `/ayuda-memoria` — Vista previa en PDF (5 páginas) y descarga del Word original «Ayuda_Memoria_vff.docx», adjuntado el 25/11/2026 y fechado el 23/11/2026.
 - `/arboles-problemas` — Árboles interactivos; cada nodo ofrece un abstract descriptivo y enlaces al expediente de su mesa.
 - `/diagnosticos` — Índice de los documentos narrativos de diagnóstico y las actas disponibles en Drive.
 - `/gobernanza` — Biblioteca documental de gobernanza, con filtros, búsqueda, versiones y enlaces a los archivos de Drive.
 
 ### Trazabilidad de fuentes de la actualización
+
+- **Integración de vistas del cronograma (04/12/2026):** a petición del usuario, se retiró completamente la barra «Explorar el cronograma / Vista visual / Vista detallada» y se conservaron los elementos del diseño visual. Los controles de la vista anterior —24 hitos, filtros de estado y mes, búsqueda por hito o responsable, ficha, fechas y enlaces a fuentes— están ahora dentro de la misma página, en «Los 24 hitos del proceso». El botón «Consultar los 24 hitos» desplaza a esa sección y restablece los filtros. El enlace «Actualizar avance» se mantiene en el encabezado visual; las reglas y datos subyacentes no se modificaron.
+
 
 - **Rediseño visual del cronograma (04/12/2026):** pantalla principal más visual con cinco indicadores sustentados en la información de la plataforma (11 mesas, 12 árboles, 57 sesiones reportadas en el informe de los 70 días, 7 espacios de diálogo realizados y 5 organismos de apoyo), nueve hitos seleccionados **sin sustituir los 24 originales**, tres fases descritas cualitativamente y seguimiento prioritario con fechas/status existentes. Se conserva la vista detallada como alternativa accesible. No se presenta porcentaje de avance físico no sustentado; el indicador 17/24 cuenta los hitos con estado «Realizado». El hito IDP del 27/11 no se da por ejecutado y su discrepancia con el cronograma v3 permanece visible.
 
