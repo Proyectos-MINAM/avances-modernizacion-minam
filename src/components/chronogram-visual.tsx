@@ -12,6 +12,7 @@ import type { HitoHojaRuta } from '@/data/minam-real';
 import { cifrasOficiales, espaciosDialogoReales, hitosHojaRuta, mesasReales } from '@/data/minam-real';
 import { cn } from '@/lib/utils';
 import { driveFile } from '@/data/documentary';
+import { auditCutoff, processSources, timelineExceptions } from '@/data/process-audit';
 
 const prominentIds = [8, 9, 11, 16, 17, 18, 20, 19, 23];
 const featuredLabels: Record<number, string> = {
@@ -139,6 +140,30 @@ export default function ChronogramVisual() {
               <h2 className="mt-3 text-[12px] font-bold leading-snug">{title}</h2>
               <p className="mt-1 text-[11px] leading-snug text-[#5d716e]">{caption}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-[16px] border border-[#e8d8ac] bg-gradient-to-r from-[#fffbec] to-[#fffefa] p-4 sm:px-6 sm:py-5" data-testid="auditoria-hitos" aria-labelledby="cronovisual-audit-title">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.11em] text-[#9a6a1f]">Verificación documental · {auditCutoff}</p>
+            <h2 id="cronovisual-audit-title" className="mt-1 text-[17px] font-extrabold text-[#674a22]">Hitos con fechas por conciliar</h2>
+            <p className="mt-1 max-w-3xl text-[12px] leading-relaxed text-[#715f46]">
+              La presentación de trabajo del 04/12 incorpora una secuencia de referencia distinta de la hoja de ruta anterior.
+              Se conservan los estados que no tienen acta nueva: <strong>no se marca un hito como realizado solamente porque su fecha haya pasado</strong>.
+            </p>
+          </div>
+          <a href={processSources.bid.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#eddaa8] bg-white px-3 py-2 text-[11px] font-bold text-[#835b1b] hover:bg-[#fff3d9]">Presentación 04/12 <ExternalLink size={15}/></a>
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {timelineExceptions.map(item=>(
+            <details key={item.code} className="rounded-xl border border-[#efdfbd] bg-white px-3 py-3">
+              <summary className="cursor-pointer text-[11px] font-extrabold text-[#684a24]">
+                <span className="mr-2 rounded-md bg-[#fff1d2] px-2 py-1 text-[10px]">{item.code}</span>{item.label}
+              </summary>
+              <p className="mt-3 text-[11px] leading-relaxed text-[#655743]">{item.finding}</p>
+            </details>
           ))}
         </div>
       </section>

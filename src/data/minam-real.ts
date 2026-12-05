@@ -77,7 +77,7 @@ export interface ReunionCooperanteReal {
   tema: string;
   acuerdos: string;
   participantesMINAM: string;
-  estado: 'Realizada' | 'Programada' | 'Confirmada / Programada';
+  estado: 'Realizada' | 'Programada' | 'Por confirmar' | 'Confirmada / Programada';
   documentoRef?: string;
 }
 
@@ -257,7 +257,7 @@ export const hitosHojaRuta: HitoHojaRuta[] = [
     numero: 18,
     fecha: '2026-11-17',
     titulo: 'Ciclo de Espacios de Diálogo Ciudadano y Sectorial',
-    descripcion: 'Espacios de diálogo iniciados el 17 de noviembre, con encuentros realizados con jóvenes y sociedad civil y agenda programada con otros actores hasta el 11 de diciembre de 2026.',
+    descripcion: 'Espacios iniciados el 17 de noviembre: siete encuentros realizados y 89 participaciones reportadas hasta el 30 de noviembre. La agenda del 27/11 contempla convocatorias hasta el 15/12, con actividades cuya ejecución debe ratificarse.',
     tipo: 'En Curso',
     entidadResponsable: 'MINAM / Facilitación GIZ',
   },
@@ -265,7 +265,7 @@ export const hitosHojaRuta: HitoHojaRuta[] = [
     numero: 19,
     fecha: '2026-12-11',
     titulo: 'Identificación y Selección de Medidas de Reforma',
-    descripcion: 'Selección técnica de las medidas normativas, organizacionales y de procesos para la modernización.',
+    descripcion: 'Identificación y selección técnica en curso. La presentación de trabajo del 04/12 ubica el listado de alternativas el 30/11, los aportes y dirimencias el 11/12 y la priorización IDP el 17/12; no se dispone de acta que permita certificar resultados ni conciliar estas fechas con el hito operativo.',
     tipo: 'En Curso',
     entidadResponsable: 'Mesas Técnicas / Consultores',
   },
@@ -273,7 +273,7 @@ export const hitosHojaRuta: HitoHojaRuta[] = [
     numero: 20,
     fecha: '2026-11-27',
     titulo: 'Validación de Medidas de Reforma por la Instancia',
-    descripcion: 'Reunión plenaria de la Instancia Directiva del Proceso (IDP) para validar la matriz de reformas.',
+    descripcion: 'La fecha 27/11 proviene de la actualización directa de SG; su ejecución y acta no se han verificado. La presentación BID del 04/12 muestra una priorización por la IDP para el 17/12 (no necesariamente el mismo hito); corresponde conciliar ambos registros con OGPP/SG.',
     tipo: 'Pendiente',
     entidadResponsable: 'Instancia Directiva del Proceso (IDP)',
   },
@@ -1188,9 +1188,9 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     organismo: 'Unión Europea',
     tipo: 'Mesa Técnica',
     tema: 'Mesa 9: reunión de experto UE con SG y GA (15:00–16:00, virtual).',
-    acuerdos: 'Programada según agenda del 27/11; realización y acuerdos pendientes de verificación.',
+    acuerdos: 'Prevista en la agenda del 27/11 para el 01/12. Al corte de revisión del 04/12 no se identificó acta ni confirmación de ejecución.',
     participantesMINAM: 'SG y GA según agenda; no se detalla nómina.',
-    estado: 'Programada',
+    estado: 'Por confirmar',
   },
   {
     id: 'RC-22',
@@ -1198,9 +1198,9 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     organismo: 'Unión Europea',
     tipo: 'Mesa Técnica',
     tema: 'Mesa 3: revisión preliminar de alternativas de reforma con equipo UE (16:00–17:30, Sala SG).',
-    acuerdos: 'Programada según agenda del 27/11; realización y acuerdos pendientes de verificación.',
+    acuerdos: 'Prevista en la agenda del 27/11 para el 02/12. Al corte de revisión del 04/12 no se identificó acta ni confirmación de ejecución.',
     participantesMINAM: 'Mesa 3; no se detalla nómina.',
-    estado: 'Programada',
+    estado: 'Por confirmar',
   },
   {
     id: 'RC-23',
@@ -1208,9 +1208,9 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     organismo: 'Unión Europea',
     tipo: 'Mesa Técnica',
     tema: 'Mesa 9: reunión con cooperante UE y SM (15:00–16:00, despacho ministerial).',
-    acuerdos: 'Programada según agenda del 27/11; acuerdos aún no disponibles.',
+    acuerdos: 'Prevista para el 04/12, 15:00–16:00. Sin acta o confirmación de realización en las fuentes consultadas al cierre del 04/12.',
     participantesMINAM: 'SM según agenda; no se detalla nómina.',
-    estado: 'Programada',
+    estado: 'Por confirmar',
   },
   {
     id: 'RC-24',
@@ -1218,9 +1218,9 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     organismo: 'Unión Europea',
     tipo: 'Mesa Técnica',
     tema: 'Mesa 3: reunión con cooperante UE y SM (16:00–17:00, despacho ministerial).',
-    acuerdos: 'Programada según agenda del 27/11; acuerdos aún no disponibles.',
+    acuerdos: 'Prevista para el 04/12, 16:00–17:00. Sin acta o confirmación de realización en las fuentes consultadas al cierre del 04/12.',
     participantesMINAM: 'SM según agenda; no se detalla nómina.',
-    estado: 'Programada',
+    estado: 'Por confirmar',
   },
   {
     id: 'RC-25',
@@ -1352,10 +1352,10 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     id: 'ED-09',
     grupoActor: 'Pueblos indígenas u originarios — Grupo 02',
     fecha: '2026-12-04',
-    objetivo: 'Sesión del grupo 02 prevista en la agenda del 27/11 de 11:00 a 13:00, Sala GIZ (piso 16).',
+    objetivo: 'Sesión del grupo 02 prevista el 04/12 de 11:00 a 13:00 en Sala GIZ (piso 16). Existe una presentación preparada para esa fecha, pero la documentación consultada no acredita que la sesión se haya realizado.',
     facilitacion: 'GIZ (facilitación) / OGASA (coordinación)',
-    estado: 'Programado',
-    participantes: 'Coordinación con OGASA; sin cifra de asistentes consignada.',
+    estado: 'Por confirmar',
+    participantes: 'Pendiente de acta, lista de asistencia y confirmación de OGASA. No se infiere ejecución a partir de la presentación del 04/12.',
     modalidad: 'Presencial (Sala GIZ, piso 16)',
   },
   {

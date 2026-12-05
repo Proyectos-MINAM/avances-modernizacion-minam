@@ -16,6 +16,21 @@ let failures=0;async function test(name,fn){try{await fn();console.log('PASS',na
 await call('Page.enable');await call('Runtime.enable');await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:'/tmp/minam-review-downloads'});await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
 const routes=['/','/cronograma','/ayuda-memoria','/mesas','/sesiones','/arboles-problemas','/diagnosticos','/cuadro-correspondencia','/cooperantes','/reuniones-cooperantes','/espacios-dialogo','/gobernanza','/actualizar'];
 for(const p of routes)await test('desktop '+p,async()=>{await go(p);assert.equal(await count('main h1'),1);assert((await js('document.documentElement.scrollWidth-innerWidth'))<=1);assert.equal(await js('[...document.querySelectorAll("main button")].some(x=>/CSV|Exportar.*CSV/i.test(x.textContent))'),false)});
+await test('rediseño visual transversal de los 11 módulos restantes',async()=>{
+  const modules=['ayuda-memoria','mesas','sesiones','arboles-problemas','diagnosticos','cuadro-correspondencia','cooperantes','reuniones-cooperantes','espacios-dialogo','gobernanza','actualizar'];
+  for(const m of modules){
+    await go('/'+m);
+    assert.equal(await count('[data-section-story="'+m+'"]'),1,'Falta hero de '+m);
+    assert.equal(await count('main h1'),1,'Jerarquía de título duplicada en '+m);
+    assert(await js('document.querySelector("[data-section-story]").textContent.includes("Corte documental")'),'No se muestra corte para '+m);
+    assert(await js('getComputedStyle(document.querySelector("[data-section-story]")).borderRadius==="20px"'),'El estilo no se aplicó en '+m);
+  }
+  for(const m of ['sesiones','cuadro-correspondencia','cooperantes','reuniones-cooperantes','espacios-dialogo','arboles-problemas']){
+    await go('/'+m);
+    assert.equal(await count('[data-section-landscape="'+m+'"]'),1,'Falta distribución visual para '+m);
+    assert(await js('document.querySelector("[data-section-landscape] [role=img]").getAttribute("aria-label").length>10'));
+  }
+});
 await test('Ayuda Memoria: submenú y vista PDF + documento Word íntegro',async()=>{
   await go('/ayuda-memoria');
   const menu=await js('[...document.querySelectorAll("aside a")].map(a=>a.getAttribute("href"))');
@@ -40,6 +55,8 @@ await test('cronograma: una sola vista visual con información y navegación int
   assert.equal(await count('[data-featured-hito]'),9);
   assert.equal(await count('.chronovisual-phase'),3);
   assert.equal(await count('[data-hito]'),24);
+  assert.equal(await count('[data-testid="auditoria-hitos"] details'),4);
+  assert(await js('document.querySelector("[data-testid=auditoria-hitos]").textContent.includes("04/12/2026")'));
   assert.equal(await count('[data-hito][data-estado="Realizado"]'),17);
   assert.equal(await count('[data-hito][data-estado="En Curso"]'),2);
   assert.equal(await count('[data-hito][data-estado="Pendiente"]'),5);
@@ -109,7 +126,7 @@ await test('cronograma visual móvil: una sola pantalla sin desbordamiento',asyn
   assert(await js('document.documentElement.scrollWidth-innerWidth<=1'));
   await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
 });
-await test('gobernanza actualizada, filtro y búsqueda',async()=>{await go('/gobernanza');assert.equal(await count('.governance-item'),22);assert.equal(await count('aside a[href="/gobernanza"]'),1);assert(await js('document.querySelector("main").innerText.includes("Agenda de eventos del Proceso de Modernización")'));assert(await js('document.querySelector("main").innerText.includes("Cronograma del Proceso de Modernización v3")'));assert(await js('[...document.querySelectorAll(".governance-item a")].some(a=>a.href.includes("1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP"))'));await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Normativa").click()');assert.equal(await count('.governance-item'),2);await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Todos").click()');await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.governance-item'),0)});
+await test('gobernanza actualizada, filtro y búsqueda',async()=>{await go('/gobernanza');assert.equal(await count('.governance-item'),24);assert.equal(await count('aside a[href="/gobernanza"]'),1);assert(await js('document.querySelector("main").innerText.includes("Agenda de eventos del Proceso de Modernización")'));assert(await js('document.querySelector("main").innerText.includes("Cronograma del Proceso de Modernización v3")'));assert(await js('document.querySelector("main").innerText.includes("Avances y agenda de trabajo con equipo consultor BID")'));assert(await js('document.querySelector("main").innerText.includes("Presentación para el diálogo con pueblos indígenas")'));assert(await js('[...document.querySelectorAll(".governance-item a")].some(a=>a.href.includes("1qWbKEJP3VikO1zti6DjkCkr2sw2PwmWP"))'));await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Normativa").click()');assert.equal(await count('.governance-item'),2);await js('[...document.querySelectorAll(".governance-filters button")].find(x=>x.textContent==="Todos").click()');await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.governance-item'),0)});
 await test('mesas 11, detalle, búsqueda y filtro',async()=>{await go('/mesas');assert.equal(await count('.mesa-strip'),11);await click('.mesa-strip:nth-child(7) button');await wait(200);assert(await js('document.querySelector("#detalle-mesa-seleccionada h2").innerText.includes("tecnologías de información")'));await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.mesa-strip'),0);await input('');await wait(150);await select('Banco Mundial');await wait(150);assert(await count('.mesa-strip')>0&&await count('.mesa-strip')<11)});
 await test('cooperantes búsqueda y desplegable',async()=>{await go('/cooperantes');assert(await count('.profile-strip')>0);await click('.profile-strip');assert.equal(await count('details[open]'),1);await input('sin coincidencia xyz');await wait(150);assert.equal(await count('.profile-strip'),0)});
 await test('listado sin BID, conservando sus reuniones y correspondencia',async()=>{
@@ -125,6 +142,14 @@ await test('listado sin BID, conservando sus reuniones y correspondencia',async(
 });
 await test('correspondencia de 13 vínculos y doble asignación Mesa 7',async()=>{await go('/cuadro-correspondencia');assert.equal(await count('main tbody tr'),13);assert.equal(await js('[...document.querySelectorAll("main tbody tr")].filter(x=>x.cells[0].textContent.trim()==="Mesa 7").length'),2);await select('BID');await wait(150);assert.equal(await count('main tbody tr'),3);assert(await js('[...document.querySelectorAll("main tbody tr")].some(x=>x.cells[0].textContent.trim()==="Mesa 7")'));await select('SERVIR');await wait(150);assert.equal(await count('main tbody tr'),1)});
 await test('bitácora BM 25 y 27 nov y agenda UE dic',async()=>{await go('/reuniones-cooperantes');assert.equal(await count('main tbody tr'),25);assert(await js('document.querySelector("main").innerText.includes("RC-17")'));assert(await js('document.querySelector("main").innerText.includes("RC-18")'));assert(await js('document.querySelector("main").innerText.includes("RC-20")'));assert(await js('document.querySelector("main").innerText.includes("RC-25")'));assert(await js('[...document.querySelectorAll("main tbody tr")].filter(tr=>tr.textContent.includes("25/11")||tr.textContent.includes("2026-11-25")).length>=2'));assert(await js('document.querySelector("main").innerText.includes("27/11/2026")'));assert(await js('document.querySelector("main").innerText.includes("No se presume su ejecución")'))});
+await test('cuatro reuniones UE de diciembre: por confirmar, no realizadas',async()=>{
+  await go('/reuniones-cooperantes');
+  for(const id of ['RC-21','RC-22','RC-23','RC-24']){
+    assert(await js('[...document.querySelectorAll("main tbody tr")].some(tr=>tr.textContent.includes('+JSON.stringify(id)+')&&tr.textContent.includes("Por confirmar"))'),'No tiene estado verificable '+id);
+  }
+  assert(await js('document.querySelector("[data-section-landscape]").textContent.includes("Por confirmar")'));
+  assert(await js('document.querySelector("[data-section-landscape]").textContent.includes("4")'));
+});
 await test('diálogo desplegable',async()=>{await go('/espacios-dialogo');assert(await count('.dialogue-strip')>0);await click('.dialogue-strip');assert.equal(await count('details[open]'),1)});
 await test('galerías de 13 espacios: 15 fotos locales y nombres conservados',async()=>{
   await go('/espacios-dialogo');
@@ -169,14 +194,14 @@ await test('diálogos consolidados: 7 realizados y 89 participaciones documentad
   await go('/espacios-dialogo');
   assert.equal(await count('.dialogue-strip'),13);
   assert.equal(await js('[...document.querySelectorAll(".dialogue-strip")].filter(x=>x.querySelector(".record-side > span")?.textContent.trim()==="Realizado").length'),7);
-  assert.equal(await js('[...document.querySelectorAll(".dialogue-strip")].filter(x=>x.querySelector(".record-side > span")?.textContent.trim()==="Programado").length'),3);
-  assert.equal(await js('[...document.querySelectorAll(".dialogue-strip")].filter(x=>x.querySelector(".record-side > span")?.textContent.trim()==="Por confirmar").length'),3);
+  assert.equal(await js('[...document.querySelectorAll(".dialogue-strip")].filter(x=>x.querySelector(".record-side > span")?.textContent.trim()==="Programado").length'),2);
+  assert.equal(await js('[...document.querySelectorAll(".dialogue-strip")].filter(x=>x.querySelector(".record-side > span")?.textContent.trim()==="Por confirmar").length'),4);
   const rows=await js('[...document.querySelectorAll(".dialogue-strip")].map(x=>({name:x.querySelector("h3").innerText,date:x.querySelector(".record-date strong").innerText,state:x.querySelector(".record-side").innerText}))');
   assert.deepEqual(rows.map(x=>x.date),['2026-11-17','2026-11-17','2026-11-19','2026-11-20','2026-11-23','2026-11-24','2026-11-30','2026-12-02','2026-12-04','2026-12-07','2026-12-11','2026-12-14','2026-12-15']);
   assert(rows[4].name.includes('trayectoria')&&rows[4].state.includes('Realizado'));
   assert(rows[5].name.includes('Academia')&&rows[5].state.includes('Realizado'));
   assert(rows[6].name.includes('gobernanza ambiental')&&rows[6].state.includes('Realizado'));
-  assert(rows[8].name.includes('Grupo 02')&&rows[8].state.includes('Programado'));
+  assert(rows[8].name.includes('Grupo 02')&&rows[8].state.includes('Por confirmar'));
   assert(rows[11].name.includes('Ejecutivo')&&rows[12].name.includes('Gremios'));
   assert(await js('document.querySelector("main").innerText.includes("89")'));
   assert.equal(await js('[...document.querySelectorAll(".dialogue-entry .record-expanded strong.text-lg")].reduce((n,e)=>n+Number(e.textContent),0)'),89);
@@ -202,12 +227,12 @@ await test('diálogos consolidados: 7 realizados y 89 participaciones documentad
   assert(await js('document.querySelector(".dialogue-entry:has([data-dialogue-gallery=ED-07]) .record-expanded details").open'));
   assert(await js('document.querySelector(".dialogue-entry:has([data-dialogue-gallery=ED-07]) .record-expanded details").textContent.includes("Organizaciones representadas por asistentes")'));
   assert(await js('document.querySelector(".dialogue-entry:has([data-dialogue-gallery=ED-07]) .record-expanded details div").getBoundingClientRect().height>0'));
-  await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==="Programados (3)").click()');
+  await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==="Programados (2)").click()');
   await wait(150);
-  assert.equal(await count('.dialogue-strip'),3);
-  await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==="Por confirmar (3)").click()');
+  assert.equal(await count('.dialogue-strip'),2);
+  await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==="Por confirmar (4)").click()');
   await wait(150);
-  assert.equal(await count('.dialogue-strip'),3);
+  assert.equal(await count('.dialogue-strip'),4);
   await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==="Realizados (7)").click()');
   await wait(150);
   assert.equal(await count('.dialogue-strip'),7);

@@ -52,6 +52,7 @@ import { cn } from '@/lib/utils';
 import { officialTreeFor } from '@/data/official-trees';
 import ProblemTreeView from './problem-tree';
 import ChronogramVisual from './chronogram-visual';
+import { SectionVisualHeading, SectionVisualLandscape } from './section-visual';
 import GovernanceLibrary from './governance-library';
 import DialogueGallery from './dialogue-gallery';
 import { photosForDialogue } from '@/data/dialogue-photos';
@@ -77,15 +78,12 @@ function cooperatorBadgeClass(org: string) {
   return 'bg-[#edf4f8] text-[#3b5e71] border-[#cddce4]';
 }
 
-function Heading({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+function Heading({ section, title, subtitle, action }: { section: string; title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-7 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
-      <div>
-        <h1 className="text-2xl font-bold text-ink md:text-[26px]">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-      </div>
-      {action}
-    </div>
+    <>
+      <SectionVisualHeading section={section} title={title} subtitle={subtitle} action={action}/>
+      <SectionVisualLandscape section={section}/>
+    </>
   );
 }
 
@@ -103,9 +101,9 @@ function Kpi({
   color?: 'green' | 'blue' | 'gold' | 'red';
 }) {
   return (
-    <Card className="relative min-h-[120px] overflow-hidden p-5 border-t-[3px] border-t-pine">
+    <Card className={cn('minam-visual-kpi relative min-h-[120px] overflow-hidden p-5',`minam-visual-kpi--${color}`)}>
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-muted">{title}</span>
+        <span className="minam-visual-kpi-label text-xs font-semibold text-muted">{title}</span>
         <span
           className={cn(
             'rounded-lg p-2',
@@ -121,7 +119,7 @@ function Kpi({
           <Icon size={17} />
         </span>
       </div>
-      <div className="mt-2 text-2xl font-bold leading-none text-ink md:text-[28px]">{value}</div>
+      <div className="minam-visual-kpi-value mt-2 text-2xl font-extrabold leading-none text-ink md:text-[28px]">{value}</div>
       {detail && <p className="mt-2 text-xs text-muted">{detail}</p>}
     </Card>
   );
@@ -613,7 +611,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9">
+        <main className="minam-visual-module mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9" data-active-module={active}>
           {/* ========================================================= */}
           {/* CRONOGRAMA: UNA SOLA VISTA VISUAL, CON 24 HITOS INTEGRADOS */}
           {/* ========================================================= */}
@@ -624,7 +622,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'ayuda-memoria' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Ayuda Memoria"
                 subtitle="Reorganización MINAM · Estado de avance · Lima, 23 de noviembre de 2026"
               />
@@ -680,7 +678,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'mesas' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Mesas de Trabajo: Información General"
                 subtitle="Ejes temáticos, directores y líderes responsables, integrantes acreditados por órgano y acompañamiento técnico internacional"
                 action={
@@ -847,7 +845,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'sesiones' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Mesas de Trabajo: Sesiones Realizadas"
                 subtitle="Resumen del informe parcial y registros disponibles de las sesiones"
               />
@@ -960,7 +958,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'arboles-problemas' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Árboles de Problemas por Mesa Técnica"
                 subtitle="Diagnóstico metodológico causa-efecto de los 12 árboles aprobados formalmente en actas para la modernización del MINAM"
               />
@@ -1010,7 +1008,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'diagnosticos' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Mesas de Trabajo: Diagnósticos Preliminares"
                 subtitle="Informes oficiales aprobados en actas de sesión para la modernización institucional y nuevo ROF"
               />
@@ -1078,7 +1076,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'cuadro-correspondencia' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Cuadro de Correspondencia entre Cooperantes y Mesas"
                 subtitle="Correspondencia por mesa y organismo; seguimiento de reuniones complementado con la agenda del 27/11/2026"
               />
@@ -1153,7 +1151,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'cooperantes' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Cooperantes: Directorio de Consultores y Especialistas"
                 subtitle="Directorio de especialistas del Banco Mundial, Unión Europea y GIZ. Los integrantes del BID se consultan mediante su registro de reuniones."
               />
@@ -1214,7 +1212,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'reuniones-cooperantes' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Cooperantes: Registro de Reuniones de Coordinación"
                 subtitle="Bitácora cronológica de reuniones técnicas, mesas bilaterales con IPIs, ensayos y comités con organismos cooperantes"
               />
@@ -1296,14 +1294,14 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'espacios-dialogo' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Espacios de Diálogo Multiactor"
                 subtitle="Resultados y programación del 17 de noviembre al 15 de diciembre de 2026 · Facilitación por GIZ"
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23, 24 y 30 de noviembre" icon={MessagesSquare} color="green" />
-                <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="4, 14 y 15 de diciembre" icon={CalendarDays} color="blue" />
+                <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="14 y 15 de diciembre" icon={CalendarDays} color="blue" />
                 <Kpi title="Por Confirmar" value={espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length} detail="Fechas o realización sin confirmar" icon={Handshake} color="gold" />
                 <Kpi title="Participaciones Reportadas" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').reduce((total, e) => total + (e.asistentesReportados ?? 0), 0)} detail="Suma por sesión; no personas únicas" icon={Users} color="green" />
               </div>
@@ -1336,6 +1334,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                   Se confirman siete encuentros, incluido el del 30/11. Los dos bloques de ONG registran
                   5 y 9 asistentes en el consolidado. Hay dos diferencias entre consolidado y nómina
                   (juventudes virtuales y primer bloque ONG), detalladas en cada ficha.
+                  La sesión indígena del 04/12 pasó a «Por confirmar»: existe una presentación preparada, pero no se identificó acta o lista de asistencia que acredite ejecución.
                   «Por confirmar» indica fecha no ratificada o ejecución no acreditada; no significa cancelación.
                   {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar agenda del 27/11</a>
                 </p>
@@ -1420,7 +1419,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'gobernanza' && (
             <>
-              <Heading
+              <Heading section={active}
                 title="Documentos de Gobernanza de Proceso"
                 subtitle="Base normativa, lineamientos, instrumentos de gestión, actas de la Instancia Directiva y seguimiento documental del proceso"
               />
@@ -1433,7 +1432,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
           {/* ========================================================= */}
           {active === 'actualizar' && (
             <div className="max-w-2xl mx-auto">
-              <Heading
+              <Heading section={active}
                 title="Registro y Actualización de Avance"
                 subtitle="Formulario institucional para consignar avances de mesas, acuerdos y sesiones técnicas"
               />
