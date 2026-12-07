@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
+  ArrowRight,
   CalendarRange,
   Layers,
   ChevronDown,
@@ -363,6 +364,14 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               >
                 <BarChart3 size={15} />
                 <span>Centro de Reportes</span>
+              </Link>
+              <Link
+                href="/agenda"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2 rounded-md border-l-[3px] border-transparent px-2.5 py-2 text-[12.5px] font-medium text-[#4f646a] transition hover:bg-[#f1f6f5] hover:text-ink"
+              >
+                <CalendarDays size={15}/>
+                <span>Agenda de reuniones</span>
               </Link>
               <Link
                 href="/ayuda-memoria"
@@ -833,6 +842,9 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                 title="Mesas de Trabajo: Sesiones Realizadas"
                 subtitle="Resumen del informe parcial y registros disponibles de las sesiones"
               />
+              <Link href="/agenda?tipo=Mesas%20t%C3%A9cnicas" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
+                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Explorar todas las reuniones de mesas en Google Calendar: anteriores y próximas</span><ArrowRight size={17}/>
+              </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Reuniones del proceso" value={57} detail="Informe parcial de los 70 días" icon={CalendarDays} color="green" />
@@ -1200,6 +1212,9 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                 title="Cooperantes: Registro de Reuniones de Coordinación"
                 subtitle="Bitácora cronológica de reuniones técnicas, mesas bilaterales con IPIs, ensayos y comités con organismos cooperantes"
               />
+              <Link href="/agenda?tipo=Cooperaci%C3%B3n" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
+                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Ver la agenda consolidada de cooperación de ambos calendarios</span><ArrowRight size={17}/>
+              </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Reuniones Registradas" value={reunionesCooperantesReales.length} detail="Realizadas y programadas identificadas" icon={CalendarCheck} color="green" />
@@ -1282,6 +1297,9 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                 title="Espacios de Diálogo Multiactor"
                 subtitle="Resultados y programación del 17 de noviembre al 15 de diciembre de 2026 · Facilitación por GIZ"
               />
+              <Link href="/agenda?tipo=Espacios%20de%20di%C3%A1logo" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
+                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Consultar encuentros anteriores y programados en Google Calendar</span><ArrowRight size={17}/>
+              </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23, 24 y 30 de noviembre" icon={MessagesSquare} color="green" />

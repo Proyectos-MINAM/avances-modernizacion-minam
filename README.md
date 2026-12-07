@@ -15,6 +15,8 @@ Abrir **http://localhost:3000**.
 
 ## Pantallas
 
+- `/agenda` — **Agenda histórica y futura de reuniones** de modernización. Dos calendarios (OGPP principal y Reforma), consolidación de duplicados, clasificación por cooperación/mesa/diálogo/coordinación, búsqueda y filtros. Lectura del 07/12/2026: **58 actividades únicas** (54 con horario concluido y 4 futuras al inicio del día). La hora vencida **no acredita realización**. Se añadieron enlaces desde las secciones de Sesiones, Cooperantes, Diálogo y Centro de Reportes. `/api/agenda` proporciona información saneada; la lectura automática de Google Calendar requiere configurar una identidad de servidor autorizada en Vercel. Ver `docs/CALENDAR_INTEGRACION_2026-12-07.md`.
+
 - `/reporteria` — Centro de Reportes Ejecutivos para el ministro: cinco láminas visuales basadas en registros documentados, interacción de mesas y cooperantes, fotografías de diálogo, modo lectura integral, paneles de detalle contextual (problemas y avances por mesa, asistentes por encuentro, acuerdos por reunión, fuentes por hito) y botón **Imprimir / PDF** del navegador. En el menú de Planificación aparece **entre Cronograma y Ayuda Memoria**. No ejecuta sincronización Calendar/Drive ni exportación PPTX. El reporte indica corte documental y no sustituye la validación institucional. Ver `docs/REPORTERIA_EJECUTIVA.md`.
 
 - `/` — Resumen ejecutivo, gráficos y alertas.

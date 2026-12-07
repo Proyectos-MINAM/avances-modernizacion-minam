@@ -1,0 +1,717 @@
+{
+  "snapshotDate": "2026-12-07",
+  "description": "Lectura de los calendarios OGPP y Reforma. Solo título, inicio/fin y estado de agenda; sin datos personales ni enlaces privados.",
+  "events": [
+    {
+      "source": "ogpp",
+      "summary": "revisión de arboles de problemas",
+      "start": "2026-10-15T09:00:00-05:00",
+      "end": "2026-10-15T12:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "reunión TDR cooperación",
+      "start": "2026-10-19T10:00:00-05:00",
+      "end": "2026-10-19T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "reunión con dircom espacio web para participación",
+      "start": "2026-10-23T14:30:00-05:00",
+      "end": "2026-10-23T15:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Exposición de Árbol Mesa 2 Servicios Simplificación",
+      "start": "2026-10-26T11:00:00-05:00",
+      "end": "2026-10-26T11:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Exposición Árbol Mesa 4 Cierre Brechas",
+      "start": "2026-10-26T11:30:00-05:00",
+      "end": "2026-10-26T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión con el bid y sg",
+      "start": "2026-10-27T14:00:00-05:00",
+      "end": "2026-10-27T15:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "reunión con giz para metodología de espacios de diálogo",
+      "start": "2026-10-27T21:00:00-05:00",
+      "end": "2026-10-27T22:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión coordinación Espacios de Diálogo- Proceso de Modernización",
+      "start": "2026-11-02T10:00:00-05:00",
+      "end": "2026-11-02T11:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Sesión de mesas de trabajo sobre diagnóstico",
+      "start": "2026-11-02T17:00:00-05:00",
+      "end": "2026-11-02T17:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión coordinación proceso modernización. Eje 6",
+      "start": "2026-11-03T16:00:00-05:00",
+      "end": "2026-11-03T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión coordinación proceso de modernización (Eje 9)",
+      "start": "2026-11-03T17:00:00-05:00",
+      "end": "2026-11-03T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Diagnóstico Mesa 2 Servicios al ciudadano y simplificación administrativa",
+      "start": "2026-11-05T16:45:00-05:00",
+      "end": "2026-11-05T17:45:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Diagnóstico Mesa 1 Gobernanza",
+      "start": "2026-11-06T15:30:00-05:00",
+      "end": "2026-11-06T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión - Ensayo Espacios de Diálogo con GIZ",
+      "start": "2026-11-10T15:00:00-05:00",
+      "end": "2026-11-10T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión coordinación con experto BID (proceso de modernización Minam)",
+      "start": "2026-11-10T16:00:00-05:00",
+      "end": "2026-11-10T17:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión de coordinación facilitadores",
+      "start": "2026-11-13T11:00:00-05:00",
+      "end": "2026-11-13T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Coordinación ESPACIOS DE DIALOGO CON JOVENES",
+      "start": "2026-11-13T16:00:00-05:00",
+      "end": "2026-11-13T17:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Coordinación Espacio Diálogo 1: JUVENTUDES",
+      "start": "2026-11-14T15:00:00-05:00",
+      "end": "2026-11-14T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con actores juveniles",
+      "start": "2026-11-17T10:00:00-05:00",
+      "end": "2026-11-17T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Problemas Comunes-Árboles",
+      "start": "2026-11-17T12:30:00-05:00",
+      "end": "2026-11-17T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con actores juveniles (virtual)",
+      "start": "2026-11-17T16:00:00-05:00",
+      "end": "2026-11-17T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Problemas Comunes",
+      "start": "2026-11-18T09:00:00-05:00",
+      "end": "2026-11-18T09:15:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Mesa 3 - Reunión virtual IIAP - Equipo consultor UE",
+      "start": "2026-11-18T10:00:00-05:00",
+      "end": "2026-11-18T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Coordinaciones MyR",
+      "start": "2026-11-19T08:30:00-05:00",
+      "end": "2026-11-19T09:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "MESA 3 - Reunión híbrida INAIGEM - Consultores UE",
+      "start": "2026-11-19T10:00:00-05:00",
+      "end": "2026-11-19T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con ONG y sociedad civil - Grupo 1",
+      "start": "2026-11-19T10:00:00-05:00",
+      "end": "2026-11-19T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "MESA 3 - Reunión presencial VMDERN - DGOTGIRN- Consultores UE",
+      "start": "2026-11-19T14:00:00-05:00",
+      "end": "2026-11-19T15:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "REUNIÓN DE TRABAJO EQUIPO BANCO MUNDIAL",
+      "start": "2026-11-19T14:30:00-05:00",
+      "end": "2026-11-19T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Mesa 3 - Reunión presencial DGCCD - equipo consultor UE",
+      "start": "2026-11-19T15:00:00-05:00",
+      "end": "2026-11-19T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Mesa 3 - Reunión presencial VMGA - Consultores UE",
+      "start": "2026-11-19T16:00:00-05:00",
+      "end": "2026-11-19T17:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con ONG y sociedad civil - Grupo 2",
+      "start": "2026-11-20T10:00:00-05:00",
+      "end": "2026-11-20T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Metodología Identificación Alternativas de Medidas de Reforma MT 5, 7 y 11",
+      "start": "2026-11-20T12:00:00-05:00",
+      "end": "2026-11-20T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Mesa 3 - Reunión presencial IGP - Equipo consultor UE",
+      "start": "2026-11-20T15:30:00-05:00",
+      "end": "2026-11-20T18:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Metodología Identificación Alternativas de Medidas de Reforma MT 1, 2, 4, 6, 8 y 10",
+      "start": "2026-11-23T12:00:00-05:00",
+      "end": "2026-11-23T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con especialistas del sector",
+      "start": "2026-11-23T16:30:00-05:00",
+      "end": "2026-11-23T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Lideres MT+Cooperantes. Proceso de Modernización y Reorganización Sector Ambiental",
+      "start": "2026-11-23T16:30:00-05:00",
+      "end": "2026-11-23T17:15:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Coordinación proceso de modernización",
+      "start": "2026-11-24T10:00:00-05:00",
+      "end": "2026-11-24T11:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con Academia",
+      "start": "2026-11-24T16:00:00-05:00",
+      "end": "2026-11-24T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "MINAM–Banco Mundial | Seguimiento técnico Mesa 1/ Technical Follow-up",
+      "start": "2026-11-25T15:00:00-05:00",
+      "end": "2026-11-25T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión coordinación/proceso modernización",
+      "start": "2026-11-30T08:00:00-05:00",
+      "end": "2026-11-30T09:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Ponderación y Ranking de Alternativas (previa OGPP)",
+      "start": "2026-11-30T11:00:00-05:00",
+      "end": "2026-11-30T12:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión proceso modernización|EJE 10",
+      "start": "2026-11-30T12:00:00-05:00",
+      "end": "2026-11-30T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con actores del ejecutivo",
+      "start": "2026-11-30T15:00:00-05:00",
+      "end": "2026-11-30T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Presentación Listado de Alternativas de Medidas de Reforma",
+      "start": "2026-11-30T17:00:00-05:00",
+      "end": "2026-11-30T19:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Reunión seguimiento: Unión Europea/ Eje 3 proceso de modernización",
+      "start": "2026-12-02T17:00:00-05:00",
+      "end": "2026-12-02T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Espacio de diálogo con representantes de pueblos indígenes (Grupo 2)",
+      "start": "2026-12-04T11:00:00-05:00",
+      "end": "2026-12-04T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "MINAM–Banco Mundial | Seguimiento técnico Mesa 4 / Technical Follow-up",
+      "start": "2026-12-04T15:00:00-05:00",
+      "end": "2026-12-04T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Minam–Banco Mundial | Seguimiento técnico Eje 1 / Gobernanza",
+      "start": "2026-12-04T15:30:00-05:00",
+      "end": "2026-12-04T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "Minam–BID | Seguimiento técnico Ejes 2,7 y 10",
+      "start": "2026-12-04T16:30:00-05:00",
+      "end": "2026-12-04T18:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "SM - Banco Mundial | Proceso de modernización",
+      "start": "2026-12-07T15:00:00-05:00",
+      "end": "2026-12-07T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "SM- Unión Europea | Proceso de modernización- Eje 3",
+      "start": "2026-12-14T15:00:00-05:00",
+      "end": "2026-12-14T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con actores juveniles",
+      "start": "2026-11-17T10:00:00-05:00",
+      "end": "2026-11-17T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 3 - Reunión presencial SENAMHI - Equipo consultor UE",
+      "start": "2026-11-17T14:00:00-05:00",
+      "end": "2026-11-17T17:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con actores juveniles (virtual)",
+      "start": "2026-11-17T16:00:00-05:00",
+      "end": "2026-11-17T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 3 - Reunión virtual IIAP - Equipo consultor UE",
+      "start": "2026-11-18T10:00:00-05:00",
+      "end": "2026-11-18T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con ONG y sociedad civil - Grupo 1",
+      "start": "2026-11-19T10:00:00-05:00",
+      "end": "2026-11-19T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MESA 3 - Reunión híbrida INAIGEM - Consultores UE",
+      "start": "2026-11-19T10:00:00-05:00",
+      "end": "2026-11-19T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MESA 3 - Reunión presencial VMDERN - DGOTGIRN- Consultores UE",
+      "start": "2026-11-19T14:00:00-05:00",
+      "end": "2026-11-19T15:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "REUNIÓN DE TRABAJO EQUIPO BANCO MUNDIAL",
+      "start": "2026-11-19T14:30:00-05:00",
+      "end": "2026-11-19T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 3 - Reunión presencial DGCCD - equipo consultor UE",
+      "start": "2026-11-19T15:00:00-05:00",
+      "end": "2026-11-19T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 3 - Reunión presencial VMGA - Consultores UE",
+      "start": "2026-11-19T16:00:00-05:00",
+      "end": "2026-11-19T17:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con ONG y sociedad civil - Grupo 2",
+      "start": "2026-11-20T10:00:00-05:00",
+      "end": "2026-11-20T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Metodología Identificación Alternativas de Medidas de Reforma MT 5, 7 y 11",
+      "start": "2026-11-20T12:00:00-05:00",
+      "end": "2026-11-20T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 3 - Reunión presencial IGP - Equipo consultor UE",
+      "start": "2026-11-20T15:30:00-05:00",
+      "end": "2026-11-20T18:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Metodología Identificación Alternativas de Medidas de Reforma MT 1, 2, 4, 6, 8 y 10",
+      "start": "2026-11-23T12:00:00-05:00",
+      "end": "2026-11-23T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con especialistas del sector",
+      "start": "2026-11-23T16:30:00-05:00",
+      "end": "2026-11-23T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con Academia",
+      "start": "2026-11-24T16:00:00-05:00",
+      "end": "2026-11-24T18:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MINAM–Banco Mundial | Seguimiento técnico Mesa 1/ Technical Follow-up",
+      "start": "2026-11-25T15:00:00-05:00",
+      "end": "2026-11-25T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MINAM–Banco Mundial | Seguimiento técnico Mesa 4 / Technical Follow-up",
+      "start": "2026-11-25T15:00:00-05:00",
+      "end": "2026-11-25T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MINAM–Banco Mundial | Seguimiento técnico Mesa 6 / Technical Follow-up",
+      "start": "2026-11-27T11:00:00-05:00",
+      "end": "2026-11-27T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con actores del ejecutivo",
+      "start": "2026-11-30T15:00:00-05:00",
+      "end": "2026-11-30T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Presentación Listado de Alternativas de Medidas de Reforma",
+      "start": "2026-11-30T17:00:00-05:00",
+      "end": "2026-11-30T19:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Mesa 9 - Reunión Experto UE con SG y GA",
+      "start": "2026-12-01T15:30:00-05:00",
+      "end": "2026-12-01T16:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "MESA 3 - REUNIÓN PRESENCIAL SALA SG CON COOPERANTE UE",
+      "start": "2026-12-02T17:00:00-05:00",
+      "end": "2026-12-02T18:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "Espacio de diálogo con representantes de pueblos indígenes (Grupo 2)",
+      "start": "2026-12-04T11:00:00-05:00",
+      "end": "2026-12-04T13:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "REUNIÓN BANCO MUNDIAL CON SM",
+      "start": "2026-12-07T15:00:00-05:00",
+      "end": "2026-12-07T16:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "ESPACIO DE DIÁLOGO CON ACTORES DEL EJECUTIVO",
+      "start": "2026-12-14T11:00:00-05:00",
+      "end": "2026-12-14T12:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "reforma",
+      "summary": "ESPACIO DE DIÁLOGO CON GREMIOS - DESAYUNO EMPRESARIAL",
+      "start": "2026-12-15T08:00:00-05:00",
+      "end": "2026-12-15T10:00:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    },
+    {
+      "source": "ogpp",
+      "summary": "reunión preparación de reu de mesas con sm del día 28",
+      "start": "2026-10-27T20:00:00-05:00",
+      "end": "2026-10-28T21:30:00-05:00",
+      "status": "confirmed",
+      "visibility": "default",
+      "event_type": "default"
+    }
+  ]
+}

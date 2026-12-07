@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import snapshot from '../src/data/calendar-snapshot.json' with {type:'json'};
+import {
+  normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
+} from '../src/lib/calendar-meetings.ts';
+
+let tests=0;
+const check=(name,fn)=>{fn();tests++;console.log('PASS',name)};
+const raw=snapshot.events;
+const meetings=normalizeMeetings(raw);
+const cutoff=new Date('2026-12-07T00:05:00-05:00');
+
+check('79 registros de dos fuentes y 58 actividades únicas',()=>{
+  assert.equal(raw.length,79);
+  assert.equal(meetings.length,58);
+  assert.equal(meetings.filter(x=>x.sources.length===2).length,21);
+});
+check('Historial desde octubre y reuniones futuras en diciembre',()=>{
+  const months=Object.fromEntries(['2026-10','2026-11','2026-12'].map(m=>[m,meetings.filter(x=>x.start.startsWith(m)).length]));
+  assert.deepEqual(months,{'2026-10':8,'2026-11':40,'2026-12':10});
+  assert.equal(meetings.filter(x=>meetingState(x,cutoff)==='Finalizada en agenda').length,54);
+  assert.equal(meetings.filter(x=>meetingState(x,cutoff)==='Programada').length,4);
+});
+check('No se infiere estado realizada ni se importa una reserva de sala',()=>{
+  assert(!meetings.some(e=>e.title.toLowerCase().includes('sala ogpp') && !e.title.toLowerCase().includes('reunión')));
+  assert(!meetings.some(e=>meetingState(e,cutoff)==='Realizada'));
+  assert(!isRelevantMeeting({summary:'Modernización y Reorganización Sala OGPP',start:'2026-12-07T09:00:00-05:00',end:'2026-12-07T13:00:00-05:00',source:'ogpp'}));
+});
+check('Privacidad y omisión de datos identificables',()=>{
+  assert(!isRelevantMeeting({summary:'Reunión BID secreta',start:raw[0].start,end:raw[0].end,visibility:'private',source:'reforma'}));
+  assert(meetings.every(e=>!e.title.includes('@')&&!e.title.includes('https://')));
+  assert(meetings.every(e=>!('location' in e)&&!('attendees' in e)&&!('hangout_link' in e)&&!('description' in e)));
+});
+check('Clasificación de cooperantes y mesas',()=>{
+  assert.equal(organizationOf('SM- Unión Europea modernización Eje 3'),'Unión Europea');
+  assert.equal(mesaOf('Seguimiento técnico Mesa 10'),10);
+  assert.equal(categoryOf('Espacio de diálogo con actores juveniles'),'Espacios de diálogo');
+  assert.equal(categoryOf('MESA 3 - REUNIÓN CON COOPERANTE UE'),'Cooperación');
+  assert.equal(meetings.filter(x=>x.category==='Cooperación').length,22);
+});
+check('Se detecta un conflicto de hora final UE Mesa 3 y se unifica la reunión BM con SM',()=>{
+  const ue=meetings.filter(e=>e.start.startsWith('2026-12-02T17:00')&&e.organization==='Unión Europea');
+  assert.equal(ue.length,1);
+  assert.equal(ue[0].timeConflict,true);
+  const bm=meetings.filter(e=>e.start.startsWith('2026-12-07T15:00')&&e.organization==='Banco Mundial');
+  assert.equal(bm.length,1);
+  assert.equal(bm[0].sources.length,2);
+});
+check('Tentativa, cancelación y próxima cita no cuentan como realizadas',()=>{
+  const base=meetings[0];
+  assert.equal(meetingState({...base,calendarStatus:'tentative'},cutoff),'Por confirmar');
+  assert.equal(meetingState({...base,calendarStatus:'cancelled'},cutoff),'Cancelada');
+  assert.equal(meetingState({...base,start:'2026-12-20T10:00:00-05:00',end:'2026-12-20T11:00:00-05:00',calendarStatus:'confirmed'},cutoff),'Programada');
+});
+console.log('RESULT',tests,'test suites PASS');

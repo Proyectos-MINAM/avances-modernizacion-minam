@@ -231,10 +231,11 @@ function CooperationSlide({organismo,setOrganismo,onOpen}:{organismo:string;setO
         {latest&&<div className="er-coop-latest"><span>REGISTRO MÁS RECIENTE</span><b>{fmt(latest.fecha)} · {latest.estado}</b><p>{latest.tema}</p></div>}
         <button type="button" className="er-inline-explore" data-report-open-cooperation onClick={()=>onOpen({kind:'cooperacion',organismo})}>Desglosar reuniones y acuerdos <ArrowRight size={15}/></button>
         <Link href="/reuniones-cooperantes" className="er-text-link">Ver registro de reuniones <ArrowRight size={15}/></Link>
+        <Link href="/agenda?tipo=Cooperaci%C3%B3n" className="er-text-link">Explorar agenda Calendar: historial y próximas <CalendarDays size={15}/></Link>
       </div>
     </div>
     <div className="er-coop-footer"><span><Building2 size={17}/> {correspondenciaCooperantesMesas.length} vínculos organismo–mesa</span><span><ShieldCheck size={17}/> La agenda no confirma por sí sola la ejecución</span><span><CalendarDays size={17}/> {reunionesProgramadas} programadas</span></div>
-    <Caption>Fuente: registro de cooperación y agenda revisada al {auditCutoff}. No existe aún sincronización con Google Calendar; los cambios de agenda no se actualizan automáticamente.</Caption>
+    <Caption>Este panel conserva las cifras documentales del registro de cooperación al {auditCutoff}. La agenda de Google Calendar se consulta por separado; sus horarios no acreditan ejecución ni se suman automáticamente a las reuniones realizadas.</Caption>
   </div>;
 }
 
