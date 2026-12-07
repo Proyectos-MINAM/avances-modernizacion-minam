@@ -55,6 +55,18 @@ type GoogleEvent = {
   end?:{dateTime?:string;date?:string};
 };
 
+async function refreshOAuthToken(clientId:string, clientSecret:string, refreshToken:string) {
+  const response=await fetch(tokenUrl,{
+    method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({grant_type:'refresh_token',client_id:clientId,client_secret:clientSecret,refresh_token:refreshToken}),
+    cache:'no-store',signal:AbortSignal.timeout(12000),
+  });
+  if(!response.ok)throw new Error(`OAuth refresh returned HTTP ${response.status}`);
+  const data=await response.json() as {access_token?:string};
+  if(!data.access_token)throw new Error('Google OAuth did not return a token');
+  return data.access_token;
+}
+
 async function calendarEvents(token: string, calendarId: string, source: 'ogpp'|'reforma') {
   const events:CalendarRawMeeting[]=[];
   let tokenPage:string|undefined;
@@ -102,11 +114,11 @@ function sanitizedLiveTitle(summary:string):string {
 }
 
 const loadLiveCalendar=unstable_cache(async()=>{
-  const email=process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL!;
-  const key=process.env.GOOGLE_CALENDAR_PRIVATE_KEY!.replace(/\\n/g,'\n');
   const ids=process.env.GOOGLE_CALENDAR_IDS!.split(',').map(x=>x.trim());
-  if(ids.length!==2||ids.some(x=>!x))throw new Error('Exactly two calendar IDs are required');
-  const token=await serviceAccountToken(email,key);
+  if(ids.length!==2||ids.some(x=>!x)||ids[0]===ids[1])throw new Error('Exactly two distinct calendar IDs are required');
+  const token=process.env.GOOGLE_OAUTH_REFRESH_TOKEN
+    ? await refreshOAuthToken(process.env.GOOGLE_OAUTH_CLIENT_ID!,process.env.GOOGLE_OAUTH_CLIENT_SECRET!,process.env.GOOGLE_OAUTH_REFRESH_TOKEN)
+    : await serviceAccountToken(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL!,process.env.GOOGLE_CALENDAR_PRIVATE_KEY!.replace(/\\n/g,'\n'));
   const [ogpp,reforma]=await Promise.all([
     calendarEvents(token,ids[0],'ogpp'),
     calendarEvents(token,ids[1],'reforma'),
@@ -117,14 +129,15 @@ const loadLiveCalendar=unstable_cache(async()=>{
       ...x,title:sanitizedLiveTitle(x.title),
     })),
   };
-},['minam-calendar-agenda-v1'],{revalidate:900});
+},['minam-calendar-agenda-v2'],{revalidate:900});
 
 export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   const base:CalendarAgendaResponse={
     events:snapshotEvents,mode:'instantanea',lastSync:snapshot.snapshotDate,sourceCount:2,
   };
-  const configured=Boolean(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL
-    &&process.env.GOOGLE_CALENDAR_PRIVATE_KEY&&process.env.GOOGLE_CALENDAR_IDS);
+  const oauthConfigured=Boolean(process.env.GOOGLE_OAUTH_CLIENT_ID&&process.env.GOOGLE_OAUTH_CLIENT_SECRET&&process.env.GOOGLE_OAUTH_REFRESH_TOKEN);
+  const serviceConfigured=Boolean(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL&&process.env.GOOGLE_CALENDAR_PRIVATE_KEY);
+  const configured=Boolean(process.env.GOOGLE_CALENDAR_IDS&&(process.env.GOOGLE_OAUTH_REFRESH_TOKEN?oauthConfigured:serviceConfigured));
   if(!configured)return base;
   try {
     const {events,fetchedAt}=await loadLiveCalendar();
@@ -133,7 +146,7 @@ export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
     // Fallar ruidosamente en logs y en UI; no disfrazar un error de sincronización.
     console.error('[MINAM Calendar] Live synchronization failed:',error);
     return {...base,mode:'error',
-      error:'No se pudo sincronizar Google Calendar. Se muestran los datos de la última lectura guardada.',
+      error:'No se pudo sincronizar Google Calendar. Se muestra la instantánea documental incluida en la plataforma.',
     };
   }
 }
