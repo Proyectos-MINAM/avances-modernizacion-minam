@@ -149,7 +149,6 @@ function Table({ headers, children }: { headers: string[]; children: ReactNode }
 
 const ALL_SECTIONS = [
   'agenda',
-  'aportes',
   'reporteria',
   'cronograma',
   'ayuda-memoria',
@@ -369,7 +368,6 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                 <BarChart3 size={15} />
                 <span>Centro de Reportes</span>
               </Link>
-              <Link href="/aportes" onClick={() => setMenuOpen(false)} aria-current={active === "aportes" ? "page" : undefined} className={cn("flex items-center gap-2 rounded-md px-2.5 py-2 text-[12.5px]", active === "aportes" ? "bg-[#e7f3ef] font-semibold text-pine" : "text-[#4f646a]")}><BarChart3 size={15}/><span>Aportes ciudadanos</span></Link>
               <Link
                 href="/agenda"
                 onClick={() => setMenuOpen(false)}
@@ -591,7 +589,6 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
               <p className="text-sm font-semibold text-ink">
                 {active === 'cronograma' || active === 'resumen'
                   ? 'Cronograma Institucional y Hoja de Ruta'
-                  : active === 'aportes' ? 'Aportes ciudadanos'
                   : active === 'agenda' ? 'Agenda de reuniones'
                   : active === 'reporteria' ? 'Centro de Reportes Ejecutivos'
                   : active === 'mesas'
@@ -621,7 +618,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
         </header>
 
         <main className="minam-visual-module mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9" data-active-module={active}>
-          {(active === 'agenda' || active === 'reporteria' || active === 'aportes') && children}
+          {(active === 'agenda' || active === 'reporteria') && children}
           {/* ========================================================= */}
           {/* CRONOGRAMA: UNA SOLA VISTA VISUAL, CON 24 HITOS INTEGRADOS */}
           {/* ========================================================= */}

@@ -22,6 +22,6 @@ export function generateStaticParams() {
 export default async function Page({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   // Ruta retirada: no mostrar un formulario de registro, ni reutilizar una pantalla ajena.
-  if (section === 'actualizar') notFound();
+  if (section === 'actualizar' || section === 'aportes') notFound();
   return <Dashboard section={section} />;
 }
