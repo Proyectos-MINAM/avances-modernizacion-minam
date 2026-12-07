@@ -1,6 +1,7 @@
 export const excludedAporteCodes = new Set(['MINAM-2026-00001','MINAM-2026-00002']);
+export type AporteFicha={axis:string;name:string;email:string;region:string;text:string};
 export type Count = {label:string; count:number};
-export type AportesData = {mode:'automatico'|'no-configurado'|'error'; lastSync:string|null; total:number|null; ejes:Count[]; regiones:Count[]; meses:Count[]};
+export type AportesData = {mode:'automatico'|'no-configurado'|'error'; lastSync:string|null; total:number|null; ejes:Count[]; regiones:Count[]; meses:Count[]; fichas?:AporteFicha[]};
 export const emptyAportes=(mode:AportesData['mode']):AportesData=>({mode,lastSync:null,total:null,ejes:[],regiones:[],meses:[]});
 const regions=['Amazonas','Áncash','Apurímac','Arequipa','Ayacucho','Cajamarca','Callao','Cusco','Huancavelica','Huánuco','Ica','Junín','La Libertad','Lambayeque','Lima','Loreto','Madre de Dios','Moquegua','Pasco','Piura','Puno','San Martín','Tacna','Tumbes','Ucayali'];
 const norm=(s:unknown)=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
