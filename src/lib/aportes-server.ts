@@ -14,5 +14,5 @@ const load=unstable_cache(async()=>{
  const data=await res.json();const cols=data.valueRanges?.map((r:{values?:unknown[][]})=>r.values?.[0]||[]);
  if(!cols||cols.length!==4||!['Código de registro','Fecha de registro','Departamento','Eje temático'].every((h,i)=>cols[i][0]===h))throw new Error('Sheets header mismatch');
  return aggregateAportes(cols,new Date().toISOString());
-},['minam-aportes-v1'],{revalidate:300});
+},['minam-aportes-v2-exclude-tests'],{revalidate:300});
 export async function getAportes(){try{return await load();}catch(e){console.error('Aportes sync:',e instanceof Error?e.message:'unknown');return emptyAportes('error');}}
