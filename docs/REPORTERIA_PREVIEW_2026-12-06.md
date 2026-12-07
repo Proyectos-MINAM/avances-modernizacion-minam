@@ -16,6 +16,17 @@
 
 ## Funciones
 
+### Segunda iteración: información desmenuzada sin sobrecargar las láminas
+
+- **Panorama:** botón «Desglosar las etapas del proceso» abre los tres componentes del seguimiento (diagnóstico, participación y decisiones), los conteos de hitos y la fuente exacta. No se afirma porcentaje de avance físico.
+- **Mesas:** ficha visual por mesa con el último estado documental (recorte de lectura), y panel ampliado con el problema priorizado del informe de los 70 días, avances documentados, responsable y enlaces a diagnóstico, carpeta de evidencias y narrativa. No se da a entender que todos los archivos prueban todas las causas.
+- **Participación:** las barras señalan el actor y la fecha; al pulsar se ve objetivo, modalidad, facilitación y participaciones de cada uno de los siete encuentros. Las dos discrepancias de asistencia ED-02 y ED-03 figuran expresamente, sin publicar nóminas nominales.
+- **Cooperación:** el gráfico sigue comparando organismos; la ficha seleccionada indica el último registro por fecha, y «Desglosar reuniones y acuerdos» muestra la bitácora seleccionable de reuniones, sus temas, estados y acuerdos tal como constan en la fuente, sin incluir contactos ni invitaciones privadas.
+- **Decisiones:** cada uno de los cuatro hitos y cada alerta H-11/H-17/H-19/H-20 abre una ficha con fecha, responsable, descripción, discrepancias y enlaces a documentos de referencia.
+- Los detalles se muestran mediante **panel lateral contextual** que puede cerrarse con botón o tecla Escape. En la impresión/PDF se mantienen las cinco láminas limpias; la capa exploratoria es exclusiva de la web.
+
+Esta iteración conserva el mismo corte documental y no marca actividades adicionales como realizadas.
+
 - Cinco vistas navegables, pestañas, flechas de avance/retroceso y modo «Informe completo».
 - Fichas de mesa seleccionables y gráficos de reuniones filtrables por organismo.
 - Botón **Imprimir / PDF** que abre el diálogo nativo del navegador. Estilos de impresión preparan las cinco láminas en páginas horizontales; seleccionar «Guardar como PDF» en el navegador.

@@ -52,6 +52,17 @@ await test('Estructura: cinco láminas y controles navegables',async()=>{
   assert(await js('document.querySelector("[data-report-page=panorama]").textContent.includes("89")'));
   assert(!await js('document.body.textContent.includes("100% de avance físico")'));
 });
+await test('Panorama: desglosar cifras, etapas, fuentes y cerrar sin navegar',async()=>{
+  await click('[data-report-open-panorama]');await wait(90);
+  assert.equal(await count('[data-testid=report-detail-drawer]'),1);
+  assert.equal(await count('.er-dr-phase'),3);
+  assert.equal(await count('.er-dr-status-grid>div'),3);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("Cronograma del proceso v3")'));
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("17")'));
+  await click('.er-dr-close');await wait(70);
+  assert.equal(await count('[data-testid=report-detail-drawer]'),0);
+  assert.equal(await count('[data-report-page=panorama].is-active'),1);
+});
 await test('Navegación de cinco pantallas, adelante, atrás, límites',async()=>{
   assert(await js('document.querySelector("[data-report-prev]").disabled'));
   await click('[data-report-next]');await wait(90);
@@ -70,6 +81,12 @@ await test('Mesa: selección cambia ficha de responsable y cooperación',async()
   assert.equal(await count('[data-report-mesa="2"][aria-pressed="true"]'),1);
   assert(await js('document.querySelector("[data-testid=mesa-report-detail]").textContent.includes("Espinoza Salvatierra")'));
   assert(await js('document.querySelector("[data-testid=mesa-report-detail]").textContent.includes("BID")'));
+  assert(await js('document.querySelector("[data-testid=mesa-report-detail]").textContent.includes("ESTADO DOCUMENTAL MÁS RECIENTE")'));
+  await click('[data-report-open-mesa]');await wait(90);
+  assert(await js('document.querySelector(".er-dr-quote").textContent.includes("Deficiencias en la prestación")'));
+  assert.equal(await count('.er-dr-source-list .er-dr-source'),3);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("ÚLTIMO ESTADO DOCUMENTAL")'));
+  await click('.er-dr-close');
 });
 await test('Cooperación: 25 reuniones, filtro de organismo, reinicio',async()=>{
   await click('[data-report-tab=cooperacion]');
@@ -80,6 +97,17 @@ await test('Cooperación: 25 reuniones, filtro de organismo, reinicio',async()=>
   assert(await js('document.querySelector(".er-coop-context h3").textContent==="BID"'));
   await click('.er-coop-reset');
   assert(await js('document.querySelector(".er-coop-context h3").textContent==="Todas las reuniones registradas"'));
+  assert(await js('document.querySelector(".er-coop-latest").textContent.includes("REGISTRO MÁS RECIENTE")'));
+  await click('[data-report-coop=BID]');await wait(60);
+  await click('[data-report-open-cooperation]');await wait(90);
+  assert.equal(await count('[data-testid=report-detail-drawer]'),1);
+  assert(await count('[data-detail-meeting]')>0);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("BID")'));
+  const meeting=await js('document.querySelector("[data-detail-meeting]").getAttribute("data-detail-meeting")');
+  assert(meeting.startsWith('RC-'));
+  await click('[data-detail-meeting="'+meeting+'"]');
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("Acuerdos o constancia documental")'));
+  await click('.er-dr-close');
 });
 await test('Participación: gráficos de 7 encuentros y tres fotografías',async()=>{
   await click('[data-report-tab=participacion]');
@@ -87,12 +115,31 @@ await test('Participación: gráficos de 7 encuentros y tres fotografías',async
   assert.equal(await count('.er-photo img'),3);
   assert(await js('document.querySelector("[data-report-page=participacion]").textContent.includes("89")'));
   assert(await js('document.querySelector("[data-report-page=participacion]").textContent.includes("no equivale a 89 personas distintas")'));
+  assert.equal(await count('[data-report-dialogue]'),7);
+  await click('[data-report-dialogue="ED-02"]');await wait(90);
+  assert.equal(await count('[data-testid=report-detail-drawer]'),1);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("20")'));
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("19 entradas")'));
+  await click('[data-detail-dialog="ED-03"]');await wait(60);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("6 entradas")'));
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("ONG")'));
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await wait(90);
+  assert.equal(await count('[data-testid=report-detail-drawer]'),0);
 });
 await test('Decisiones: hitos y fuentes con cautela documental',async()=>{
   await click('[data-report-tab=decisiones]');
   assert.equal(await count('.er-roadmap-step'),4);
-  assert.equal(await count('.er-warning-list>div'),4);
+  assert.equal(await count('.er-warning-list>button'),4);
   assert(await js('document.querySelector("[data-report-page=decisiones]").textContent.includes("Validación de Medidas")'));
+  await click('[data-report-open-hito="20"]');await wait(90);
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("27 de noviembre")'));
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("17/12")'));
+  await click('.er-dr-close');
+  await click('[data-report-alert="H-11"]');
+  assert(await js('document.querySelector("[data-testid=report-detail-drawer]").textContent.includes("16/10")'));
+  await click('.er-dr-close');
 });
 await test('Modo informe: muestra las cinco láminas',async()=>{
   await click('[data-report-mode=informe]');await wait(90);
@@ -115,6 +162,7 @@ await test('Print CSS: cinco láminas en modo impresión',async()=>{
   await call('Emulation.setEmulatedMedia',{media:'print'});await wait(90);
   assert.equal(await js('[...document.querySelectorAll("[data-report-page]")].filter(e=>getComputedStyle(e).display!=="none").length'),5);
   assert(await js('getComputedStyle(document.querySelector(".er-topbar")).display==="none"'));
+  assert(await js('getComputedStyle(document.querySelector(".er-inline-explore")).display==="none"'));
   await call('Emulation.setEmulatedMedia',{media:'screen'});
 });
 await test('Responsive a 390px: sin desbordamiento global y controles alcanzables',async()=>{

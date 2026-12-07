@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -11,6 +11,7 @@ import {
   PieChart, Printer, ShieldCheck, Target, UsersRound, AlertTriangle,
   Building2, ExternalLink, Leaf, CalendarClock,
 } from 'lucide-react';
+import ReportDetailDrawer, { type ReportDetail } from './report-detail-drawer';
 import {
   cifrasOficiales, hitosHojaRuta, mesasReales,
   reunionesCooperantesReales, espaciosDialogoReales, correspondenciaCooperantesMesas,
@@ -45,6 +46,15 @@ const photos = [
   {src:'/galerias/ED_Academia_Presencial_20261124_1.jpeg',alt:'Espacio de diálogo con academia, 24 de noviembre',caption:'Academia · 24/11'},
   {src:'/galerias/ED_EspecialistasMINAM_Presencial_20261123_1.jpeg',alt:'Diálogo con especialistas ambientales, 23 de noviembre',caption:'Especialistas · 23/11'},
 ] as const;
+const dialogueLabels:Record<string,string>={
+  'ED-01':'Jóvenes · Pres.',
+  'ED-02':'Jóvenes · Virtual',
+  'ED-03':'ONG · Jornada 1',
+  'ED-04':'ONG · Jornada 2',
+  'ED-05':'Especialistas',
+  'ED-06':'Academia',
+  'ED-07':'Gobernanza',
+};
 
 function SectionHeading({ eyebrow,title,description,number }: {eyebrow:string;title:string;description:string;number:string}) {
   return <header className="er-section-head">
@@ -63,7 +73,7 @@ function ScopeNote() {
   </div>;
 }
 
-function Overview() {
+function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   const stats = [
     {n:mesasReales.length,t:'Mesas de trabajo',s:'Ejes institucionales',icon:Layers3,c:'mint'},
     {n:cifrasOficiales.diagnosticosPreliminares,t:'Diagnósticos',s:'Registrados con actas',icon:ClipboardCheck,c:'sky'},
@@ -105,6 +115,7 @@ function Overview() {
             </div>
           )}
         </div>
+        <button type="button" className="er-inline-explore" data-report-open-panorama onClick={()=>onOpen({kind:'panorama'})}>Desglosar las etapas del proceso <ArrowRight size={15}/></button>
       </div>
       <div className="er-next-card">
         <span className="er-next-icon"><Target size={25}/></span>
@@ -116,7 +127,7 @@ function Overview() {
   </div>;
 }
 
-function TablesSlide({mesa,setMesa}:{mesa:number;setMesa:(id:number)=>void}) {
+function TablesSlide({mesa,setMesa,onOpen}:{mesa:number;setMesa:(id:number)=>void;onOpen:(detail:ReportDetail)=>void}) {
   const m = mesasReales.find(x=>x.id===mesa)??mesasReales[0];
   return <div className="er-slide-body" data-report-slide="mesas">
     <SectionHeading eyebrow="02 · DIAGNÓSTICO" number="02" title="11 mesas. Una agenda de transformación." description="Una visión integral del trabajo técnico: 11 mesas, 12 árboles y 12 diagnósticos registrados."/>
@@ -140,10 +151,12 @@ function TablesSlide({mesa,setMesa}:{mesa:number;setMesa:(id:number)=>void}) {
         <h3>{m.nombre}</h3>
         <p className="er-detail-label">RESPONSABLE</p><p className="er-detail-data">{m.lider}</p>
         <p className="er-detail-label">ACOMPAÑAMIENTO</p><p className="er-detail-data">{m.cooperante}</p>
+        <div className="er-detail-snapshot"><span>ESTADO DOCUMENTAL MÁS RECIENTE</span><p>{m.estadoTrabajo}</p></div>
         <div className="er-detail-indicators">
           <span><CheckCircle2 size={17}/> Árbol registrado</span>
           <span><CheckCircle2 size={17}/> Diagnóstico registrado</span>
         </div>
+        <button type="button" data-report-open-mesa className="er-detail-open" onClick={()=>onOpen({kind:'mesa',id:m.id})}>Ver problema, avances y evidencias <ArrowRight size={16}/></button>
         <Link className="er-text-link" href="/mesas">Consultar información de mesas <ArrowRight size={15}/></Link>
       </div>
     </div>
@@ -151,21 +164,22 @@ function TablesSlide({mesa,setMesa}:{mesa:number;setMesa:(id:number)=>void}) {
   </div>;
 }
 
-function DialogueSlide() {
+function DialogueSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   const max=Math.max(...dialogosRealizados.map(d=>d.asistentesReportados??0));
   return <div className="er-slide-body" data-report-slide="participacion">
     <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="La reforma también se construye escuchando." description="Encuentros confirmados y participación reportada por sesión. Evidencia visual de jornadas ya registradas."/>
     <div className="er-dialogue-top">
       <div className="er-dialogue-big"><span className="er-tiny-label">PARTICIPACIONES REPORTADAS</span><strong>{participaciones}</strong><p>7 encuentros realizados</p>
-        <div className="er-tag-row"><span><CheckCircle2 size={14}/> {dialogosRealizados.length} realizados</span><span><CalendarDays size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Programado').length} programados</span></div>
+        <div className="er-tag-row"><span><CheckCircle2 size={14}/> {dialogosRealizados.length} realizados</span><span><CalendarDays size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Programado').length} programados</span><span><AlertTriangle size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Por confirmar').length} por confirmar</span></div>
       </div>
       <div className="er-dialogue-bars">
-        <div className="er-card-head"><span><BarChart3 size={18}/> Asistencia por sesión</span><small>Personas reportadas en cada encuentro</small></div>
+        <div className="er-card-head"><span><BarChart3 size={18}/> Asistencia por sesión</span><small>Selecciona una barra para explorar</small></div>
         <div className="er-attendance-chart" aria-label="Participación por sesión">
-          {dialogosRealizados.map((d,i)=><div className="er-attendance-column" key={d.id} title={d.grupoActor}>
-            <strong>{d.asistentesReportados??0}</strong><div className="er-attendance-track"><span style={{height:`${(d.asistentesReportados??0)/max*100}%`,background:['#278767','#4a94ca','#9f7fc3','#d6a15b'][i%4]}}/></div><small>{fmt(d.fecha).slice(0,6)}</small>
-          </div>)}
+          {dialogosRealizados.map((d,i)=><button type="button" className="er-attendance-column" key={d.id} title={d.grupoActor} data-report-dialogue={d.id} aria-label={`Ver detalle de ${d.grupoActor}`} onClick={()=>onOpen({kind:'dialogo',id:d.id})}>
+            <strong>{d.asistentesReportados??0}</strong><div className="er-attendance-track"><span style={{height:`${(d.asistentesReportados??0)/max*100}%`,background:['#278767','#4a94ca','#9f7fc3','#d6a15b'][i%4]}}/></div><small className="er-attendance-label">{dialogueLabels[d.id]??d.grupoActor}</small><span className="er-attendance-date">{fmt(d.fecha).slice(0,6)}</span>
+          </button>)}
         </div>
+        <button type="button" className="er-inline-explore" data-report-open-dialogue onClick={()=>onOpen({kind:'dialogo',id:dialogosRealizados[0].id})}>Ver participantes y objetivos por encuentro <ArrowRight size={15}/></button>
       </div>
     </div>
     <div className="er-photo-grid">
@@ -178,8 +192,9 @@ function DialogueSlide() {
   </div>;
 }
 
-function CooperationSlide({organismo,setOrganismo}:{organismo:string;setOrganismo:(value:string)=>void}) {
+function CooperationSlide({organismo,setOrganismo,onOpen}:{organismo:string;setOrganismo:(value:string)=>void;onOpen:(detail:ReportDetail)=>void}) {
   const filtered=organismo==='Todos'?reunionesCooperantesReales:reunionesCooperantesReales.filter(r=>r.organismo===organismo);
+  const latest=[...filtered].sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id.localeCompare(a.id))[0];
   const byOrg=cooperantes.map((name,i)=>({name,n:reunionesCooperantesReales.filter(r=>r.organismo===name).length,c:palette[i]}));
   const max=Math.max(...byOrg.map(x=>x.n));
   return <div className="er-slide-body" data-report-slide="cooperacion">
@@ -213,6 +228,8 @@ function CooperationSlide({organismo,setOrganismo}:{organismo:string;setOrganism
           <span><i style={{background:'#e9b14b'}}/> Por confirmar: {filtered.filter(x=>x.estado==='Por confirmar').length}</span>
           <span><i style={{background:'#95a7bd'}}/> Programadas: {filtered.filter(x=>x.estado==='Programada'||x.estado==='Confirmada / Programada').length}</span>
         </div>
+        {latest&&<div className="er-coop-latest"><span>REGISTRO MÁS RECIENTE</span><b>{fmt(latest.fecha)} · {latest.estado}</b><p>{latest.tema}</p></div>}
+        <button type="button" className="er-inline-explore" data-report-open-cooperation onClick={()=>onOpen({kind:'cooperacion',organismo})}>Desglosar reuniones y acuerdos <ArrowRight size={15}/></button>
         <Link href="/reuniones-cooperantes" className="er-text-link">Ver registro de reuniones <ArrowRight size={15}/></Link>
       </div>
     </div>
@@ -221,7 +238,7 @@ function CooperationSlide({organismo,setOrganismo}:{organismo:string;setOrganism
   </div>;
 }
 
-function DecisionsSlide() {
+function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   const important=[19,20,21,23].map(id=>hitosHojaRuta.find(h=>h.numero===id)!).filter(Boolean);
   return <div className="er-slide-body" data-report-slide="decisiones">
     <SectionHeading eyebrow="05 · SIGUIENTE FASE" number="05" title="Lo que sigue necesita decisiones claras." description="Cuatro hitos estratégicos y los puntos que deben confirmarse antes de presentar avances como definitivos."/>
@@ -229,13 +246,13 @@ function DecisionsSlide() {
       {important.map((h,i)=><div key={h.numero} className="er-roadmap-step">
         <div className={`er-step-number er-step-${i}`}>{String(i+1).padStart(2,'0')}</div>
         <div className="er-step-connector"/>
-        <div className="er-step-body"><span className="er-step-date"><CalendarDays size={13}/> {fmt(h.fecha)}</span><h3>{h.titulo}</h3><small>{h.entidadResponsable}</small><span className={`er-step-status ${h.tipo==='En Curso'?'in-progress':'upcoming'}`}>{h.tipo==='En Curso'?'En curso':'Pendiente'}</span></div>
+        <div className="er-step-body"><span className="er-step-date"><CalendarDays size={13}/> {fmt(h.fecha)}</span><h3>{h.titulo}</h3><small>{h.entidadResponsable}</small><span className={`er-step-status ${h.tipo==='En Curso'?'in-progress':'upcoming'}`}>{h.tipo==='En Curso'?'En curso':'Pendiente'}</span><button type="button" className="er-step-open" data-report-open-hito={h.numero} onClick={()=>onOpen({kind:'hito',numero:h.numero})}>Ver detalle <ArrowRight size={14}/></button></div>
       </div>)}
     </div>
     <div className="er-decision-bottom">
       <div className="er-decision-panel"><div className="er-card-head"><span><AlertTriangle size={18}/> Documentación por conciliar</span><small>Antes de validar el informe</small></div>
         <div className="er-warning-list">
-          {timelineExceptions.map(x=><div key={x.code}><span>{x.code}</span><p>{x.label}</p><CircleDot size={14}/></div>)}
+          {timelineExceptions.map(x=><button type="button" key={x.code} data-report-alert={x.code} onClick={()=>onOpen({kind:'hito',numero:Number(x.code.slice(2))})}><span>{x.code}</span><p>{x.label}</p><CircleDot size={14}/></button>)}
         </div>
       </div>
       <div className="er-report-conclusion"><span className="er-conclusion-icon"><Flag size={28}/></span><span className="er-tiny-label">MENSAJE PARA LA DECISIÓN</span><h3>La prioridad es convertir el diagnóstico en una hoja de ruta validada.</h3><p>La diferencia entre fechas y actividades será visible hasta que existan actas o una actualización institucional aprobada.</p>
@@ -252,13 +269,16 @@ export default function ExecutiveReport() {
   const [mesa,setMesa]=useState(1);
   const [organismo,setOrganismo]=useState<string>('Todos');
   const [infoOpen,setInfoOpen]=useState(false);
+  const [detail,setDetail]=useState<ReportDetail|null>(null);
+  const openDetail=useCallback((next:ReportDetail)=>setDetail(next),[]);
+  const closeDetail=useCallback(()=>setDetail(null),[]);
   const pages = useMemo(()=>[
-    <Overview key="panorama"/>,
-    <TablesSlide key="mesas" mesa={mesa} setMesa={setMesa}/>,
-    <DialogueSlide key="participacion"/>,
-    <CooperationSlide key="cooperacion" organismo={organismo} setOrganismo={setOrganismo}/>,
-    <DecisionsSlide key="decisiones"/>,
-  ],[mesa,organismo]);
+    <Overview key="panorama" onOpen={openDetail}/>,
+    <TablesSlide key="mesas" mesa={mesa} setMesa={setMesa} onOpen={openDetail}/>,
+    <DialogueSlide key="participacion" onOpen={openDetail}/>,
+    <CooperationSlide key="cooperacion" organismo={organismo} setOrganismo={setOrganismo} onOpen={openDetail}/>,
+    <DecisionsSlide key="decisiones" onOpen={openDetail}/>,
+  ],[mesa,organismo,openDetail]);
   const goTo=(i:number)=>setIndex(Math.max(0,Math.min(slides.length-1,i)));
 
   return <div className="er-app" data-testid="executive-reporter">
@@ -315,5 +335,6 @@ export default function ExecutiveReport() {
         </div>
       </main>
     </div>
+    <ReportDetailDrawer detail={detail} onClose={closeDetail}/>
   </div>;
 }
