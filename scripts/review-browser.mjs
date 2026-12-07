@@ -14,10 +14,10 @@ const input=v=>js("(()=>{const e=document.querySelector('main input');Object.get
 const select=v=>js("(()=>{const e=document.querySelector('main select');e.value="+JSON.stringify(v)+";e.dispatchEvent(new Event('change',{bubbles:true}));})()");
 let failures=0;async function test(name,fn){try{await fn();console.log('PASS',name)}catch(e){failures++;console.log('FAIL',name,e.message)}}
 await call('Page.enable');await call('Runtime.enable');await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:'/tmp/minam-review-downloads'});await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
-const routes=['/','/cronograma','/ayuda-memoria','/mesas','/sesiones','/arboles-problemas','/diagnosticos','/cuadro-correspondencia','/cooperantes','/reuniones-cooperantes','/espacios-dialogo','/gobernanza','/actualizar'];
+const routes=['/','/cronograma','/ayuda-memoria','/mesas','/sesiones','/arboles-problemas','/diagnosticos','/cuadro-correspondencia','/cooperantes','/reuniones-cooperantes','/espacios-dialogo','/gobernanza'];
 for(const p of routes)await test('desktop '+p,async()=>{await go(p);assert.equal(await count('main h1'),1);assert((await js('document.documentElement.scrollWidth-innerWidth'))<=1);assert.equal(await js('[...document.querySelectorAll("main button")].some(x=>/CSV|Exportar.*CSV/i.test(x.textContent))'),false)});
 await test('rediseño visual transversal de los 11 módulos restantes',async()=>{
-  const modules=['ayuda-memoria','mesas','sesiones','arboles-problemas','diagnosticos','cuadro-correspondencia','cooperantes','reuniones-cooperantes','espacios-dialogo','gobernanza','actualizar'];
+  const modules=['ayuda-memoria','mesas','sesiones','arboles-problemas','diagnosticos','cuadro-correspondencia','cooperantes','reuniones-cooperantes','espacios-dialogo','gobernanza'];
   for(const m of modules){
     await go('/'+m);
     assert.equal(await count('[data-section-story="'+m+'"]'),1,'Falta hero de '+m);
@@ -65,7 +65,7 @@ await test('cronograma: una sola vista visual con información y navegación int
   assert(!(await js('document.querySelector("main").textContent.includes("Explorar el cronograma")')));
   assert(await js('document.querySelector("[data-testid=cronograma-visual]").textContent.includes("17/24")'));
   assert(await js('document.querySelector("[data-testid=cronograma-visual]").textContent.includes("No es un porcentaje de avance físico")'));
-  assert.equal(await count('main a[href="/actualizar"]'),1);
+  assert.equal(await count('main a[href="/actualizar"]'),0);
   await click('[data-featured-hito="20"]');
   assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("27 de noviembre de 2026")'));
   assert(await js('document.querySelector("[data-testid=hito-destacado]").textContent.includes("Pendiente")'));
@@ -244,7 +244,17 @@ await test('diálogos consolidados: 7 realizados y 89 participaciones documentad
 await test('12 árboles, abstract, evidencias, detalle y ampliación',async()=>{await go('/arboles-problemas');const labels=await js('[...document.querySelectorAll("main button")].filter(x=>/^Mesa \\d/.test(x.textContent.trim())).map(x=>x.textContent.trim())');assert.equal(labels.length,12);for(const l of labels){await js('[...document.querySelectorAll("main button")].find(x=>x.textContent.trim()==='+JSON.stringify(l)+').click()');await wait(80);assert.equal(await count('.tree-root'),1);assert.equal(await js('[...document.querySelectorAll("main a")].filter(x=>x.textContent.trim()==="Ver documento").length'),1);await click('.tree-card-main');assert.equal(await count('.tree-abstract'),1);assert.equal(await count('.tree-evidence a'),3)}await click('[aria-label="Cerrar detalle"]');assert.equal(await count('.tree-detail'),0);await click('.tree-card-expand');assert(await count('.tree-nested')>0);await click('[aria-label="Pantalla completa"]');assert.equal(await count('.tree-fullscreen'),1);await click('[aria-label="Salir de pantalla completa"]')});
 await test('diagnósticos enlazan narrativas verificadas',async()=>{await go('/diagnosticos');assert.equal(await js('[...document.querySelectorAll("main a")].filter(x=>x.textContent.includes("Ver diagnóstico")).length'),11)});
 await test('sesiones filtro y acta',async()=>{await go('/sesiones');const n=await count('main tbody tr');await select('6');await wait(150);assert.equal(await count('main tbody tr'),0);await select('1');await wait(150);assert(await count('main tbody tr')>0&&await count('main tbody tr')<n);await select('all');await wait(150);assert.equal(await count('main tbody tr'),n);await click('main tbody button');await wait(300);assert(await js('document.querySelector("img[alt]").naturalWidth>=0&&[...document.querySelectorAll("img")].some(x=>x.alt.startsWith("Acta")&&x.naturalWidth>0)'));await click('[title="Cerrar visor"]')});
-await test('formulario sin falso guardado',async()=>{await go('/actualizar');assert(await js('document.querySelector("button[type=submit]").disabled'))});
+await test('registro manual retirado: sin enlaces, botones ni ruta funcional',async()=>{
+  for(const p of routes){
+    await go(p);
+    assert.equal(await count('a[href="/actualizar"]'),0,'Enlace de edición en '+p);
+    assert.equal(await count('button[type="submit"]'),0,'Formulario de edición en '+p);
+    assert.equal(await count('main form'),0,'Formulario inesperado en '+p);
+    assert(!await js('document.querySelector("main").textContent.includes("Registrar otro avance")'));
+  }
+  const page=await fetch('http://127.0.0.1:3782/actualizar');
+  assert.equal(page.status,404,'La ruta anterior debe responder 404');
+});
 await test('navegación interna',async()=>{await go('/');await click('aside a[href="/mesas"]');await wait(500);assert.equal(await js('location.pathname'),'/mesas')});
 await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});for(const p of routes)await test('mobile '+p,async()=>{await go(p);assert.equal(await count('main h1'),1);const o=await js('document.documentElement.scrollWidth-innerWidth');assert(o<=1,'overflow '+o)});
 await test('menú móvil',async()=>{await go('/mesas');await click('[aria-label="Abrir menú"]');await wait(250);assert(await js('document.querySelector("aside").getBoundingClientRect().left>=-2'));await click('aside a[href="/cooperantes"]');await wait(500);assert.equal(await js('location.pathname'),'/cooperantes')});

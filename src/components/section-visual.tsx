@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import {
   ArrowUpRight, BadgeCheck, BookOpen, CalendarCheck, CalendarDays,
-  CheckCheck, Compass, FileArchive, FileCheck2, FilePenLine,
+  CheckCheck, Compass, FileArchive, FileCheck2,
   GitFork, Handshake, Layers3, Leaf, MessageCircle, ShieldCheck, UsersRound,
 } from 'lucide-react';
 import {
@@ -91,12 +91,6 @@ const sectionSpec: Record<string, SectionSpec> = {
     sourceUrl:processSources.agenda.url,
     note:'Catálogo de referencias, no certificación de que cada versión se encuentre aprobada y vigente.',
     visualTag:'Normativa y trazabilidad',
-  },
-  actualizar: {
-    eyebrow:'Gestión de avances',accent:'amber',icon:FilePenLine,
-    source:'Formulario de la plataforma',date:'04/12/2026',
-    note:'Formulario de demostración: no tiene persistencia institucional. La edición efectiva requiere un backend autorizado.',
-    visualTag:'Datos con responsabilidad',
   },
 };
 

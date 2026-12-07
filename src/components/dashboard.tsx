@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -22,7 +22,6 @@ import {
   Download,
   Clock3,
   TrendingUp,
-  FilePenLine,
   ExternalLink,
   Target,
   AlertTriangle,
@@ -59,7 +58,7 @@ import { photosForDialogue } from '@/data/dialogue-photos';
 import { participacionDialogos } from '@/data/dialogue-participation';
 import { sourcesForMesa, sourcesForTree } from '@/data/evidence';
 import { driveFile, driveFolder, mesaFolders, treeFiles, diagnosisFiles, meetingCounts, diagnosisDates, diagnosisCooperation, diagnosisProblems } from '@/data/documentary';
-import { Button, Card, Input, Select, Textarea, Pill } from './ui';
+import { Button, Card, Input, Select, Pill } from './ui';
 
 function statusTone(st: string): 'success' | 'warning' | 'danger' | 'neutral' {
   if (/por confirmar/i.test(st)) return 'warning';
@@ -159,7 +158,6 @@ const ALL_SECTIONS = [
   'espacios-dialogo',
   'gobernanza',
   'resumen',
-  'actualizar',
 ];
 
 export default function Dashboard({ section = 'cronograma' }: { section?: string }) {
@@ -188,8 +186,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
     subtitle?: string;
   } | null>(null);
 
-  // Form submission state
-  const [formSaved, setFormSaved] = useState(false);
 
   const isMesaSub = ['mesas', 'sesiones', 'arboles-problemas', 'diagnosticos', 'cuadro-correspondencia'].includes(active);
   const isCoopSub = ['cooperantes', 'reuniones-cooperantes'].includes(active);
@@ -551,20 +547,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
             </Link>
           </div>
 
-          {/* ACTUALIZAR AVANCES */}
-          <div className="pt-2">
-            <Link
-              href="/actualizar"
-              onClick={() => setMenuOpen(false)}
-              className={cn(
-                'flex items-center gap-2.5 rounded-lg border border-[#dce7e4] bg-[#fafcfc] px-3 py-2 text-[12.5px] transition hover:border-pine/40',
-                active === 'actualizar' ? 'border-pine bg-[#e7f3ef] font-semibold text-pine' : 'font-medium text-[#3d5359]'
-              )}
-            >
-              <FilePenLine size={16} className="text-pine" />
-              <span>Actualizar avances</span>
-            </Link>
-          </div>
         </div>
       </aside>
 
@@ -605,7 +587,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                   ? 'Documentos de Gobernanza de Proceso'
                   : active === 'ayuda-memoria'
                   ? 'Ayuda Memoria del Proceso de Modernización'
-                  : 'Registro y Actualización de Avance'}
+                  : 'Cronograma Institucional y Hoja de Ruta'}
               </p>
             </div>
           </div>
@@ -681,13 +663,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               <Heading section={active}
                 title="Mesas de Trabajo: Información General"
                 subtitle="Ejes temáticos, directores y líderes responsables, integrantes acreditados por órgano y acompañamiento técnico internacional"
-                action={
-                  <Link href="/actualizar">
-                    <Button>
-                      <FilePenLine size={16} /> Actualizar avance
-                    </Button>
-                  </Link>
-                }
               />
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1427,96 +1402,6 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
             </>
           )}
 
-          {/* ========================================================= */}
-          {/* VISTA 11: ACTUALIZAR AVANCES                              */}
-          {/* ========================================================= */}
-          {active === 'actualizar' && (
-            <div className="max-w-2xl mx-auto">
-              <Heading section={active}
-                title="Registro y Actualización de Avance"
-                subtitle="Formulario institucional para consignar avances de mesas, acuerdos y sesiones técnicas"
-              />
-
-              <Card className="p-6 md:p-8 bg-white">
-                {formSaved ? (
-                  <div className="rounded-xl border border-[#cbe4dc] bg-[#f2faf7] p-6 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e1f4ed] text-pine mb-3">
-                      <CheckCircle2 size={24} />
-                    </div>
-                    <h2 className="text-base font-bold text-[#144b3c]">Registro Actualizado con Éxito</h2>
-                    <p className="mt-1 text-xs text-muted">
-                      El informe de avance ha sido registrado en el sistema local y se consolidará en el próximo reporte de 70 días.
-                    </p>
-                    <Button className="mt-5" onClick={() => setFormSaved(false)}>
-                      Registrar otro avance
-                    </Button>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e: FormEvent) => {
-                      e.preventDefault();
-                      setFormSaved(false);
-                    }}
-                    className="space-y-5"
-                  >
-                    <div>
-                      <label className="block text-xs font-semibold text-ink mb-1.5">Mesa Técnica de Trabajo</label>
-                      <Select defaultValue="1" required>
-                        {mesasReales.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            Mesa {m.id}: {m.nombre}
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-xs font-semibold text-ink mb-1.5">Tipo de Evento o Avance</label>
-                        <Select defaultValue="sesion">
-                          <option value="sesion">Sesión Técnica de Mesa</option>
-                          <option value="acuerdo">Acuerdo Formal con Acta</option>
-                          <option value="cooperante">Reunión con Cooperante</option>
-                          <option value="reforma">Propuesta de Medida de Reforma</option>
-                        </Select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-ink mb-1.5">Fecha del Registro</label>
-                        <Input type="date" defaultValue={new Date().toISOString().split('T')[0]} required />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-ink mb-1.5">Título o Tema Principal</label>
-                      <Input placeholder="Ej. Aprobación de matriz de duplicidades institucionales" required />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-ink mb-1.5">Descripción Detallada y Acuerdos Adoptados</label>
-                      <Textarea placeholder="Describa el contenido técnico, los acuerdos suscritos y los próximos pasos..." required />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-ink mb-1.5">Responsable del Registro (MINAM / Órgano)</label>
-                      <Input placeholder="Ej. Dirección General de Políticas e Instrumentos de Gestión Ambiental" required />
-                    </div>
-
-                    <div className="border-t border-border pt-5 flex items-center justify-end gap-3">
-                      <Link href="/cronograma">
-                        <Button variant="secondary" type="button">
-                          Cancelar
-                        </Button>
-                      </Link>
-                      <Button type="submit" disabled>
-                        <FilePenLine size={16} /> Registro no habilitado
-                      </Button>
-                    </div>
-                  </form>
-                )}
-              </Card>
-            </div>
-          )}
         </main>
       </div>
 

@@ -1,12 +1,11 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowRight, BookOpenCheck, CalendarClock, CalendarDays, Check,
   ChevronRight, ClipboardCheck, Clock3, FileCheck2, Flag, GitFork, Handshake,
   Layers3, Leaf, ListChecks, MessagesSquare, SearchCheck, Sparkles, Target,
-  UsersRound, Search, FilterX, FilePenLine, ExternalLink
+  UsersRound, Search, FilterX, ExternalLink
 } from 'lucide-react';
 import type { HitoHojaRuta } from '@/data/minam-real';
 import { cifrasOficiales, espaciosDialogoReales, hitosHojaRuta, mesasReales } from '@/data/minam-real';
@@ -118,9 +117,6 @@ export default function ChronogramVisual() {
               <span className="inline-flex items-center gap-2 rounded-full border border-[#b9dcc9] bg-white/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.13em] text-[#1a6e4b]">
                 <Leaf size={13}/> Proceso de modernización <span className="h-1.5 w-1.5 rounded-full bg-[#36a66b]"/>
               </span>
-              <Link href="/actualizar" className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#a9d0bb] bg-white/90 px-3.5 py-2 text-xs font-bold text-[#1a684c] transition hover:bg-[#e6f5ec]">
-                <FilePenLine size={15}/> Actualizar avance
-              </Link>
             </div>
             <h1 id="cronovisual-title" className="max-w-[690px] text-[27px] font-extrabold leading-[1.14] tracking-[-.035em] text-[#153a2d] sm:text-[33px] xl:text-[39px]">
               Modernización y Reorganización del Sector Ambiental
