@@ -69,7 +69,7 @@ function Caption({children}:{children:React.ReactNode}){return <p className="er-
 
 function ScopeNote() {
   return <div className="er-scope-note"><AlertTriangle size={17} aria-hidden="true"/>
-    <p><strong>Corte documental: {auditCutoff}.</strong> Vista de revisión, no reporte oficial aprobado. No incorpora cambios posteriores de Drive ni Google Calendar. Un hito registrado como realizado no equivale a un porcentaje de avance físico.</p>
+    <p><strong>Corte documental: {auditCutoff}.</strong> Reporte de consulta basado en los registros disponibles, sujeto a validación institucional. No incorpora cambios posteriores de Drive ni Google Calendar. Un hito registrado como realizado no equivale a un porcentaje de avance físico.</p>
   </div>;
 }
 
@@ -282,20 +282,19 @@ export default function ExecutiveReport() {
   const goTo=(i:number)=>setIndex(Math.max(0,Math.min(slides.length-1,i)));
 
   return <div className="er-app" data-testid="executive-reporter">
-    <div className="er-preview-notice"><span className="er-pulse"/> VISTA PREVIA DE DISEÑO — NO PUBLICADA EN PRODUCCIÓN <span>· Datos documentales hasta {auditCutoff} · Sin Google Calendar</span></div>
     <header className="er-topbar">
       <Link href="/cronograma" className="er-brand" aria-label="Regresar a la plataforma MINAM">
         <Image src="/minam.jpg" alt="Ministerio del Ambiente" width={183} height={41} priority className="er-logo"/>
         <span className="er-brand-sep"/><span className="er-brand-caption">MODERNIZACIÓN<br/>INSTITUCIONAL</span>
       </Link>
-      <div className="er-topbar-title"><span className="er-tiny-label">PRODUCTO EN REVISIÓN</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
+      <div className="er-topbar-title"><span className="er-tiny-label">MODERNIZACIÓN INSTITUCIONAL</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
       <div className="er-topbar-actions">
         <Link href="/cronograma" className="er-link-back"><ArrowLeft size={16}/><span>Plataforma</span></Link>
         <button type="button" onClick={()=>setInfoOpen(v=>!v)} aria-expanded={infoOpen} className="er-info-button"><ShieldCheck size={17}/><span>Fuentes</span><ChevronDown size={15}/></button>
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
     </header>
-    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Alcance de esta versión</strong><p>Los indicadores proceden de los registros actuales del MINAM, con corte documental {auditCutoff}. No se generan datos nuevos, no se consultan calendarios, no hay aprobación institucional de este diseño. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
+    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. No se generan cifras nuevas ni se consultan calendarios en tiempo real. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
     <div className="er-workspace">
       <aside className="er-rail" aria-label="Navegación del reporte">
         <p className="er-rail-heading">LAS CINCO VISTAS</p>
@@ -314,7 +313,7 @@ export default function ExecutiveReport() {
       </aside>
       <main className={`er-main ${mode==='informe'?'er-mode-all':'er-mode-single'}`}>
         <div className="er-main-head">
-          <div><p className="er-tiny-label">INFORME EJECUTIVO · VISTA PRELIMINAR</p><h1>{mode==='informe'?'Lectura integral del proceso':slides[index].label}</h1></div>
+          <div><p className="er-tiny-label">INFORME EJECUTIVO · MODERNIZACIÓN DEL SECTOR AMBIENTE</p><h1>{mode==='informe'?'Lectura integral del proceso':slides[index].label}</h1></div>
           <div className="er-slide-breadcrumb"><span>{mode==='informe'?'05':'0'+(index+1)}</span> / 05 <span className="er-breadcrumb-text">LÁMINAS</span></div>
         </div>
         {mode==='informe'&&<ScopeNote/>}
@@ -326,7 +325,7 @@ export default function ExecutiveReport() {
           </section>)}
         </div>
         <div className="er-bottom-toolbar">
-          <div className="er-bottom-caption"><span className="er-bottom-green-dot"/><span>Vista para revisión de diseño. No representa actualización en tiempo real.</span></div>
+          <div className="er-bottom-caption"><span className="er-bottom-green-dot"/><span>Corte documental: {auditCutoff}. Datos sujetos a validación institucional.</span></div>
           {mode==='presentacion'?<div className="er-pager">
             <button type="button" data-report-prev onClick={()=>goTo(index-1)} disabled={index===0} aria-label="Lámina anterior"><ChevronLeft size={19}/></button>
             <div className="er-pager-dots">{slides.map((item,i)=><button key={item.key} type="button" onClick={()=>goTo(i)} aria-label={`Ir a lámina ${i+1}`} aria-current={index===i?'step':undefined} className={index===i?'is-active':''}/>)}</div>

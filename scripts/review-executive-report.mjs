@@ -51,6 +51,9 @@ await test('Estructura: cinco láminas y controles navegables',async()=>{
   assert(await js('document.querySelector("[data-report-page=panorama]").textContent.includes("17")'));
   assert(await js('document.querySelector("[data-report-page=panorama]").textContent.includes("89")'));
   assert(!await js('document.body.textContent.includes("100% de avance físico")'));
+  assert(await js('document.title==="Centro de Reportes Ejecutivos | MINAM"'));
+  assert(await js('document.querySelector(".er-topbar").getBoundingClientRect().top===0'));
+  assert(!await js('/VISTA PREVIA DE DISEÑO|PRODUCTO EN REVISIÓN|VISTA PRELIMINAR|REVISIÓN DE DISEÑO|NO PUBLICADA EN PRODUCCIÓN|\\bNuevo\\b/i.test(document.body.innerText)'));
 });
 await test('Panorama: desglosar cifras, etapas, fuentes y cerrar sin navegar',async()=>{
   await click('[data-report-open-panorama]');await wait(90);
@@ -151,10 +154,13 @@ await test('Modo informe: muestra las cinco láminas',async()=>{
 await test('Fuentes y acceso desde la plataforma principal',async()=>{
   await click('.er-info-button');await wait(80);
   assert.equal(await count('.er-info-panel'),1);
-  assert(await js('document.querySelector(".er-info-panel").textContent.includes("No se generan datos nuevos")'));
+  assert(await js('document.querySelector(".er-info-panel").textContent.includes("No se generan cifras nuevas")'));
   await click('.er-info-button');
   await goto('/cronograma');
   assert.equal(await count('a[href="/reporteria"]'),1);
+  assert(await js(`(()=>{const nav=document.querySelector('aside');const paths=[...nav.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'));const c=paths.indexOf('/cronograma'),r=paths.indexOf('/reporteria'),a=paths.indexOf('/ayuda-memoria');return c>=0&&r>c&&a>r})()`));
+  assert.equal(await count('aside a[href="/reporteria"]'),1);
+  assert(!await js('document.querySelector("aside").innerText.includes("NUEVO")'));
   assert.equal(await count('a[href="/actualizar"]'),0);
   await goto('/reporteria');
 });

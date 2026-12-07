@@ -15,7 +15,7 @@ Abrir **http://localhost:3000**.
 
 ## Pantallas
 
-- `/reporteria` — **Solo en rama `feat/reporteria-ejecutiva-preview-20261206`.** Concepto navegable del Centro de Reportes para ministro: cinco láminas visuales con cifras documentadas, interacción de mesas y cooperantes, fotografías autorizadas, modo lectura integral, botones de profundización contextual en todas las láminas (problemas y avances por mesa, participantes por encuentro, acuerdos por reunión, fuentes por hito) y botón **Imprimir / PDF** del navegador. No ejecuta sincronización Calendar/Drive y no produce PPTX (fase posterior). Diseñado para revisión de producto, no constituye informe aprobado. Ver `docs/REPORTERIA_PREVIEW_2026-12-06.md`.
+- `/reporteria` — Centro de Reportes Ejecutivos para el ministro: cinco láminas visuales basadas en registros documentados, interacción de mesas y cooperantes, fotografías de diálogo, modo lectura integral, paneles de detalle contextual (problemas y avances por mesa, asistentes por encuentro, acuerdos por reunión, fuentes por hito) y botón **Imprimir / PDF** del navegador. En el menú de Planificación aparece **entre Cronograma y Ayuda Memoria**. No ejecuta sincronización Calendar/Drive ni exportación PPTX. El reporte indica corte documental y no sustituye la validación institucional. Ver `docs/REPORTERIA_EJECUTIVA.md`.
 
 - `/` — Resumen ejecutivo, gráficos y alertas.
 - `/mesas` — 11 mesas, 47 productos, fichas y avances.

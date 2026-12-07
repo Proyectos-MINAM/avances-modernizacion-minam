@@ -1,8 +1,8 @@
-# Centro de Reportes Ejecutivo · Revisión visual (rama independiente)
+# Centro de Reportes Ejecutivos · Integración a la plataforma MINAM
 
-**Estado:** prototipo funcional de diseño, no informe oficial del Ministerio del Ambiente.
+**Estado:** implementación funcional lista para revisión de integración en `main`. El reporte generado es de consulta y no constituye certificación institucional de sus cifras.
 
-**Rama:** `feat/reporteria-ejecutiva-preview-20261206`
+**Rama de desarrollo:** `feat/reporteria-ejecutiva-preview-20261206`
 **Ruta:** `/reporteria`
 **Corte de las fuentes:** 04/12/2026, según los registros existentes de la plataforma.
 
@@ -15,6 +15,9 @@
 5. **Decisiones:** cuatro hitos estratégicos pendientes/en curso y diferencias documentales de H-11, H-17, H-19 y H-20.
 
 ## Funciones
+
+- El menú de **Planificación** presenta `Cronograma → Centro de Reportes → Ayuda Memoria`, sin etiqueta «Nuevo» ni sección separada.
+- La interfaz y los metadatos de página usan nombres institucionales, sin avisos de demostración o fase de diseño.
 
 ### Segunda iteración: información desmenuzada sin sobrecargar las láminas
 
@@ -39,9 +42,9 @@ Esta iteración conserva el mismo corte documental y no marca actividades adicio
 - Los reportes no están aprobados institucionalmente. La cifra 17/24 corresponde al estado del registro, no al avance físico y no certifica actas.
 - No se han implementado exportación PPTX ni DOCX ni generación de un archivo PDF en servidor. La funcionalidad PDF es impresión del navegador.
 - Antes de presentar al ministro: validar actas/fechas y autorizar la selección de fotografías; una de las cinco láminas incluye documentos y citas.
-- Publicar solo en preview de rama. **No fusionar a `main`** hasta revisión del usuario.
+- La rama puede abrirse como solicitud de integración a `main`. La decisión de fusionar y publicar en producción queda separada de la preparación del cambio.
 
-## Pruebas de aceptación previstas
+## Validaciones que deben pasar antes de fusionar
 
 - Cinco pestañas y pager; modo completo contiene todas las láminas.
 - Los 11 registros de mesas son seleccionables; cambio de ficha.
@@ -49,3 +52,5 @@ Esta iteración conserva el mismo corte documental y no marca actividades adicio
 - Layout en desktop y móvil sin desbordamiento.
 - Impresión muestra las cinco láminas con notas/corte.
 - No aparecen formularios de actualización ni conexiones Calendar.
+- Los menús deben mostrar «Centro de Reportes» debajo de «Cronograma» y encima de «Ayuda Memoria», sin entradas duplicadas.
+- La ruta `/reporteria` no debe tener textos de presentación como «Vista previa de diseño», «Producto en revisión» ni distintivos «Nuevo». Se mantienen las notas de fuentes y el corte de datos.
