@@ -22,6 +22,7 @@ import {
   Download,
   Clock3,
   TrendingUp,
+  BarChart3,
   ExternalLink,
   Target,
   AlertTriangle,
@@ -524,6 +525,19 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
             >
               <MessagesSquare size={17} />
               <span>Espacios de Diálogo</span>
+            </Link>
+          </div>
+
+          {/* EXPERIMENTO AISLADO EN BRANCH DE REVISIÓN */}
+          <div>
+            <p className="px-2 pb-1.5 text-[11px] font-semibold text-muted uppercase">
+              Reportería Ejecutiva
+            </p>
+            <Link href="/reporteria" onClick={()=>setMenuOpen(false)}
+              className="flex items-center gap-2.5 rounded-lg border border-[#cde7d5] bg-[#eff8f1] px-3 py-2.5 text-[12.5px] font-bold text-[#1b7551] transition hover:bg-[#e3f4e9]">
+              <BarChart3 size={17}/>
+              <span>Centro de Reportes</span>
+              <span className="ml-auto rounded-full bg-[#d4efdf] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide">Nuevo</span>
             </Link>
           </div>
 
