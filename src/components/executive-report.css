@@ -469,3 +469,13 @@
   .er-mesa-tile,.er-coop-row{break-inside:avoid!important}
 }
 @media(prefers-reduced-motion:reduce){.er-app *{animation:none!important;transition:none!important}}
+
+/* Layout based on actual available report width, not viewport width. */
+[data-testid="aportes-en-participacion"]{container-type:inline-size;min-width:0;margin-top:20px}
+.aportes-filters{grid-template-columns:minmax(0,1fr)}
+.aportes-cards{grid-template-columns:minmax(0,1fr)}
+@container (min-width:560px){.aportes-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:740px){.aportes-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-testid="aportes-en-participacion"] select{max-width:100%;text-overflow:ellipsis}
+[data-testid="aportes-en-participacion"] article{overflow-wrap:anywhere}
+@media print{[data-testid="aportes-en-participacion"]{display:none!important}}
