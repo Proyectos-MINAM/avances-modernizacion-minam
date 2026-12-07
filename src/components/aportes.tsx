@@ -1,0 +1,14 @@
+'use client';
+import {useEffect,useState} from 'react';
+import type {AportesData,Count} from '@/lib/aportes';
+export default function Aportes({initial,compact=false}:{initial:AportesData;compact?:boolean}){
+ const [data,setData]=useState(initial);const [view,setView]=useState<'ejes'|'regiones'|'meses'>('ejes');const [busy,setBusy]=useState(false);
+ async function refresh(){setBusy(true);try{const r=await fetch('/api/aportes',{cache:'no-store'});setData(await r.json());}catch{setData(d=>({...d,mode:'error'}));}finally{setBusy(false);}}
+ useEffect(()=>{const t=setInterval(()=>{void refresh()},300000);return()=>clearInterval(t)},[]);
+ const bars=(items:Count[])=>items.length?<div className="space-y-2">{items.map(x=><div key={x.label}><div className="flex justify-between gap-2 text-sm"><span>{x.label}</span><strong>{x.count}</strong></div><div className="h-2 rounded bg-slate-100"><div className="h-2 rounded bg-[#23765a]" style={{width:(100*x.count/Math.max(1,data.total||0))+'%'}}/></div></div>)}</div>:<p className="text-sm text-muted">Sin grupos publicables.</p>;
+ return <section className="space-y-4" data-testid="aportes-dashboard"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold text-ink">Aportes ciudadanos</h2><p className="text-sm text-muted">Formulario de participación · Google Sheets</p></div><button type="button" disabled={busy} onClick={refresh} className="rounded-lg border px-3 py-2 text-sm print:hidden">{busy?'Actualizando…':'Actualizar'}</button></div>
+ {data.mode!=='automatico'?<p role="status" className="rounded-lg border bg-white p-4">Información no disponible. {data.mode==='error'?'No se pudo actualizar la fuente.':'Conexión pendiente de configuración.'}</p>:<><div className="rounded-xl border bg-white p-4"><p className="text-sm text-muted">Aportes registrados (códigos únicos)</p><strong className="text-3xl text-pine">{data.total}</strong><p className="text-xs text-muted">Consulta: {new Date(data.lastSync!).toLocaleString('es-PE',{timeZone:'America/Lima'})} · Lima</p></div>
+ {!compact&&<div className="flex flex-wrap gap-2 print:hidden">{(['ejes','regiones','meses'] as const).map(k=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)} className={'rounded-lg border px-3 py-2 text-sm '+(view===k?'bg-[#e7f3ef] font-bold':'bg-white')}>{({ejes:'Ejes temáticos',regiones:'Departamentos',meses:'Evolución mensual'})[k]}</button>)}</div>}
+ <div className="rounded-xl border bg-white p-4">{compact?<><h3 className="mb-2 font-bold">Distribución temática</h3>{bars(data.ejes)}<h3 className="mb-2 mt-4 font-bold">Distribución territorial</h3>{bars(data.regiones)}</>:bars(data[view])}</div><p className="text-xs text-muted">Grupos menores de cinco se agrupan u omiten. No se muestran datos individuales; los subtotales visibles pueden no sumar el total.</p></>}
+ </section>
+}

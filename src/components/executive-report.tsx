@@ -11,6 +11,8 @@ import {
   PieChart, Printer, ShieldCheck, Target, UsersRound, AlertTriangle,
   Building2, ExternalLink, Leaf, CalendarClock,
 } from 'lucide-react';
+import Aportes from './aportes';
+import type {AportesData} from '@/lib/aportes';
 import ReportDetailDrawer, { type ReportDetail } from './report-detail-drawer';
 import {
   cifrasOficiales, hitosHojaRuta, mesasReales,
@@ -22,6 +24,7 @@ const slides = [
   { key:'panorama',short:'Panorama',label:'Panorama del proceso',icon:LayoutGrid },
   { key:'mesas',short:'Mesas',label:'Diagnóstico por mesas',icon:Layers3 },
   { key:'participacion',short:'Diálogo',label:'Participación ciudadana',icon:MessageCircle },
+  { key:'aportes',short:'Aportes',label:'Aportes ciudadanos',icon:BarChart3 },
   { key:'cooperacion',short:'Cooperación',label:'Cooperación y reuniones',icon:Handshake },
   { key:'decisiones',short:'Decisiones',label:'Próximos hitos',icon:Flag },
 ] as const;
@@ -264,7 +267,7 @@ function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   </div>;
 }
 
-export default function ExecutiveReport() {
+export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
   const [index,setIndex]=useState(0);
   const [mode,setMode]=useState<'presentacion'|'informe'>('presentacion');
   const [mesa,setMesa]=useState(1);
@@ -277,9 +280,10 @@ export default function ExecutiveReport() {
     <Overview key="panorama" onOpen={openDetail}/>,
     <TablesSlide key="mesas" mesa={mesa} setMesa={setMesa} onOpen={openDetail}/>,
     <DialogueSlide key="participacion" onOpen={openDetail}/>,
+    <Aportes key="aportes" initial={aportes} compact/>,
     <CooperationSlide key="cooperacion" organismo={organismo} setOrganismo={setOrganismo} onOpen={openDetail}/>,
     <DecisionsSlide key="decisiones" onOpen={openDetail}/>,
-  ],[mesa,organismo,openDetail]);
+  ],[mesa,organismo,openDetail,aportes]);
   const goTo=(i:number)=>setIndex(Math.max(0,Math.min(slides.length-1,i)));
 
   return <div className="er-app" data-testid="executive-reporter">
@@ -290,10 +294,10 @@ export default function ExecutiveReport() {
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
     </header>
-    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. No se generan cifras nuevas ni se consultan calendarios en tiempo real. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
+    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. La lámina de aportes consulta Google Sheets y tiene su propio corte de actualización. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
     <div className="er-workspace">
       <aside className="er-rail" aria-label="Navegación del reporte">
-        <p className="er-rail-heading">LAS CINCO VISTAS</p>
+        <p className="er-rail-heading">LAS SEIS VISTAS</p>
         <div className="er-rail-menu">
           {slides.map((item,i)=>{const Icon=item.icon;return <button key={item.key} type="button" data-report-tab={item.key} onClick={()=>goTo(i)} aria-pressed={index===i} className={`er-rail-tab ${index===i?'is-active':''}`}>
             <span className="er-rail-n">{String(i+1).padStart(2,'0')}</span><Icon size={18}/><span>{item.label}</span>{index===i&&<span className="er-rail-dot"/>}
@@ -310,14 +314,14 @@ export default function ExecutiveReport() {
       <main className={`er-main ${mode==='informe'?'er-mode-all':'er-mode-single'}`}>
         <div className="er-main-head">
           <div><p className="er-tiny-label">INFORME EJECUTIVO · MODERNIZACIÓN DEL SECTOR AMBIENTE</p><h1>{mode==='informe'?'Lectura integral del proceso':slides[index].label}</h1></div>
-          <div className="er-slide-breadcrumb"><span>{mode==='informe'?'05':'0'+(index+1)}</span> / 05 <span className="er-breadcrumb-text">LÁMINAS</span></div>
+          <div className="er-slide-breadcrumb"><span>{mode==='informe'?'06':'0'+(index+1)}</span> / 06 <span className="er-breadcrumb-text">LÁMINAS</span></div>
         </div>
         {mode==='informe'&&<ScopeNote/>}
         <div className="er-slide-stack">
           {pages.map((page,i)=><section key={slides[i].key} data-report-page={slides[i].key} className={`er-slide er-slide-${slides[i].key} ${index===i?'is-active':''}`}>
             <div className="er-slide-top"><span className="er-document-tag"><span/> INFORME DE MODERNIZACIÓN</span><span>MINAM · {auditCutoff}</span></div>
             {page}
-            <footer className="er-slide-footer"><span>MINISTERIO DEL AMBIENTE · MODERNIZACIÓN INSTITUCIONAL</span><span>{String(i+1).padStart(2,'0')} / 05</span></footer>
+            <footer className="er-slide-footer"><span>MINISTERIO DEL AMBIENTE · MODERNIZACIÓN INSTITUCIONAL</span><span>{String(i+1).padStart(2,'0')} / 06</span></footer>
           </section>)}
         </div>
         <div className="er-bottom-toolbar">
@@ -325,7 +329,7 @@ export default function ExecutiveReport() {
           {mode==='presentacion'?<div className="er-pager">
             <button type="button" data-report-prev onClick={()=>goTo(index-1)} disabled={index===0} aria-label="Lámina anterior"><ChevronLeft size={19}/></button>
             <div className="er-pager-dots">{slides.map((item,i)=><button key={item.key} type="button" onClick={()=>goTo(i)} aria-label={`Ir a lámina ${i+1}`} aria-current={index===i?'step':undefined} className={index===i?'is-active':''}/>)}</div>
-            <button type="button" data-report-next onClick={()=>goTo(index+1)} disabled={index===4} aria-label="Lámina siguiente"><span>Siguiente</span><ChevronRight size={19}/></button>
+            <button type="button" data-report-next onClick={()=>goTo(index+1)} disabled={index===slides.length-1} aria-label="Lámina siguiente"><span>Siguiente</span><ChevronRight size={19}/></button>
           </div>:<button type="button" className="er-back-to-slides" onClick={()=>setMode('presentacion')}><Maximize2 size={15}/> Ver como presentación</button>}
         </div>
       </main>
