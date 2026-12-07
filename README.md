@@ -15,6 +15,8 @@ Abrir **http://localhost:3000**.
 
 ## Pantallas
 
+- `/reporteria` — Centro de Reportes Ejecutivos para el ministro: cinco láminas visuales basadas en registros documentados, interacción de mesas y cooperantes, fotografías de diálogo, modo lectura integral, paneles de detalle contextual (problemas y avances por mesa, asistentes por encuentro, acuerdos por reunión, fuentes por hito) y botón **Imprimir / PDF** del navegador. En el menú de Planificación aparece **entre Cronograma y Ayuda Memoria**. No ejecuta sincronización Calendar/Drive ni exportación PPTX. El reporte indica corte documental y no sustituye la validación institucional. Ver `docs/REPORTERIA_EJECUTIVA.md`.
+
 - `/` — Resumen ejecutivo, gráficos y alertas.
 - `/mesas` — 11 mesas, 47 productos, fichas y avances.
 - `/acuerdos` — Ruta histórica; la navegación principal no la utiliza.
