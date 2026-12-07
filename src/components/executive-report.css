@@ -1,3 +1,7 @@
+.minam-dashboard-shell .er-app{min-height:0;container-type:inline-size}
+.minam-dashboard-shell .er-topbar{position:static;display:flex;justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px;gap:12px}
+@container (max-width:1100px){.er-workspace{display:block}.er-rail{position:static;width:auto}.er-rail-menu{display:flex;flex-wrap:wrap}.er-main{min-width:0}}
+@media print{.minam-dashboard-shell[data-section="reporteria"]{display:block!important;min-height:0!important}.minam-dashboard-shell[data-section="reporteria"]>aside,.minam-dashboard-shell[data-section="reporteria"]>div>header{display:none!important}.minam-dashboard-shell[data-section="reporteria"]>div>main{padding:0!important;max-width:none!important}.minam-dashboard-shell .er-app{container-type:normal}}
 /* Informe Ejecutivo — módulo institucional.
    Namespaced en .er-app para no afectar las otras pantallas MINAM. */
 .er-app {

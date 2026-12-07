@@ -87,6 +87,14 @@ await test('Enlaces a la agenda desde módulos y reportería',async()=>{
   await click('[data-report-tab="cooperacion"]');await sleep(70);
   assert.equal(await count('a[href^="/agenda?"]'),1);
 });
+await test('Cooperantes comparte la agenda sin otras categorías',async()=>{
+  await go('/reuniones-cooperantes');
+  assert.equal(await count('[data-agenda-event]'),22);
+  assert.equal(await count('[data-agenda-category="Cooperación"]'),22);
+  assert.equal(await count('.ca-top-back'),0);
+  await go('/agenda');
+  assert.equal(await count('a[href="/agenda"][aria-current="page"]'),1);
+});
 await test('Diseño móvil sin desbordamiento en resultados históricos',async()=>{
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await go('/agenda');

@@ -57,8 +57,9 @@ function AgendaCard({item,now}:{item:CalendarMeeting;now:Date}){
   </article>;
 }
 
-export default function CalendarAgenda({initial}:{initial:CalendarAgendaResponse}){
-  const [data,setData]=useState(initial);
+export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:CalendarAgendaResponse;cooperationOnly?:boolean}){
+  const [sourceData,setData]=useState(initial);
+  const data=useMemo(()=>cooperationOnly?{...sourceData,events:sourceData.events.filter(e=>e.category==='Cooperación')}:sourceData,[sourceData,cooperationOnly]);
   const [now,setNow]=useState(new Date());
   const [query,setQuery]=useState('');
   const [category,setCategory]=useState('Todos');
@@ -85,8 +86,8 @@ export default function CalendarAgenda({initial}:{initial:CalendarAgendaResponse
 
   useEffect(()=>{
     const type=new URLSearchParams(window.location.search).get('tipo');
-    if(type&&categories.includes(type as MeetingCategory))setCategory(type);
-  },[]);
+    if(!cooperationOnly&&type&&categories.includes(type as MeetingCategory))setCategory(type);
+  },[cooperationOnly]);
 
   const months=useMemo(()=>[...new Set(data.events.map(e=>monthKey(e.start)))].sort().reverse(),[data.events]);
   const organizations=useMemo(()=>[...new Set(data.events.map(e=>e.organization))].sort(),[data.events]);
@@ -115,16 +116,11 @@ export default function CalendarAgenda({initial}:{initial:CalendarAgendaResponse
   const isSnapshot=data.mode!=='automatico';
 
   return <div className="ca-app" data-testid="minam-agenda">
-    <header className="ca-topbar">
-      <Link href="/cronograma" aria-label="Volver al cronograma"><Image src="/minam.jpg" alt="Ministerio del Ambiente" width={180} height={41} priority/></Link>
-      <div className="ca-top-title"><span>MODERNIZACIÓN INSTITUCIONAL</span><strong>Agenda de reuniones</strong></div>
-      <Link className="ca-top-back" href="/reporteria"><ArrowLeft size={16}/> Centro de Reportes</Link>
-    </header>
-    <main className="ca-main">
+    <div className="ca-main">
       <section className="ca-hero">
         <div className="ca-hero-body">
           <span className="ca-eyebrow"><CalendarDays size={17}/> SEGUIMIENTO INSTITUCIONAL</span>
-          <h1>Una agenda.<br/><em>Todo el proceso.</em></h1>
+          <h1>{cooperationOnly?'Agenda de cooperación':'Agenda de reuniones'}</h1>
           <p>Reuniones históricas y próximas, consolidadas desde los calendarios de OGPP y Reforma del Sector Ambiental.</p>
           <div className="ca-source-line"><ShieldCheck size={16}/>
             {data.mode==='automatico'?'Sincronización institucional activa':data.mode==='error'?'Error de sincronización — usando última lectura guardada':'Lectura documental guardada · 07/12/2026'}
@@ -164,10 +160,10 @@ export default function CalendarAgenda({initial}:{initial:CalendarAgendaResponse
         </div>
         <div className="ca-filters">
           <label className="ca-search"><Search size={17}/><input data-agenda-query value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar reunión, cooperante o mesa…" aria-label="Buscar reuniones"/></label>
-          <label><span>Tipo de actividad</span><select aria-label="Filtrar por tipo" value={category} onChange={e=>setCategory(e.target.value)}>
+          {!cooperationOnly&&<label><span>Tipo de actividad</span><select aria-label="Filtrar por tipo" value={category} onChange={e=>setCategory(e.target.value)}>
             <option value="Todos">Todas las categorías</option>
             {categories.map(c=><option key={c} value={c}>{c}</option>)}
-          </select></label>
+          </select></label>}
           <label><span>Organismo</span><select aria-label="Filtrar por organismo" value={organization} onChange={e=>setOrganization(e.target.value)}>
             <option value="Todos">Todos los organismos</option>
             {organizations.map(o=><option key={o} value={o}>{o}</option>)}
@@ -187,6 +183,6 @@ export default function CalendarAgenda({initial}:{initial:CalendarAgendaResponse
         </div>
       </section>
       <footer className="ca-bottom"><p><CircleCheck size={16}/> Datos de agenda: no sustituyen actas, listas de asistencia ni el registro de cumplimiento.</p><Link href="/sesiones">Ver sesiones técnicas <ArrowRight size={16}/></Link></footer>
-    </main>
+    </div>
   </div>;
 }

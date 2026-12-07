@@ -11,7 +11,6 @@ export function generateStaticParams() {
     'diagnosticos',
     'cuadro-correspondencia',
     'cooperantes',
-    'reuniones-cooperantes',
     'espacios-dialogo',
     'gobernanza',
     'resumen',

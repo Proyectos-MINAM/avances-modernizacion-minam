@@ -52,7 +52,9 @@ await test('Estructura: cinco láminas y controles navegables',async()=>{
   assert(await js('document.querySelector("[data-report-page=panorama]").textContent.includes("89")'));
   assert(!await js('document.body.textContent.includes("100% de avance físico")'));
   assert(await js('document.title==="Centro de Reportes Ejecutivos | MINAM"'));
-  assert(await js('document.querySelector(".er-topbar").getBoundingClientRect().top===0'));
+  assert(await js('document.querySelector(".minam-dashboard-shell > div > header").getBoundingClientRect().top===0'));
+  assert.equal(await count('a[href="/reporteria"][aria-current="page"]'),1);
+  assert.equal(await count('.er-link-back'),0);
   assert(!await js('/VISTA PREVIA DE DISEÑO|PRODUCTO EN REVISIÓN|VISTA PRELIMINAR|REVISIÓN DE DISEÑO|NO PUBLICADA EN PRODUCCIÓN|\\bNuevo\\b/i.test(document.body.innerText)'));
 });
 await test('Panorama: desglosar cifras, etapas, fuentes y cerrar sin navegar',async()=>{

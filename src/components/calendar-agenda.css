@@ -1,3 +1,6 @@
+.minam-dashboard-shell .ca-app{min-height:0;background:transparent;margin-bottom:24px;container-type:inline-size}
+.minam-dashboard-shell .ca-main{padding:0;max-width:none}
+@container (max-width:900px){.ca-hero{flex-wrap:wrap}.ca-hero-figure{flex:1 1 200px}.ca-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ca-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ca-app{--ca-pine:#155c49;--ca-ink:#243f37;--ca-muted:#688176;--ca-line:#d9e8df;min-height:100vh;background:radial-gradient(circle at 92% 0%,#e2f5e8 0,transparent 34%),#f3f7f4;color:var(--ca-ink);font-family:Inter,'Segoe UI',system-ui,sans-serif}
 .ca-app *{box-sizing:border-box}
 .ca-app a:focus-visible,.ca-app button:focus-visible,.ca-app input:focus-visible,.ca-app select:focus-visible{outline:3px solid #63bc94;outline-offset:2px}

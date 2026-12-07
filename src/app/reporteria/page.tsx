@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ExecutiveReport from '@/components/executive-report';
+import Dashboard from '@/components/dashboard';
 import '@/components/executive-report.css';
 
 export const metadata: Metadata = {
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ReporteriaPage() {
-  return <ExecutiveReport />;
+  return <Dashboard section="reporteria"><ExecutiveReport /></Dashboard>;
 }

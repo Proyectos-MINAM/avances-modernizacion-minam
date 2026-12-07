@@ -148,6 +148,8 @@ function Table({ headers, children }: { headers: string[]; children: ReactNode }
 }
 
 const ALL_SECTIONS = [
+  'agenda',
+  'reporteria',
   'cronograma',
   'ayuda-memoria',
   'mesas',
@@ -162,7 +164,7 @@ const ALL_SECTIONS = [
   'resumen',
 ];
 
-export default function Dashboard({ section = 'cronograma' }: { section?: string }) {
+export default function Dashboard({ section = 'cronograma', children }: { section?: string; children?: ReactNode }) {
   const active = ALL_SECTIONS.includes(section) ? section : 'cronograma';
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -291,7 +293,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
   }, [dialogoFilter, search]);
 
   return (
-    <div className="flex min-h-screen bg-canvas font-sans text-ink">
+    <div className="minam-dashboard-shell flex min-h-screen bg-canvas font-sans text-ink" data-section={active}>
       {/* Mobile overlay */}
       {menuOpen && (
         <button
@@ -360,7 +362,8 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               <Link
                 href="/reporteria"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 rounded-md border-l-[3px] border-transparent px-2.5 py-2 text-[12.5px] font-medium text-[#4f646a] transition hover:bg-[#f1f6f5] hover:text-ink"
+                aria-current={active === 'reporteria' ? 'page' : undefined}
+                className={cn('flex items-center gap-2 rounded-md border-l-[3px] px-2.5 py-2 text-[12.5px] transition', active === 'reporteria' ? 'border-pine bg-[#e7f3ef] font-semibold text-pine' : 'border-transparent font-medium text-[#4f646a] hover:bg-[#f1f6f5] hover:text-ink')}
               >
                 <BarChart3 size={15} />
                 <span>Centro de Reportes</span>
@@ -368,7 +371,8 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               <Link
                 href="/agenda"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 rounded-md border-l-[3px] border-transparent px-2.5 py-2 text-[12.5px] font-medium text-[#4f646a] transition hover:bg-[#f1f6f5] hover:text-ink"
+                aria-current={active === 'agenda' ? 'page' : undefined}
+                className={cn('flex items-center gap-2 rounded-md border-l-[3px] px-2.5 py-2 text-[12.5px] transition', active === 'agenda' ? 'border-pine bg-[#e7f3ef] font-semibold text-pine' : 'border-transparent font-medium text-[#4f646a] hover:bg-[#f1f6f5] hover:text-ink')}
               >
                 <CalendarDays size={15}/>
                 <span>Agenda de reuniones</span>
@@ -585,6 +589,8 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               <p className="text-sm font-semibold text-ink">
                 {active === 'cronograma' || active === 'resumen'
                   ? 'Cronograma Institucional y Hoja de Ruta'
+                  : active === 'agenda' ? 'Agenda de reuniones'
+                  : active === 'reporteria' ? 'Centro de Reportes Ejecutivos'
                   : active === 'mesas'
                   ? 'Mesas de Trabajo: Información General'
                   : active === 'sesiones'
@@ -612,6 +618,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
         </header>
 
         <main className="minam-visual-module mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9" data-active-module={active}>
+          {(active === 'agenda' || active === 'reporteria') && children}
           {/* ========================================================= */}
           {/* CRONOGRAMA: UNA SOLA VISTA VISUAL, CON 24 HITOS INTEGRADOS */}
           {/* ========================================================= */}
@@ -1212,9 +1219,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
                 title="Cooperantes: Registro de Reuniones de Coordinación"
                 subtitle="Bitácora cronológica de reuniones técnicas, mesas bilaterales con IPIs, ensayos y comités con organismos cooperantes"
               />
-              <Link href="/agenda?tipo=Cooperaci%C3%B3n" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
-                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Ver la agenda consolidada de cooperación de ambos calendarios</span><ArrowRight size={17}/>
-              </Link>
+              {children}
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Reuniones Registradas" value={reunionesCooperantesReales.length} detail="Realizadas y programadas identificadas" icon={CalendarCheck} color="green" />
@@ -1259,7 +1264,7 @@ export default function Dashboard({ section = 'cronograma' }: { section?: string
               {/* TABLA DE REUNIONES CON COOPERANTES */}
               <Card className="overflow-hidden">
                 <div className="border-b border-border px-6 py-4">
-                  <h2 className="text-sm font-bold text-ink">Registro Detallado de Reuniones con la Cooperación</h2>
+                  <h2 className="text-sm font-bold text-ink">Registro documental de reuniones con la cooperación (no sumar a la agenda)</h2>
                 </div>
                 <Table headers={['Código', 'Fecha', 'Cooperante', 'Tipo de Reunión', 'Agenda / Tema Tratado', 'Acuerdos Principales', 'Representantes MINAM', 'Estado']}>
                   {filteredReuniones.map((r) => (

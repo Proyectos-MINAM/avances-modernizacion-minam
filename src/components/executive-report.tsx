@@ -284,13 +284,8 @@ export default function ExecutiveReport() {
 
   return <div className="er-app" data-testid="executive-reporter">
     <header className="er-topbar">
-      <Link href="/cronograma" className="er-brand" aria-label="Regresar a la plataforma MINAM">
-        <Image src="/minam.jpg" alt="Ministerio del Ambiente" width={183} height={41} priority className="er-logo"/>
-        <span className="er-brand-sep"/><span className="er-brand-caption">MODERNIZACIÓN<br/>INSTITUCIONAL</span>
-      </Link>
       <div className="er-topbar-title"><span className="er-tiny-label">MODERNIZACIÓN INSTITUCIONAL</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
       <div className="er-topbar-actions">
-        <Link href="/cronograma" className="er-link-back"><ArrowLeft size={16}/><span>Plataforma</span></Link>
         <button type="button" onClick={()=>setInfoOpen(v=>!v)} aria-expanded={infoOpen} className="er-info-button"><ShieldCheck size={17}/><span>Fuentes</span><ChevronDown size={15}/></button>
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
