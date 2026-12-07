@@ -4,7 +4,7 @@ import { createSign } from 'node:crypto';
 import { unstable_cache } from 'next/cache';
 import snapshot from '@/data/calendar-snapshot.json';
 import {
-  normalizeMeetings, type CalendarAgendaResponse, type CalendarRawMeeting,
+  normalizeMeetings, parseReformaCalendarId, type CalendarAgendaResponse, type CalendarRawMeeting,
 } from '@/lib/calendar-meetings';
 
 /**
@@ -114,22 +114,18 @@ function sanitizedLiveTitle(summary:string):string {
 }
 
 const loadLiveCalendar=unstable_cache(async()=>{
-  const ids=process.env.GOOGLE_CALENDAR_IDS!.split(',').map(x=>x.trim());
-  if(ids.length!==2||ids.some(x=>!x)||ids[0]===ids[1])throw new Error('Exactly two distinct calendar IDs are required');
+  const id=parseReformaCalendarId(process.env.GOOGLE_CALENDAR_IDS!);
   const token=process.env.GOOGLE_OAUTH_REFRESH_TOKEN
     ? await refreshOAuthToken(process.env.GOOGLE_OAUTH_CLIENT_ID!,process.env.GOOGLE_OAUTH_CLIENT_SECRET!,process.env.GOOGLE_OAUTH_REFRESH_TOKEN)
     : await serviceAccountToken(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL!,process.env.GOOGLE_CALENDAR_PRIVATE_KEY!.replace(/\\n/g,'\n'));
-  const [ogpp,reforma]=await Promise.all([
-    calendarEvents(token,ids[0],'ogpp'),
-    calendarEvents(token,ids[1],'reforma'),
-  ]);
+  const reforma=await calendarEvents(token,id,'reforma');
   return {
     fetchedAt:new Date().toISOString(),
-    events:normalizeMeetings([...ogpp,...reforma]).map(x=>({
+    events:normalizeMeetings(reforma).map(x=>({
       ...x,title:sanitizedLiveTitle(x.title),
     })),
   };
-},['minam-calendar-agenda-v2'],{revalidate:900});
+},['minam-calendar-agenda-v3-reforma'],{revalidate:900});
 
 export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   const base:CalendarAgendaResponse={
@@ -141,7 +137,7 @@ export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   if(!configured)return base;
   try {
     const {events,fetchedAt}=await loadLiveCalendar();
-    return {events,mode:'automatico',lastSync:fetchedAt,sourceCount:2};
+    return {events,mode:'automatico',lastSync:fetchedAt,sourceCount:1};
   }catch(error){
     // Fallar ruidosamente en logs y en UI; no disfrazar un error de sincronización.
     console.error('[MINAM Calendar] Live synchronization failed:',error);

@@ -64,3 +64,7 @@ La integración inicial usa **lectura acotada y revalidación periódica**, no s
 - Calendar API `events.list`: https://developers.google.com/workspace/calendar/api/v3/reference/events/list
 - OAuth 2.0 para cuentas de servicio: https://developers.google.com/identity/protocols/oauth2/service-account
 - Permisos de Google Calendar: https://developers.google.com/workspace/calendar/api/auth
+
+## Actualización: fuente única en vivo
+
+La instantánea histórica conserva dos fuentes; la conexión en vivo consulta exclusivamente Reforma. Configurar `GOOGLE_CALENDAR_IDS` con su único ID explícito (no `primary`). OAuth offline usa `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` y `GOOGLE_OAUTH_REFRESH_TOKEN`. No se consulta el calendario principal. La caída usa la instantánea incluida, no la última lectura exitosa. Las instrucciones anteriores de dos fuentes describen el diseño histórico y quedan sustituidas para la conexión en vivo. La publicación requiere autorización institucional.

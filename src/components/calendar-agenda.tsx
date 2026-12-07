@@ -136,8 +136,8 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
       <div className="ca-stats">
         <div><span className="ca-stat-icon"><CalendarCheck2 size={22}/></span><strong>{counts.historic}</strong><h2>Históricas</h2><p>Finalizadas en agenda, por verificar</p></div>
         <div><span className="ca-stat-icon"><CalendarClock size={22}/></span><strong>{counts.future}</strong><h2>Programadas</h2><p>Con fecha posterior a la consulta actual</p></div>
-        <div><span className="ca-stat-icon"><Layers3 size={22}/></span><strong>{data.sourceCount}</strong><h2>Calendarios fuente</h2><p>OGPP y Reforma del Sector Ambiental</p></div>
-        <div><span className="ca-stat-icon"><Check size={22}/></span><strong>{counts.double}</strong><h2>Coincidencias unificadas</h2><p>Detectadas en ambos calendarios</p></div>
+        <div><span className="ca-stat-icon"><Layers3 size={22}/></span><strong>{data.sourceCount}</strong><h2>Calendarios fuente</h2><p>{data.mode === "automatico" ? "Reforma del Sector Ambiental" : "OGPP y Reforma · instantánea histórica"}</p></div>
+        <div><span className="ca-stat-icon"><Check size={22}/></span><strong>{counts.double}</strong><h2>Coincidencias unificadas</h2><p>{data.mode === "automatico" ? "Fuente única" : "Detectadas en ambos calendarios"}</p></div>
       </div>
       <section className="ca-chart" aria-labelledby="ca-chart-title">
         <div className="ca-chart-heading"><div><span>LECTURA RÁPIDA</span><h2 id="ca-chart-title">Distribución de la agenda</h2></div><small>Reuniones únicas por categoría</small></div>

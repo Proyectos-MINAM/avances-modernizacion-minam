@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import snapshot from '../src/data/calendar-snapshot.json' with {type:'json'};
 import {
-  normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
+  parseReformaCalendarId,normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
 } from '../src/lib/calendar-meetings.ts';
 
 let tests=0;
@@ -51,5 +51,9 @@ check('Tentativa, cancelación y próxima cita no cuentan como realizadas',()=>{
   assert.equal(meetingState({...base,calendarStatus:'tentative'},cutoff),'Por confirmar');
   assert.equal(meetingState({...base,calendarStatus:'cancelled'},cutoff),'Cancelada');
   assert.equal(meetingState({...base,start:'2026-12-20T10:00:00-05:00',end:'2026-12-20T11:00:00-05:00',calendarStatus:'confirmed'},cutoff),'Programada');
+});
+check('Fuente única explícita Reforma',()=>{
+  assert.equal(parseReformaCalendarId(' reforma@example.invalid '),'reforma@example.invalid');
+  for(const value of ['', 'primary','a,b','a a']) assert.throws(()=>parseReformaCalendarId(value));
 });
 console.log('RESULT',tests,'test suites PASS');

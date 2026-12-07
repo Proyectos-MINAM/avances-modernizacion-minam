@@ -158,3 +158,10 @@ export function meetingState(meeting: CalendarMeeting, now = new Date()): Meetin
   if(now.getTime()<end) return 'En curso';
   return 'Finalizada en agenda';
 }
+
+/** La lectura en vivo se limita al calendario específico de Reforma. */
+export function parseReformaCalendarId(value: string): string {
+  const id=value.trim();
+  if (!id || /[,\s]/.test(id) || id.toLowerCase() === "primary") throw new Error("Exactly one explicit Reforma calendar ID is required");
+  return id;
+}
