@@ -99,10 +99,10 @@ export default function ChronogramVisual() {
               <div><p className="text-base font-bold">120 días calendario</p><p className="mt-1 text-sm text-[#476156]">17 de septiembre de 2026 – 15 de enero de 2027</p></div>
             </div>
           </div>
-          <div className="mx-auto grid w-full max-w-[440px] grid-cols-2 gap-2" data-testid="modernizacion-fotografias">
-            <img src="/modernizacion-paisaje.webp" alt="Bosque y río amazónico" className="col-span-2 h-[145px] w-full object-contain sm:h-[165px]" />
-            <img src="/modernizacion-fauna.webp" alt="Fauna silvestre en el bosque" className="h-[105px] w-full object-contain sm:h-[125px]" />
-            <img src="/modernizacion-territorio.webp" alt="Reunión de trabajo territorial" className="h-[105px] w-full object-contain sm:h-[125px]" />
+          <div className="relative isolate mx-auto aspect-[1.55] w-full max-w-[580px]" data-testid="modernizacion-fotografias">
+            <img src="/modernizacion-paisaje.webp" alt="Bosque y río amazónico" className="absolute left-[19%] top-[-3%] z-10 w-[72%] object-contain" />
+            <img src="/modernizacion-fauna.webp" alt="Fauna silvestre en el bosque" className="absolute bottom-[-2%] left-[-2%] z-20 w-[58%] object-contain" />
+            <img src="/modernizacion-territorio.webp" alt="Reunión de trabajo territorial" className="absolute bottom-[-3%] right-[-2%] z-30 w-[59%] object-contain mix-blend-multiply" />
           </div>
         </div>
         <div className="relative z-10 grid gap-3 border-t border-[#d9ede3] bg-white/85 p-4 sm:grid-cols-2 md:p-5 lg:grid-cols-5">
