@@ -89,41 +89,20 @@ export default function ChronogramVisual() {
   return (
     <div className="chronovisual space-y-6" data-testid="cronograma-visual">
       <section className="relative isolate overflow-hidden rounded-[20px] border border-[#d8e9df] bg-white shadow-[0_15px_40px_rgba(27,75,61,.07)]" aria-labelledby="cronovisual-title">
-        <div className="relative min-h-[180px] overflow-hidden bg-gradient-to-br from-[#f8fdf8] via-white to-[#eaf8f2] px-6 pb-8 pt-8 md:px-9 md:py-9">
-          <svg className="pointer-events-none absolute -right-8 bottom-0 h-full w-[67%] opacity-95 md:w-[51%]" viewBox="0 0 650 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="visual-mountains" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#d7ebdf"/>
-                <stop offset="100%" stopColor="#84c5a7"/>
-              </linearGradient>
-              <linearGradient id="visual-trees" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#48a27b"/>
-                <stop offset="100%" stopColor="#18674c"/>
-              </linearGradient>
-            </defs>
-            <circle cx="542" cy="61" r="70" fill="#e8f2ca"/>
-            <path d="M0 210 L160 65 L234 143 L332 20 L455 172 L532 86 L680 205 L680 280 L0 280Z" fill="#dcece9"/>
-            <path d="M96 220 L250 100 L302 151 L381 55 L510 207 L578 112 L670 199 L670 260 L96 260Z" fill="url(#visual-mountains)"/>
-            <path d="M332 20 L369 73 L351 66 L339 74 L317 52Z M381 55 L400 83 L389 79 L379 85 L365 79Z" fill="#f8fffc"/>
-            <path d="M0 232 Q180 183 322 220 T650 192 L650 250 L0 250Z" fill="#92cdb7"/>
-            <path d="M0 246 Q130 207 255 238 T650 219 L650 270 L0 270Z" fill="url(#visual-trees)"/>
-            {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${295+i*42},${202+(i%3)*7})`}>
-              <path d="M0 0 L13 -28 L26 0Z M5 -12 L13 -37 L21 -12Z" fill="#207454" opacity=".85"/>
-              <path d="M13 0 V12" stroke="#176044" strokeWidth="3"/>
-            </g>)}
-          </svg>
-          <div className="relative z-10 max-w-[780px]">
-            <div className="mb-3 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#b9dcc9] bg-white/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.13em] text-[#1a6e4b]">
-                <Leaf size={13}/> Proceso de modernización <span className="h-1.5 w-1.5 rounded-full bg-[#36a66b]"/>
-              </span>
+        <div className="grid items-center gap-6 bg-gradient-to-br from-[#f8fdf8] via-white to-[#eaf8f2] px-6 py-7 md:px-9 xl:grid-cols-[1.4fr_1fr]">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#b9dcc9] bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.13em] text-[#1a6e4b]"><Leaf size={13}/> Proceso de modernización</span>
+            <h1 id="cronovisual-title" className="mt-4 text-[27px] font-extrabold leading-[1.14] tracking-[-.035em] text-[#153a2d] sm:text-[33px] xl:text-[39px]">Modernización y Reorganización del Sector Ambiental</h1>
+            <p className="mt-4 text-sm font-semibold text-[#345649]">Decreto Supremo N.° 012-2026-MINAM</p>
+            <div className="mt-3 flex items-start gap-3 border-t border-[#d8e9df] pt-3 text-[#153a2d]">
+              <CalendarDays size={23} className="mt-1 shrink-0 text-[#23734f]"/>
+              <div><p className="text-base font-bold">120 días calendario</p><p className="mt-1 text-sm text-[#476156]">17 de septiembre de 2026 – 15 de enero de 2027</p></div>
             </div>
-            <h1 id="cronovisual-title" className="max-w-[690px] text-[27px] font-extrabold leading-[1.14] tracking-[-.035em] text-[#153a2d] sm:text-[33px] xl:text-[39px]">
-              Modernización y Reorganización del Sector Ambiental
-            </h1>
-            <p className="mt-3 max-w-[630px] text-[13px] leading-relaxed text-[#476156] sm:text-sm">
-              D.S. N.° 012-2026-MINAM · Plazo normativo de 120 días calendario, del 17/09/2026 al 15/01/2027
-            </p>
+          </div>
+          <div className="mx-auto grid w-full max-w-[440px] grid-cols-2 gap-2" data-testid="modernizacion-fotografias">
+            <img src="/modernizacion-paisaje.webp" alt="Bosque y río amazónico" className="col-span-2 h-[145px] w-full object-contain sm:h-[165px]" />
+            <img src="/modernizacion-fauna.webp" alt="Fauna silvestre en el bosque" className="h-[105px] w-full object-contain sm:h-[125px]" />
+            <img src="/modernizacion-territorio.webp" alt="Reunión de trabajo territorial" className="h-[105px] w-full object-contain sm:h-[125px]" />
           </div>
         </div>
         <div className="relative z-10 grid gap-3 border-t border-[#d9ede3] bg-white/85 p-4 sm:grid-cols-2 md:p-5 lg:grid-cols-5">
