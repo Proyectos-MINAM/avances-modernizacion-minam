@@ -100,9 +100,15 @@ export default function ChronogramVisual() {
             </div>
           </div>
           <div className="relative isolate mx-auto aspect-[1.55] w-full max-w-[580px]" data-testid="modernizacion-fotografias">
-            <img src="/modernizacion-paisaje.webp" alt="Bosque y río amazónico" className="absolute left-[19%] top-[-3%] z-10 w-[72%] object-contain" />
-            <img src="/modernizacion-fauna.webp" alt="Fauna silvestre en el bosque" className="absolute bottom-[-2%] left-[-2%] z-20 w-[58%] object-contain" />
-            <img src="/modernizacion-territorio.webp" alt="Reunión de trabajo territorial" className="absolute bottom-[-3%] right-[-2%] z-30 w-[59%] object-contain mix-blend-multiply" />
+            <div className="absolute left-[18%] top-[2%] z-10 aspect-[1.48] w-[68%] rotate-[3deg] overflow-hidden rounded-[3px] border-[5px] border-white bg-white shadow-lg">
+              <img src="/modernizacion-paisaje.webp" alt="Bosque y río amazónico" className="absolute left-1/2 top-1/2 w-[119%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[-3deg]" />
+            </div>
+            <div className="absolute bottom-[4%] left-[1%] z-20 aspect-[1.48] w-[52%] rotate-[-5deg] overflow-hidden rounded-[3px] border-[5px] border-white bg-white shadow-lg">
+              <img src="/modernizacion-fauna.webp" alt="Fauna silvestre en el bosque" className="absolute left-1/2 top-1/2 w-[119%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[4deg]" />
+            </div>
+            <div className="absolute bottom-[1%] right-[1%] z-30 aspect-[1.48] w-[52%] rotate-[4deg] overflow-hidden rounded-[3px] border-[5px] border-white bg-white shadow-lg">
+              <img src="/modernizacion-territorio.webp" alt="Reunión de trabajo territorial" className="absolute left-1/2 top-1/2 w-[124%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[3deg]" />
+            </div>
           </div>
         </div>
         <div className="relative z-10 grid gap-3 border-t border-[#d9ede3] bg-white/85 p-4 sm:grid-cols-2 md:p-5 lg:grid-cols-5">
