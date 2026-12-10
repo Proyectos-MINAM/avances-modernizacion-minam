@@ -41,6 +41,5 @@ export default function GovernanceLibrary() {
       </article>)}
       {documents.length===0&&<p className="governance-empty">No hay documentos que coincidan con esta búsqueda.</p>}
     </div>
-    <p className="governance-footer">Inventario de enlaces existentes en el Drive institucional. La presencia de un archivo no acredita su aprobación ni su vigencia; los documentos con versiones diferentes están señalados.</p>
   </section>;
 }

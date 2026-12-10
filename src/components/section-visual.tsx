@@ -119,18 +119,14 @@ export function SectionVisualHeading({
         <h1 id={`section-title-${section}`} className="minam-story-title">{title}</h1>
         {subtitle && <p className="minam-story-subtitle">{subtitle}</p>}
         <div className="minam-story-metadata">
-          <span className="minam-story-stamp"><BadgeCheck size={15}/> Corte documental: {spec.date}</span>
-          <span className="minam-story-stamp"><ShieldCheck size={15}/> Revisión de fuentes: {auditCutoff}</span>
           {spec.sourceUrl && <a className="minam-story-link" href={spec.sourceUrl} target="_blank" rel="noopener noreferrer">
             Consultar respaldo <ArrowUpRight size={14}/>
           </a>}
         </div>
-        <p className="mt-2 text-[10.5px] leading-snug text-[#668074]">Fuente principal: {spec.source}</p>
       </div>
       <div className="minam-story-aside">
         <div className="minam-story-aside-icon"><Icon size={29} strokeWidth={1.8}/></div>
         <p className="minam-story-tag">{spec.visualTag}</p>
-        <p className="minam-story-note">{spec.note}</p>
         {action && <div className="minam-story-action">{action}</div>}
       </div>
     </section>
@@ -141,7 +137,7 @@ type BarItem = {label:string,count:number,color:string};
 const landscapeConfigs: Record<string,{title:string;description:string;items:BarItem[]}> = {
   sesiones:{
     title:'Distribución de registros consultables',
-    description:'Desglose de las fichas presentes en el sistema. No equivale a las 57 sesiones totales del informe parcial.',
+    description:'Fichas de sesiones disponibles por tipo.',
     items:[
       {label:'Sesiones de mesa',count:sesionesReales.filter(s=>s.tipo==='Sesión de Mesa').length,color:'#249465'},
       {label:'Sesiones con Ministro',count:sesionesReales.filter(s=>s.tipo==='Sesión con Ministro').length,color:'#387dbd'},
@@ -159,7 +155,7 @@ const landscapeConfigs: Record<string,{title:string;description:string;items:Bar
   },
   'reuniones-cooperantes': {
     title:'Estado documental de las reuniones',
-    description:'Las sesiones del 01–04/12 cuya realización no está acreditada figuran «Por confirmar».',
+    description:'Reuniones por estado.',
     items:[
       {label:'Realizadas',count:reunionesCooperantesReales.filter(x=>x.estado==='Realizada').length,color:'#26865e'},
       {label:'Por confirmar',count:reunionesCooperantesReales.filter(x=>x.estado==='Por confirmar').length,color:'#e1a63e'},
@@ -168,7 +164,7 @@ const landscapeConfigs: Record<string,{title:string;description:string;items:Bar
   },
   'espacios-dialogo': {
     title:'Participación: realización y próximos encuentros',
-    description:'89 participaciones reportadas en siete sesiones realizadas; no implica 89 personas únicas.',
+    description:'Encuentros por estado.',
     items:[
       {label:'Realizados',count:espaciosDialogoReales.filter(x=>x.estado==='Realizado').length,color:'#269769'},
       {label:'Por confirmar',count:espaciosDialogoReales.filter(x=>x.estado==='Por confirmar').length,color:'#e1a63e'},
@@ -177,7 +173,7 @@ const landscapeConfigs: Record<string,{title:string;description:string;items:Bar
   },
   cooperantes: {
     title:'Perfiles disponibles por organismo',
-    description:'El directorio omite los perfiles del BID por instrucción expresa; los acuerdos y reuniones permanecen en sus apartados.',
+    description:'Directorio de especialistas por organismo.',
     items:['Banco Mundial','Unión Europea','GIZ','SERVIR'].map((label,i)=>({
       label,count:perfilesCooperantes.filter(x=>x.organismo===label).length,
       color:['#2977bd','#b58bca','#24a58a','#7896ab'][i],
@@ -185,7 +181,7 @@ const landscapeConfigs: Record<string,{title:string;description:string;items:Bar
   },
   'arboles-problemas': {
     title:'Diagnóstico estructurado',
-    description:'Los 12 árboles registrados corresponden a las 11 mesas. La vinculación de evidencia a cada causa debe validarse individualmente.',
+    description:'Árboles de problemas por mesa.',
     items:[
       {label:'Árboles con ficha',count:arbolesProblemasReal.length,color:'#3a86bd'},
       {label:'Mesas con doble árbol',count:1,color:'#b995ca'},

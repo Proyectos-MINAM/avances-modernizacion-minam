@@ -82,7 +82,7 @@ export default function ChronogramVisual() {
   const stats = [
     { icon: UsersRound, number: mesasReales.length, title: 'Mesas de trabajo', caption: 'Instaladas el 7 de octubre', tone: 'green' },
     { icon: GitFork, number: cifrasOficiales.arbolesAprobados, title: 'Árboles de problemas', caption: 'Validados por la IDP', tone: 'blue' },
-    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro + confirmedWorkSessions.length, title: 'Sesiones reportadas', caption: '57 del informe + '+confirmedWorkSessions.length+' sesiones posteriores', tone: 'gold' },
+    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro, title: 'Sesiones realizadas', caption: 'Mesas de trabajo y ministro', tone: 'gold' },
     { icon: MessagesSquare, number: espaciosDialogoReales.filter(e => e.estado === 'Realizado').length, title: 'Espacios de diálogo', caption: 'Encuentros realizados', tone: 'purple' },
     { icon: Handshake, number: cifrasOficiales.cooperantes, title: 'Organismos de apoyo', caption: 'BM, BID, UE, GIZ y SERVIR', tone: 'teal' },
   ];
@@ -126,34 +126,6 @@ export default function ChronogramVisual() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#d8e9df] bg-white p-5">
-        <h2 className="font-bold text-[#153a2d]">Avance del 8 y 9 de diciembre de 2026</h2>
-        <p className="mt-2 text-sm text-[#476156]">Dos sesiones de trabajo virtuales de OGPP, SG y GA, de 09:00 a 11:00, para continuar la convergencia de medidas de solución. Realización reportada por el equipo; evidencias internas recibidas.</p>
-        <a href="/agenda" className="mt-3 inline-block text-sm font-bold text-[#23734f]">Consultar agenda de reuniones</a>
-      </section>
-      <section className="rounded-[16px] border border-[#e8d8ac] bg-gradient-to-r from-[#fffbec] to-[#fffefa] p-4 sm:px-6 sm:py-5" data-testid="auditoria-hitos" aria-labelledby="cronovisual-audit-title">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-extrabold uppercase tracking-[.11em] text-[#9a6a1f]">Verificación documental · {auditCutoff}</p>
-            <h2 id="cronovisual-audit-title" className="mt-1 text-[17px] font-extrabold text-[#674a22]">Hitos con fechas por conciliar</h2>
-            <p className="mt-1 max-w-3xl text-[12px] leading-relaxed text-[#715f46]">
-              La presentación de trabajo del 04/12 incorpora una secuencia de referencia distinta de la hoja de ruta anterior.
-              Se conservan los estados que no tienen acta nueva: <strong>no se marca un hito como realizado solamente porque su fecha haya pasado</strong>.
-            </p>
-          </div>
-          <a href={processSources.bid.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#eddaa8] bg-white px-3 py-2 text-[11px] font-bold text-[#835b1b] hover:bg-[#fff3d9]">Presentación 04/12 <ExternalLink size={15}/></a>
-        </div>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {timelineExceptions.map(item=>(
-            <details key={item.code} className="rounded-xl border border-[#efdfbd] bg-white px-3 py-3">
-              <summary className="cursor-pointer text-[11px] font-extrabold text-[#684a24]">
-                <span className="mr-2 rounded-md bg-[#fff1d2] px-2 py-1 text-[10px]">{item.code}</span>{item.label}
-              </summary>
-              <p className="mt-3 text-[11px] leading-relaxed text-[#655743]">{item.finding}</p>
-            </details>
-          ))}
-        </div>
-      </section>
 
       <section className="overflow-hidden rounded-[18px] border border-[#d4e7dd] bg-white shadow-[0_10px_30px_rgba(31,70,54,.055)]" aria-labelledby="chronovisual-milestones-title">
         <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#10614a] via-[#197d5b] to-[#2c896f] px-5 py-5 text-white sm:px-7">
@@ -261,9 +233,6 @@ export default function ChronogramVisual() {
               ))}
             </div>
           </div>
-          <p className="mt-5 rounded-lg bg-[#f4f8f6] px-3 py-2.5 text-[11px] leading-relaxed text-[#597163]">
-            Este indicador cuenta hitos por estado. <strong>No es un porcentaje de avance físico ni presupuestal del proceso.</strong>
-          </p>
         </section>
 
         <section className="rounded-[18px] border border-[#dbe7df] bg-white p-5 shadow-[0_8px_25px_rgba(26,68,53,.04)] sm:p-6" aria-labelledby="chronovisual-next-title">
@@ -279,13 +248,10 @@ export default function ChronogramVisual() {
                   <p className="text-[12px] font-bold leading-snug text-[#29453b]">{h.titulo}</p>
                   <span className="mt-1 block text-[11px] text-[#658074]">{h.entidadResponsable}</span>
                 </div>
-                <span className={cn('hidden shrink-0 rounded-full border px-2 py-1 text-[10px] font-bold sm:block',statusColor(h.tipo))}>{h.numero===20?'Por validar':statusLabel(h.tipo)}</span>
+                <span className={cn('hidden shrink-0 rounded-full border px-2 py-1 text-[10px] font-bold sm:block',statusColor(h.tipo))}>{statusLabel(h.tipo)}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[#6b7e72]">
-            La validación IDP indicada para el 27/11 permanece pendiente de confirmación documental y difiere del cronograma v3.
-          </p>
         </section>
       </div>
 
@@ -409,7 +375,7 @@ export default function ChronogramVisual() {
           </div>
         )}
         <p className="border-t border-[#e0ebe5] bg-[#fbfdfb] px-5 py-3 text-[11px] leading-relaxed text-[#637b6a] sm:px-7">
-          Fuente: seguimiento institucional y cronograma v3. La validación IDP indicada para el 27/11 permanece pendiente de acta; el cronograma v3 plantea una ventana distinta (11–17/12). Los estados no equivalen a avance físico.
+          Fuente: cronograma institucional.
         </p>
       </section>
     </div>

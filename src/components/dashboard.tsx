@@ -83,7 +83,7 @@ function Heading({ section, title, subtitle, action }: { section: string; title:
   return (
     <>
       <SectionVisualHeading section={section} title={title} subtitle={subtitle} action={action}/>
-      <SectionVisualLandscape section={section}/>
+      {!['sesiones','reuniones-cooperantes'].includes(section)&&<SectionVisualLandscape section={section}/>}
     </>
   );
 }
@@ -847,18 +847,17 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
             <>
               <Heading section={active}
                 title="Mesas de Trabajo: Sesiones Realizadas"
-                subtitle="Resumen del informe parcial y registros disponibles de las sesiones"
+                subtitle="Seguimiento de las sesiones técnicas y reuniones con el ministro"
               />
               <Link href="/agenda?tipo=Mesas%20t%C3%A9cnicas" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
-                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Explorar todas las reuniones de mesas en Google Calendar: anteriores y próximas</span><ArrowRight size={17}/>
+                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Agenda de sesiones técnicas</span><ArrowRight size={17}/>
               </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Reuniones del proceso" value={57 + sesionesReales.filter(s=>s.id.startsWith('documented-')).length} detail="57 del informe parcial + sesiones posteriores" icon={CalendarDays} color="green" />
-                <Kpi title="Sesiones de mesas de trabajo" value={46 + sesionesReales.filter(s=>s.id.startsWith('documented-') && s.tipo==='Sesión de Mesa').length} detail="46 del informe + sesiones transversales posteriores" icon={Layers} color="green" />
-                <Kpi title="Formulación de árboles" value={35} icon={GitFork} color="blue" />
-                <Kpi title="Reuniones con el ministro" value={11} icon={Target} color="green" />
-                <Kpi title="Aprobación de diagnósticos" value={11} icon={FileCheck2} color="gold" />
+                <Kpi title="Sesiones realizadas" value={cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro} icon={CalendarDays} color="green" />
+                <Kpi title="Sesiones de mesas de trabajo" value={cifrasOficiales.sesionesMesas} icon={Layers} color="green" />
+                <Kpi title="Reuniones con el ministro" value={cifrasOficiales.sesionesMinistro} icon={Target} color="green" />
+                <Kpi title="Diagnósticos preliminares" value={cifrasOficiales.diagnosticosPreliminares} icon={FileCheck2} color="gold" />
               </div>
 
               {/* Filtros */}
@@ -949,7 +948,6 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                         ) : (
                           <Pill tone={statusTone(s.estado)}>{s.estado}</Pill>
                         )}
-                        {s.id.startsWith('documented-') && <p className="mt-1 text-xs text-muted">{s.actaDocumento}</p>}
                       </td>
                     </tr>
                   ))}
@@ -1218,24 +1216,14 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
           {/* ========================================================= */}
           {active === 'reuniones-cooperantes' && (
             <>
-              <Heading section={active}
-                title="Cooperantes: Registro de Reuniones de Coordinación"
-                subtitle="Bitácora cronológica de reuniones técnicas, mesas bilaterales con IPIs, ensayos y comités con organismos cooperantes"
-              />
               {children}
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Reuniones Registradas" value={reunionesCooperantesReales.length} detail="Realizadas y programadas identificadas" icon={CalendarCheck} color="green" />
+                <Kpi title="Fichas de reuniones" value={reunionesCooperantesReales.length} icon={CalendarCheck} color="green" />
                 <Kpi title="Institutos Articulados" value="4 IPIs" detail="SENAMHI, IIAP, INAIGEM, IGP" icon={Building2} color="blue" />
-                <Kpi title="Reuniones Realizadas" value={reunionesCooperantesReales.filter(r => r.estado === 'Realizada').length} detail="Según registros disponibles" icon={Handshake} color="green" />
-                <Kpi title="Corte Documental" value="27/11/2026" detail="Agenda y programación de eventos" icon={CalendarDays} color="gold" />
+                <Kpi title="Reuniones realizadas" value={reunionesCooperantesReales.filter(r => r.estado === 'Realizada').length} icon={Handshake} color="green" />
+                <Kpi title="Organismos de apoyo" value={cifrasOficiales.cooperantes} icon={CalendarDays} color="gold" />
               </div>
-              <p className="mb-5 text-xs leading-relaxed text-muted">
-                La agenda del 27/11 documenta reuniones del Banco Mundial el 25 y 27 de noviembre y
-                otras reuniones programadas con la Unión Europea y el Banco Mundial para diciembre.
-                No se presume su ejecución por el transcurso de la fecha.
-                {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Ver agenda de respaldo</a>
-              </p>
 
               {/* Filtro */}
               <Card className="mb-6 p-4">
@@ -1267,7 +1255,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
               {/* TABLA DE REUNIONES CON COOPERANTES */}
               <Card className="overflow-hidden">
                 <div className="border-b border-border px-6 py-4">
-                  <h2 className="text-sm font-bold text-ink">Registro documental de reuniones con la cooperación (no sumar a la agenda)</h2>
+                  <h2 className="text-sm font-bold text-ink">Registro de acuerdos y reuniones</h2>
                 </div>
                 <Table headers={['Código', 'Fecha', 'Cooperante', 'Tipo de Reunión', 'Agenda / Tema Tratado', 'Acuerdos Principales', 'Representantes MINAM', 'Estado']}>
                   {filteredReuniones.map((r) => (
@@ -1338,16 +1326,6 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                       placeholder="Buscar actor o fecha..." aria-label="Buscar espacios de diálogo" className="h-9 pl-9 text-xs" />
                   </div>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted">
-                  Fuentes: Ayuda Memoria del 23/11, agenda institucional del 27/11 y documentos
-                  «Espacios de diálogo realizados» e «Invitados y asistentes» recibidos el 02/12.
-                  Se confirman siete encuentros, incluido el del 30/11. Los dos bloques de ONG registran
-                  5 y 9 asistentes en el consolidado. Hay dos diferencias entre consolidado y nómina
-                  (juventudes virtuales y primer bloque ONG), detalladas en cada ficha.
-                  La sesión indígena del 04/12 pasó a «Por confirmar»: existe una presentación preparada, pero no se identificó acta o lista de asistencia que acredite ejecución.
-                  «Por confirmar» indica fecha no ratificada o ejecución no acreditada; no significa cancelación.
-                  {' '}<a href="https://docs.google.com/document/d/1MOIS3RUH8S9qjShtxHg2g5sOqKdshvSlvePd1udzNds/edit" target="_blank" rel="noopener noreferrer" className="font-semibold text-pine underline underline-offset-2">Consultar agenda del 27/11</a>
-                </p>
               </Card>
 
               <div className="record-list">
@@ -1387,14 +1365,6 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                                 <p className="record-label mb-1">Organizaciones representadas por asistentes</p>
                                 <p className="text-sm leading-relaxed text-ink">{participacionDialogos[e.id].asistentes}</p>
                               </div>
-                              {participacionDialogos[e.id].nota && (
-                                <p className="rounded-md border border-[#ead9ad] bg-[#fffbef] px-3 py-2 text-xs leading-relaxed text-[#735723]">{participacionDialogos[e.id].nota}</p>
-                              )}
-                              <p className="text-xs leading-relaxed text-muted">
-                                Las listas nominales completas se mantienen fuera de esta plataforma pública,
-                                pendientes de autorización para su publicación. Los nombres de organizaciones
-                                invitadas no deben interpretarse como asistencia confirmada.
-                              </p>
                             </div>
                           </details>
                         )}

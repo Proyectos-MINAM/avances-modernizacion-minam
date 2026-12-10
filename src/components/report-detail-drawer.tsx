@@ -55,7 +55,6 @@ function OverviewDetails() {
     <div className="er-dr-status-grid">
       {(['Realizado','En Curso','Pendiente'] as const).map((status,i)=><div key={status}><strong>{hitosHojaRuta.filter(h=>h.tipo===status).length}<small>/{total}</small></strong><span style={{color:['#167c58','#bf872a','#6283a4'][i]}}>{status==='Realizado'?'Realizados':status==='En Curso'?'En curso':'Pendientes'}</span></div>)}
     </div>
-    <Note>Los hitos H-11, H-17, H-19 y H-20 requieren conciliación de cronología. No se sustituye la fecha registrada por la de una presentación sin acta confirmatoria.</Note>
     <div className="er-dr-source-list">
       <SourceLink href={processSources.cronograma.url}>Cronograma del proceso v3</SourceLink>
       <SourceLink href={processSources.bid.url}>Presentación de trabajo 04/12</SourceLink>
@@ -78,7 +77,6 @@ function MesaDetails({id}:{id:number}) {
     <Value label="Cooperante asignado">{mesa.cooperante}</Value>
     <div className="er-dr-section-head"><span>ÚLTIMO ESTADO DOCUMENTAL</span></div>
     <p className="er-dr-body">{mesa.estadoTrabajo}</p>
-    <Note>Las carpetas documentales reúnen referencias por mesa. Una evidencia individual no se considera automáticamente prueba de todas las causas del árbol.</Note>
     {docs && <div className="er-dr-source-list">
       <SourceLink href={docs.diagnosisFolder}>Carpeta de diagnósticos</SourceLink>
       <SourceLink href={docs.evidenceFolder}>Evidencias de la mesa</SourceLink>
@@ -107,8 +105,6 @@ function DialogueDetails({initialId}:{initialId:string}) {
     <Value label="Objetivo">{d.objetivo}</Value>
     <Value label="Asistentes consignados">{participants?.asistentes??d.participantes}</Value>
     <Value label="Facilitación">{d.facilitacion}</Value>
-    {participants?.nota&&<div className="er-dr-alert"><CircleAlert size={18}/><p>{participants.nota}</p></div>}
-    <Note>La suma de participaciones de los siete encuentros es 89. Una persona puede haber asistido a más de una sesión.</Note>
     <Link href="/espacios-dialogo" className="er-dr-primary">Consultar todos los espacios y galerías <ArrowRight size={16}/></Link>
   </>;
 }
@@ -146,7 +142,6 @@ function CooperationDetails({organismo}:{organismo:string}) {
       <p>{meeting.tema}</p>
     </div>
     <Value label="Acuerdos o constancia documental">{meeting.acuerdos}</Value>
-    <Note>Una cita agendada o cuya fecha ya pasó no se contabiliza como realizada sin confirmación o acta.</Note>
     <div className="er-dr-source-list"><SourceLink href={processSources.agenda.url}>Agenda de trabajo 27/11</SourceLink></div>
     <Link href="/reuniones-cooperantes" className="er-dr-primary">Abrir bitácora completa <ArrowRight size={16}/></Link>
   </>;
@@ -162,8 +157,6 @@ function MilestoneDetails({numero}:{numero:number}) {
     </div>
     <Value label="Descripción del hito">{h.descripcion}</Value>
     <Value label="Responsable">{h.entidadResponsable}</Value>
-    {exception&&<div className="er-dr-alert"><CircleAlert size={18}/><p><strong>Por conciliar: </strong>{exception.finding}</p></div>}
-    <Note>Los hitos son registros de seguimiento. No se muestra un porcentaje de avance físico sin criterios de medición y evidencia aprobados.</Note>
     <div className="er-dr-source-list">
       <SourceLink href={processSources.cronograma.url}>Cronograma v3</SourceLink>
       {exception&&<SourceLink href={processSources.bid.url}>Presentación 04/12 (referencia, no acta)</SourceLink>}

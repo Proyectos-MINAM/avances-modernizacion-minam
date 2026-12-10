@@ -102,7 +102,7 @@ export interface EspacioDialogoReal {
 // -------------------------------------------------------------
 export const cifrasOficiales = {
   mesasTrabajo: 11,
-  sesionesMesas: 46,
+  sesionesMesas: 46 + confirmedWorkSessions.filter(s=>s.category==='Mesas técnicas').length,
   sesionesMinistro: 11,
   arbolesAprobados: 12, // La mesa 11 aprobó 2 árboles (RR.HH. e Integridad)
   diagnosticosPreliminares: 12,

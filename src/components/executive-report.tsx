@@ -80,14 +80,14 @@ function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
     {n:mesasReales.length,t:'Mesas de trabajo',s:'Ejes institucionales',icon:Layers3,c:'mint'},
     {n:cifrasOficiales.diagnosticosPreliminares,t:'Diagnósticos',s:'Registrados con actas',icon:ClipboardCheck,c:'sky'},
     {n:dialogosRealizados.length,t:'Espacios realizados',s:'Según consolidado',icon:MessageCircle,c:'violet'},
-    {n:participaciones,t:'Participaciones',s:'Suma de sesiones; no personas únicas',icon:UsersRound,c:'sun'},
+    {n:cifrasOficiales.sesionesMesas+cifrasOficiales.sesionesMinistro,t:'Sesiones realizadas',s:'Mesas de trabajo y ministro',icon:UsersRound,c:'sun'},
   ];
   return <div className="er-slide-body" data-report-slide="panorama">
     <div className="er-hero">
       <div className="er-hero-content">
         <div className="er-hero-kicker"><span/> MODERNIZACIÓN DEL SECTOR AMBIENTE</div>
-        <h2>Del diagnóstico<br/><em>a las decisiones.</em></h2>
-        <p>Una lectura ejecutiva de lo que se ha registrado, lo que está en marcha y los hitos que requieren validación.</p>
+        <h2>Avances del proceso de modernización</h2>
+        <p>Seguimiento de hitos, mesas de trabajo y participación ciudadana.</p>
         <div className="er-hero-bottom">
           <span><CalendarClock size={18}/> Plazo normativo: 120 días</span>
           <span><Leaf size={18}/> D.S. N.° 012-2026-MINAM</span>
@@ -109,7 +109,7 @@ function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
     </div>
     <div className="er-bottom-grid">
       <div className="er-surface er-status-surface">
-        <div className="er-card-head"><span><PieChart size={18}/> Estado de los hitos</span><small>Conteo, no avance físico</small></div>
+        <div className="er-card-head"><span><PieChart size={18}/> Estado de los hitos</span></div>
         <div className="er-status-horizontal">
           {[{n:realizados,name:'Realizados',c:'#117a59'},{n:enCurso,name:'En curso',c:'#f0b558'},{n:pendientes,name:'Pendientes',c:'#93a7be'}].map(x=>
             <div className="er-status-part" key={x.name} style={{flex:x.n}}>
@@ -121,19 +121,18 @@ function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
       </div>
       <div className="er-next-card">
         <span className="er-next-icon"><Target size={25}/></span>
-        <div><span className="er-tiny-label">SIGUIENTE ENFOQUE</span><h3>Diseño de medidas y hoja de ruta</h3><p>La selección y validación final requieren conciliación documental con SG/OGPP.</p></div>
+        <div><span className="er-tiny-label">SIGUIENTE ETAPA</span><h3>Diseño de medidas y hoja de ruta</h3><p>Convergencia de medidas de solución.</p></div>
         <ArrowRight size={24} className="er-next-arrow"/>
       </div>
     </div>
-    <div className="er-surface" style={{padding:'12px 16px'}}><strong>Actualización posterior al corte · 8 y 9 de diciembre</strong><p>Dos sesiones virtuales de OGPP, SG y GA (09:00–11:00 cada día) para continuar la convergencia de medidas de solución. Realización reportada por el equipo, con capturas internas recibidas. No implica aprobación final de las medidas.</p></div>
-    <Caption>Fuente: cronograma institucional v3, documentos de mesas y consolidado de diálogos; corte documental {auditCutoff}. Actualización de sesiones: 09/12/2026.</Caption>
+    <Caption>Fuente: cronograma institucional, registro de sesiones y consolidado de diálogos.</Caption>
   </div>;
 }
 
 function TablesSlide({mesa,setMesa,onOpen}:{mesa:number;setMesa:(id:number)=>void;onOpen:(detail:ReportDetail)=>void}) {
   const m = mesasReales.find(x=>x.id===mesa)??mesasReales[0];
   return <div className="er-slide-body" data-report-slide="mesas">
-    <SectionHeading eyebrow="02 · DIAGNÓSTICO" number="02" title="11 mesas. Una agenda de transformación." description="Una visión integral del trabajo técnico: 11 mesas, 12 árboles y 12 diagnósticos registrados."/>
+    <SectionHeading eyebrow="02 · DIAGNÓSTICO" number="02" title="Mesas de trabajo" description="Árboles de problemas y diagnósticos preliminares."/>
     <div className="er-three-numbers">
       <div><span className="er-number-icon"><Layers3 size={23}/></span><strong>11</strong><p>Mesas instaladas</p></div>
       <div><span className="er-number-icon"><GitBranch size={23}/></span><strong>12</strong><p>Árboles de problemas</p></div>
@@ -163,14 +162,13 @@ function TablesSlide({mesa,setMesa,onOpen}:{mesa:number;setMesa:(id:number)=>voi
         <Link className="er-text-link" href="/mesas">Consultar información de mesas <ArrowRight size={15}/></Link>
       </div>
     </div>
-    <Caption>Las fichas reflejan estados documentados, no porcentajes de ejecución. La fecha de aprobación de los árboles necesita conciliación del acta.</Caption>
   </div>;
 }
 
 function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;aportes:AportesData}) {
   const max=Math.max(...dialogosRealizados.map(d=>d.asistentesReportados??0));
   return <div className="er-slide-body" data-report-slide="participacion">
-    <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="La reforma también se construye escuchando." description="Encuentros confirmados y participación reportada por sesión. Evidencia visual de jornadas ya registradas."/>
+    <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="Espacios de diálogo" description="Encuentros y asistencia por grupo de actores."/>
     <div className="er-dialogue-top">
       <div className="er-dialogue-big"><span className="er-tiny-label">PARTICIPACIONES REPORTADAS</span><strong>{participaciones}</strong><p>7 encuentros realizados</p>
         <div className="er-tag-row"><span><CheckCircle2 size={14}/> {dialogosRealizados.length} realizados</span><span><CalendarDays size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Programado').length} programados</span><span><AlertTriangle size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Por confirmar').length} por confirmar</span></div>
@@ -191,8 +189,8 @@ function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;apor
         <figcaption><Images size={14}/>{photo.caption}</figcaption>
       </figure>)}
     </div>
-    <Aportes initial={aportes} compact/>
-    <Caption>La suma de 89 asistencias no equivale a 89 personas distintas. Hay dos diferencias pendientes de conciliar entre el consolidado y las listas nominales. Fotografías del archivo de espacios de diálogo.</Caption>
+    {aportes.mode==='automatico'&&<Aportes initial={aportes} compact/>}
+    <Caption>Asistencias acumuladas por encuentro.</Caption>
   </div>;
 }
 
@@ -202,7 +200,7 @@ function CooperationSlide({organismo,setOrganismo,onOpen}:{organismo:string;setO
   const byOrg=cooperantes.map((name,i)=>({name,n:reunionesCooperantesReales.filter(r=>r.organismo===name).length,c:palette[i]}));
   const max=Math.max(...byOrg.map(x=>x.n));
   return <div className="er-slide-body" data-report-slide="cooperacion">
-    <SectionHeading eyebrow="04 · ARTICULACIÓN" number="04" title="Cooperación que acompaña las decisiones." description="Cinco organismos con actividad registrada. Se distinguen las reuniones ejecutadas de las aún no acreditadas."/>
+    <SectionHeading eyebrow="04 · ARTICULACIÓN" number="04" title="Cooperación institucional" description="Organismos de apoyo y reuniones de coordinación."/>
     <div className="er-coop-metrics">
       <div><Handshake size={26}/><strong>{cifrasOficiales.cooperantes}</strong><span>organismos de apoyo</span></div>
       <div><CalendarDays size={26}/><strong>{reunionesCooperantesReales.length}</strong><span>reuniones registradas</span></div>
@@ -238,15 +236,14 @@ function CooperationSlide({organismo,setOrganismo,onOpen}:{organismo:string;setO
         <Link href="/agenda?tipo=Cooperaci%C3%B3n" className="er-text-link">Explorar agenda Calendar: historial y próximas <CalendarDays size={15}/></Link>
       </div>
     </div>
-    <div className="er-coop-footer"><span><Building2 size={17}/> {correspondenciaCooperantesMesas.length} vínculos organismo–mesa</span><span><ShieldCheck size={17}/> La agenda no confirma por sí sola la ejecución</span><span><CalendarDays size={17}/> {reunionesProgramadas} programadas</span></div>
-    <Caption>Este panel conserva las cifras documentales del registro de cooperación al {auditCutoff}. La agenda de Google Calendar se consulta por separado; sus horarios no acreditan ejecución ni se suman automáticamente a las reuniones realizadas.</Caption>
+    <div className="er-coop-footer"><span><Building2 size={17}/> {correspondenciaCooperantesMesas.length} vínculos organismo–mesa</span><span><CalendarDays size={17}/> {reunionesProgramadas} programadas</span></div>
   </div>;
 }
 
 function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   const important=[19,20,21,23].map(id=>hitosHojaRuta.find(h=>h.numero===id)!).filter(Boolean);
   return <div className="er-slide-body" data-report-slide="decisiones">
-    <SectionHeading eyebrow="05 · SIGUIENTE FASE" number="05" title="Lo que sigue necesita decisiones claras." description="Cuatro hitos estratégicos y los puntos que deben confirmarse antes de presentar avances como definitivos."/>
+    <SectionHeading eyebrow="05 · SIGUIENTE FASE" number="05" title="Próximos hitos" description="Actividades y responsables según el cronograma."/>
     <div className="er-roadmap">
       {important.map((h,i)=><div key={h.numero} className="er-roadmap-step">
         <div className={`er-step-number er-step-${i}`}>{String(i+1).padStart(2,'0')}</div>
@@ -255,16 +252,10 @@ function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
       </div>)}
     </div>
     <div className="er-decision-bottom">
-      <div className="er-decision-panel"><div className="er-card-head"><span><AlertTriangle size={18}/> Documentación por conciliar</span><small>Antes de validar el informe</small></div>
-        <div className="er-warning-list">
-          {timelineExceptions.map(x=><button type="button" key={x.code} data-report-alert={x.code} onClick={()=>onOpen({kind:'hito',numero:Number(x.code.slice(2))})}><span>{x.code}</span><p>{x.label}</p><CircleDot size={14}/></button>)}
-        </div>
-      </div>
-      <div className="er-report-conclusion"><span className="er-conclusion-icon"><Flag size={28}/></span><span className="er-tiny-label">MENSAJE PARA LA DECISIÓN</span><h3>La prioridad es convertir el diagnóstico en una hoja de ruta validada.</h3><p>La diferencia entre fechas y actividades será visible hasta que existan actas o una actualización institucional aprobada.</p>
+      <div className="er-report-conclusion"><span className="er-conclusion-icon"><Flag size={28}/></span><span className="er-tiny-label">DOCUMENTOS DE TRABAJO</span><h3>Hoja de ruta</h3>
         <a href={processSources.bid.url} target="_blank" rel="noopener noreferrer" className="er-conclusion-link">Ver presentación de trabajo · 04/12 <ExternalLink size={15}/></a>
       </div>
     </div>
-    <Caption>Las fechas muestran el registro actual del cronograma y pueden diferir de propuestas posteriores. Fuente y alcance documentados en la auditoría del {auditCutoff}.</Caption>
   </div>;
 }
 
@@ -309,23 +300,20 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
           <button type="button" data-report-mode="presentacion" aria-pressed={mode==='presentacion'} onClick={()=>setMode('presentacion')}><Maximize2 size={16}/> Presentación</button>
           <button type="button" data-report-mode="informe" aria-pressed={mode==='informe'} onClick={()=>setMode('informe')}><FileText size={16}/> Informe completo</button>
         </div>
-        <div className="er-rail-footer"><span className="er-rail-footer-icon"><ShieldCheck size={19}/></span><p>Información con trazabilidad.<br/><strong>Corte: {auditCutoff}</strong></p></div>
       </aside>
       <main className={`er-main ${mode==='informe'?'er-mode-all':'er-mode-single'}`}>
         <div className="er-main-head">
           <div><p className="er-tiny-label">INFORME EJECUTIVO · MODERNIZACIÓN DEL SECTOR AMBIENTE</p><h1>{mode==='informe'?'Lectura integral del proceso':slides[index].label}</h1></div>
           <div className="er-slide-breadcrumb"><span>{mode==='informe'?'05':'0'+(index+1)}</span> / 05 <span className="er-breadcrumb-text">LÁMINAS</span></div>
         </div>
-        {mode==='informe'&&<ScopeNote/>}
         <div className="er-slide-stack">
           {pages.map((page,i)=><section key={slides[i].key} data-report-page={slides[i].key} className={`er-slide er-slide-${slides[i].key} ${index===i?'is-active':''}`}>
-            <div className="er-slide-top"><span className="er-document-tag"><span/> INFORME DE MODERNIZACIÓN</span><span>MINAM · {auditCutoff}</span></div>
+            <div className="er-slide-top"><span className="er-document-tag"><span/> INFORME DE MODERNIZACIÓN</span><span>MINAM</span></div>
             {page}
             <footer className="er-slide-footer"><span>MINISTERIO DEL AMBIENTE · MODERNIZACIÓN INSTITUCIONAL</span><span>{String(i+1).padStart(2,'0')} / 05</span></footer>
           </section>)}
         </div>
         <div className="er-bottom-toolbar">
-          <div className="er-bottom-caption"><span className="er-bottom-green-dot"/><span>Corte documental: {auditCutoff}. Datos sujetos a validación institucional.</span></div>
           {mode==='presentacion'?<div className="er-pager">
             <button type="button" data-report-prev onClick={()=>goTo(index-1)} disabled={index===0} aria-label="Lámina anterior"><ChevronLeft size={19}/></button>
             <div className="er-pager-dots">{slides.map((item,i)=><button key={item.key} type="button" onClick={()=>goTo(i)} aria-label={`Ir a lámina ${i+1}`} aria-current={index===i?'step':undefined} className={index===i?'is-active':''}/>)}</div>

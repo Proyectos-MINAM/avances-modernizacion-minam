@@ -35,7 +35,7 @@ function AgendaCard({item,now}:{item:CalendarMeeting;now:Date}){
   const [open,setOpen]=useState(false);
   const state=meetingState(item,now);
   const Icon=categoryIcons[item.category];
-  return <article className={`ca-item ca-item--${state==='Programada'?'future':state==='Finalizada en agenda'?'past':'pending'}`} data-agenda-event={item.key} data-agenda-category={item.category}>
+  return <article className={`ca-item ca-item--${state==='Programada'?'future':['Realizada','Finalizada en agenda'].includes(state)?'past':'pending'}`} data-agenda-event={item.key} data-agenda-category={item.category}>
     <button type="button" className="ca-item-toggle" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
       <div className="ca-date-mark"><strong>{formatDate(item.start,{day:'2-digit'})}</strong><span>{formatDate(item.start,{month:'short'})}</span></div>
       <div className="ca-item-icon" style={{color:categoryColors[item.category]}}><Icon size={20}/></div>
@@ -44,16 +44,12 @@ function AgendaCard({item,now}:{item:CalendarMeeting;now:Date}){
         <h3>{item.title}</h3>
         <p><Clock3 size={13}/>{formatDate(item.start,{hour:'2-digit',minute:'2-digit',hour12:true})} – {formatDate(item.end,{hour:'2-digit',minute:'2-digit',hour12:true})}</p>
       </div>
-      <span className={`ca-state ca-state--${state==='Programada'?'future':state==='Finalizada en agenda'?'past':'other'}`}>{state}</span>
+      <span className={`ca-state ca-state--${state==='Programada'?'future':['Realizada','Finalizada en agenda'].includes(state)?'past':'other'}`}>{state==='Finalizada en agenda'?'Agendada':state}</span>
       <ChevronDown size={18} className={`ca-item-chevron ${open?'is-open':''}`}/>
     </button>
     {open&&<div className="ca-item-details">
       <div><span>Organismo o ámbito</span><strong>{item.organization}</strong></div>
-      <div><span>Fuentes de la agenda</span><strong>{item.documented?'Reporte del equipo y evidencia de sesión':item.sources.map(s=>s==='ogpp'?'Calendario OGPP':'Calendario Reforma').join(' + ')}</strong></div>
-      <div><span>Verificación</span><strong>{statusDescription(state)}</strong></div>
-      {item.timeConflict&&<div><span>Horarios distintos</span><strong>Los calendarios muestran horas de término diferentes. Confirmar horario exacto con OGPP.</strong></div>}
-      {(Date.parse(item.end)-Date.parse(item.start)>12*3600*1000)&&<div><span>Duración por conciliar</span><strong>El calendario muestra una duración superior a 12 horas. Revisar si fue un error de programación.</strong></div>}
-      <p><ShieldCheck size={14}/> Se muestran únicamente datos generales del evento. No se publican invitados, enlaces privados ni descripciones.</p>
+      <div><span>Fecha</span><strong>{formatDate(item.start,{dateStyle:'long'})}</strong></div>
     </div>}
   </article>;
 }
@@ -102,7 +98,7 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
     return data.events.filter(e=>{
       const state=meetingState(e,now);
       if(when==='historicos'&&!['Finalizada en agenda','Realizada'].includes(state))return false;
-      if(when==='proximos'&&['Finalizada en agenda','Realizada'].includes(state))return false;
+      if(when==='proximos'&&state!=='Programada')return false;
       if(category!=='Todos'&&e.category!==category)return false;
       if(organization!=='Todos'&&e.organization!==organization)return false;
       if(month!=='todos'&&monthKey(e.start)!==month)return false;
@@ -122,26 +118,18 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
         <div className="ca-hero-body">
           <span className="ca-eyebrow"><CalendarDays size={17}/> SEGUIMIENTO INSTITUCIONAL</span>
           <h1>{cooperationOnly?'Agenda de cooperación':'Agenda de reuniones'}</h1>
-          <p>Reuniones históricas y próximas, consolidadas desde los calendarios de OGPP y Reforma del Sector Ambiental.</p>
-          <div className="ca-source-line"><ShieldCheck size={16}/>
-            {data.mode==='automatico'?'Sincronización institucional activa':data.mode==='error'?'Error de sincronización — usando última lectura guardada':'Lectura documental guardada · 07/12/2026'}
-          </div>
+          <p>{cooperationOnly?'Actividades con organismos de cooperación.':'Calendario de actividades del proceso de modernización.'}</p>
         </div>
-        <div className="ca-hero-figure"><span>REUNIONES IDENTIFICADAS</span><strong>{data.events.length}</strong><p>Eventos únicos tras consolidación de calendarios</p></div>
+        <div className="ca-hero-figure"><span>REUNIONES REGISTRADAS</span><strong>{data.events.length}</strong></div>
       </section>
-      {(isSnapshot||loadError)&&<div className="ca-alert" role="status"><CircleAlert size={18}/><p>
-        {data.mode==='error'||loadError?'La consulta automática no está disponible. Se muestran los registros de la última lectura verificada.':
-          'Esta versión muestra una lectura de Google Calendar del 7 de diciembre. La actualización automática desde Vercel necesita configurar la identidad institucional de lectura.'}
-        {' '}Los horarios pasados no acreditan por sí solos que se celebró una reunión.
-      </p></div>}
       <div className="ca-stats">
-        <div><span className="ca-stat-icon"><CalendarCheck2 size={22}/></span><strong>{counts.historic}</strong><h2>Históricas</h2><p>Realizadas reportadas y finalizadas en agenda</p></div>
-        <div><span className="ca-stat-icon"><CalendarClock size={22}/></span><strong>{counts.future}</strong><h2>Programadas</h2><p>Con fecha posterior a la consulta actual</p></div>
-        <div><span className="ca-stat-icon"><Layers3 size={22}/></span><strong>{data.sourceCount}</strong><h2>Calendarios fuente</h2><p>{data.mode === "automatico" ? "Reforma del Sector Ambiental" : "OGPP y Reforma · instantánea histórica"}</p></div>
-        <div><span className="ca-stat-icon"><Check size={22}/></span><strong>{counts.double}</strong><h2>Coincidencias unificadas</h2><p>{data.mode === "automatico" ? "Fuente única" : "Detectadas en ambos calendarios"}</p></div>
+        <div><span className="ca-stat-icon"><CalendarCheck2 size={22}/></span><strong>{counts.historic}</strong><h2>Historial</h2></div>
+        <div><span className="ca-stat-icon"><CalendarClock size={22}/></span><strong>{counts.future}</strong><h2>Programadas</h2></div>
+        <div><span className="ca-stat-icon"><Layers3 size={22}/></span><strong>{data.events.filter(e=>meetingState(e,now)==='Realizada').length}</strong><h2>Realizadas registradas</h2></div>
+        <div><span className="ca-stat-icon"><CalendarDays size={22}/></span><strong>{months.length}</strong><h2>Meses de actividad</h2></div>
       </div>
       <section className="ca-chart" aria-labelledby="ca-chart-title">
-        <div className="ca-chart-heading"><div><span>LECTURA RÁPIDA</span><h2 id="ca-chart-title">Distribución de la agenda</h2></div><small>Reuniones únicas por categoría</small></div>
+        <div className="ca-chart-heading"><div><h2 id="ca-chart-title">Reuniones por categoría</h2></div></div>
         <div className="ca-chart-track" role="img" aria-label={categoryTotals.map(c=>c.name+': '+c.n).join('; ')}>
           {categoryTotals.filter(x=>x.n>0).map(c=><span key={c.name} style={{background:categoryColors[c.name],width:`${100*c.n/data.events.length}%`}}/>)}
         </div>
@@ -152,7 +140,7 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
       </section>
       <section className="ca-explorer" aria-labelledby="ca-explore-title">
         <div className="ca-explorer-heading">
-          <div><span>EXPLORADOR CRONOLÓGICO</span><h2 id="ca-explore-title">Historial y próximas reuniones</h2><p>Filtra por tipo de reunión, organismo y período. Selecciona una ficha para consultar sus fuentes.</p></div>
+          <div><h2 id="ca-explore-title">Historial y próximas reuniones</h2></div>
           <span className="ca-results"><strong>{matching.length}</strong> de {data.events.length}</span>
         </div>
         <div className="ca-tabs" role="group" aria-label="Período de la agenda">
@@ -183,7 +171,7 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
           {matching.length===0&&<div className="ca-empty"><Search size={27}/><h3>Sin reuniones con estos filtros</h3><p>Prueba otro mes, organismo o término de búsqueda.</p><button onClick={reset} type="button">Mostrar toda la agenda</button></div>}
         </div>
       </section>
-      <footer className="ca-bottom"><p><CircleCheck size={16}/> Datos de agenda: no sustituyen actas, listas de asistencia ni el registro de cumplimiento.</p><Link href="/sesiones">Ver sesiones técnicas <ArrowRight size={16}/></Link></footer>
+      <footer className="ca-bottom"><Link href={cooperationOnly?'/agenda':'/sesiones'}>{cooperationOnly?'Agenda general':'Ver sesiones técnicas'} <ArrowRight size={16}/></Link></footer>
     </div>
   </div>;
 }
