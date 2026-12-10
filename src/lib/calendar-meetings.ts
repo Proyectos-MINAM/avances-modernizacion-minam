@@ -5,7 +5,7 @@
  */
 export type CalendarSource = 'ogpp' | 'reforma';
 export type MeetingCategory = 'Cooperación' | 'Mesas técnicas' | 'Espacios de diálogo' | 'Coordinación';
-export type MeetingState = 'Programada' | 'En curso' | 'Finalizada en agenda' | 'Por confirmar' | 'Cancelada';
+export type MeetingState = 'Programada' | 'En curso' | 'Finalizada en agenda' | 'Por confirmar' | 'Cancelada' | 'Realizada';
 
 export interface CalendarRawMeeting {
   summary: string;
@@ -28,6 +28,7 @@ export interface CalendarMeeting {
   calendarStatus: 'confirmed' | 'tentative' | 'cancelled';
   sources: CalendarSource[];
   timeConflict?: boolean;
+  documented?: boolean;
 }
 
 export interface CalendarAgendaResponse {
@@ -151,6 +152,7 @@ export function normalizeMeetings(events: CalendarRawMeeting[]): CalendarMeeting
 }
 
 export function meetingState(meeting: CalendarMeeting, now = new Date()): MeetingState {
+  if(meeting.documented) return 'Realizada';
   if(meeting.calendarStatus==='cancelled') return 'Cancelada';
   if(meeting.calendarStatus==='tentative') return 'Por confirmar';
   const start = Date.parse(meeting.start), end = Date.parse(meeting.end);

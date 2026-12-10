@@ -3,6 +3,7 @@ import 'server-only';
 import { createSign } from 'node:crypto';
 import { unstable_cache } from 'next/cache';
 import snapshot from '@/data/calendar-snapshot.json';
+import { includeConfirmedWorkSessions } from '@/data/confirmed-work-sessions';
 import {
   normalizeMeetings, parseReformaCalendarId, type CalendarAgendaResponse, type CalendarRawMeeting,
 } from '@/lib/calendar-meetings';
@@ -98,6 +99,7 @@ async function calendarEvents(token: string, calendarId: string, source: 'ogpp'|
 
 function sanitizedLiveTitle(summary:string):string {
   const title=summary.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(title.includes('convergencia')) return 'Sesión de trabajo: convergencia de medidas de solución';
   const mesa=title.match(/\b(?:mesa|eje)\s*(?:tecnica\s*)?(\d{1,2})\b/)?.[1];
   if(title.includes('banco mundial')||/\bbm\b/.test(title))
     return 'Coordinación con Banco Mundial'+(mesa?` · Mesa ${mesa}`:'');
@@ -129,7 +131,7 @@ const loadLiveCalendar=unstable_cache(async()=>{
 
 export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   const base:CalendarAgendaResponse={
-    events:snapshotEvents,mode:'instantanea',lastSync:snapshot.snapshotDate,sourceCount:2,
+    events:includeConfirmedWorkSessions(snapshotEvents),mode:'instantanea',lastSync:snapshot.snapshotDate,sourceCount:2,
   };
   const oauthConfigured=Boolean(process.env.GOOGLE_OAUTH_CLIENT_ID&&process.env.GOOGLE_OAUTH_CLIENT_SECRET&&process.env.GOOGLE_OAUTH_REFRESH_TOKEN);
   const serviceConfigured=Boolean(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL&&process.env.GOOGLE_CALENDAR_PRIVATE_KEY);
@@ -137,7 +139,7 @@ export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   if(!configured)return base;
   try {
     const {events,fetchedAt}=await loadLiveCalendar();
-    return {events,mode:'automatico',lastSync:fetchedAt,sourceCount:1};
+    return {events:includeConfirmedWorkSessions(events),mode:'automatico',lastSync:fetchedAt,sourceCount:1};
   }catch(error){
     // Fallar ruidosamente en logs y en UI; no disfrazar un error de sincronización.
     console.error('[MINAM Calendar] Live synchronization failed:',error);

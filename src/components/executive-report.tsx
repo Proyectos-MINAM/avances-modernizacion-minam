@@ -125,7 +125,8 @@ function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
         <ArrowRight size={24} className="er-next-arrow"/>
       </div>
     </div>
-    <Caption>Fuente: cronograma institucional v3, documentos de mesas y consolidado de diálogos; corte documental {auditCutoff}.</Caption>
+    <div className="er-surface" style={{padding:'12px 16px'}}><strong>Actualización posterior al corte · 8 y 9 de diciembre</strong><p>Dos sesiones virtuales de OGPP, SG y GA (09:00–11:00 cada día) para continuar la convergencia de medidas de solución. Realización reportada por el equipo, con capturas internas recibidas. No implica aprobación final de las medidas.</p></div>
+    <Caption>Fuente: cronograma institucional v3, documentos de mesas y consolidado de diálogos; corte documental {auditCutoff}. Actualización de sesiones: 09/12/2026.</Caption>
   </div>;
 }
 

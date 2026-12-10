@@ -81,7 +81,7 @@ export default function ChronogramVisual() {
   const stats = [
     { icon: UsersRound, number: mesasReales.length, title: 'Mesas de trabajo', caption: 'Instaladas el 7 de octubre', tone: 'green' },
     { icon: GitFork, number: cifrasOficiales.arbolesAprobados, title: 'Árboles de problemas', caption: 'Validados por la IDP', tone: 'blue' },
-    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro, title: 'Sesiones reportadas', caption: 'Informe de los primeros 70 días', tone: 'gold' },
+    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro + 2, title: 'Sesiones reportadas', caption: '57 del informe + 2 sesiones posteriores', tone: 'gold' },
     { icon: MessagesSquare, number: espaciosDialogoReales.filter(e => e.estado === 'Realizado').length, title: 'Espacios de diálogo', caption: 'Encuentros realizados', tone: 'purple' },
     { icon: Handshake, number: cifrasOficiales.cooperantes, title: 'Organismos de apoyo', caption: 'BM, BID, UE, GIZ y SERVIR', tone: 'teal' },
   ];
@@ -125,6 +125,11 @@ export default function ChronogramVisual() {
         </div>
       </section>
 
+      <section className="rounded-xl border border-[#d8e9df] bg-white p-5">
+        <h2 className="font-bold text-[#153a2d]">Avance del 8 y 9 de diciembre de 2026</h2>
+        <p className="mt-2 text-sm text-[#476156]">Dos sesiones de trabajo virtuales de OGPP, SG y GA, de 09:00 a 11:00, para continuar la convergencia de medidas de solución. Realización reportada por el equipo; evidencias internas recibidas.</p>
+        <a href="/agenda" className="mt-3 inline-block text-sm font-bold text-[#23734f]">Consultar agenda de reuniones</a>
+      </section>
       <section className="rounded-[16px] border border-[#e8d8ac] bg-gradient-to-r from-[#fffbec] to-[#fffefa] p-4 sm:px-6 sm:py-5" data-testid="auditoria-hitos" aria-labelledby="cronovisual-audit-title">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">

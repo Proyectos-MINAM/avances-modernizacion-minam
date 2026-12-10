@@ -23,6 +23,7 @@ const monthLabel=(value:string)=>{
 };
 
 function statusDescription(status:MeetingState){
+  if(status==='Realizada')return 'Realización reportada por el equipo; captura de sesión recibida. Evidencia interna no publicada.';
   return status==='Finalizada en agenda'?'Finalizó el horario previsto; no acredita realización':
     status==='En curso'?'En el horario agendado':
     status==='Programada'?'Evento futuro en Google Calendar':
@@ -48,7 +49,7 @@ function AgendaCard({item,now}:{item:CalendarMeeting;now:Date}){
     </button>
     {open&&<div className="ca-item-details">
       <div><span>Organismo o ámbito</span><strong>{item.organization}</strong></div>
-      <div><span>Fuentes de la agenda</span><strong>{item.sources.map(s=>s==='ogpp'?'Calendario OGPP':'Calendario Reforma').join(' + ')}</strong></div>
+      <div><span>Fuentes de la agenda</span><strong>{item.documented?'Reporte del equipo y evidencia de sesión':item.sources.map(s=>s==='ogpp'?'Calendario OGPP':'Calendario Reforma').join(' + ')}</strong></div>
       <div><span>Verificación</span><strong>{statusDescription(state)}</strong></div>
       {item.timeConflict&&<div><span>Horarios distintos</span><strong>Los calendarios muestran horas de término diferentes. Confirmar horario exacto con OGPP.</strong></div>}
       {(Date.parse(item.end)-Date.parse(item.start)>12*3600*1000)&&<div><span>Duración por conciliar</span><strong>El calendario muestra una duración superior a 12 horas. Revisar si fue un error de programación.</strong></div>}
@@ -92,7 +93,7 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
   const months=useMemo(()=>[...new Set(data.events.map(e=>monthKey(e.start)))].sort().reverse(),[data.events]);
   const organizations=useMemo(()=>[...new Set(data.events.map(e=>e.organization))].sort(),[data.events]);
   const counts=useMemo(()=>{
-    const historic=data.events.filter(e=>meetingState(e,now)==='Finalizada en agenda').length;
+    const historic=data.events.filter(e=>['Finalizada en agenda','Realizada'].includes(meetingState(e,now))).length;
     const future=data.events.filter(e=>meetingState(e,now)==='Programada').length;
     return {historic,future,double:data.events.filter(e=>e.sources.length>1).length};
   },[data.events,now]);
@@ -100,8 +101,8 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
     const q=query.trim().toLocaleLowerCase('es');
     return data.events.filter(e=>{
       const state=meetingState(e,now);
-      if(when==='historicos'&&state!=='Finalizada en agenda')return false;
-      if(when==='proximos'&&state==='Finalizada en agenda')return false;
+      if(when==='historicos'&&!['Finalizada en agenda','Realizada'].includes(state))return false;
+      if(when==='proximos'&&['Finalizada en agenda','Realizada'].includes(state))return false;
       if(category!=='Todos'&&e.category!==category)return false;
       if(organization!=='Todos'&&e.organization!==organization)return false;
       if(month!=='todos'&&monthKey(e.start)!==month)return false;
@@ -134,7 +135,7 @@ export default function CalendarAgenda({initial,cooperationOnly=false}:{initial:
         {' '}Los horarios pasados no acreditan por sí solos que se celebró una reunión.
       </p></div>}
       <div className="ca-stats">
-        <div><span className="ca-stat-icon"><CalendarCheck2 size={22}/></span><strong>{counts.historic}</strong><h2>Históricas</h2><p>Finalizadas en agenda, por verificar</p></div>
+        <div><span className="ca-stat-icon"><CalendarCheck2 size={22}/></span><strong>{counts.historic}</strong><h2>Históricas</h2><p>Realizadas reportadas y finalizadas en agenda</p></div>
         <div><span className="ca-stat-icon"><CalendarClock size={22}/></span><strong>{counts.future}</strong><h2>Programadas</h2><p>Con fecha posterior a la consulta actual</p></div>
         <div><span className="ca-stat-icon"><Layers3 size={22}/></span><strong>{data.sourceCount}</strong><h2>Calendarios fuente</h2><p>{data.mode === "automatico" ? "Reforma del Sector Ambiental" : "OGPP y Reforma · instantánea histórica"}</p></div>
         <div><span className="ca-stat-icon"><Check size={22}/></span><strong>{counts.double}</strong><h2>Coincidencias unificadas</h2><p>{data.mode === "automatico" ? "Fuente única" : "Detectadas en ambos calendarios"}</p></div>
