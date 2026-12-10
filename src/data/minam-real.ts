@@ -1,3 +1,5 @@
+import { confirmedWorkSessions } from './confirmed-work-sessions';
+
 export interface HitoHojaRuta {
   numero: number;
   fecha: string;
@@ -28,7 +30,7 @@ export interface SesionMesaReal {
   tipo: 'Sesión de Mesa' | 'Sesión con Ministro' | 'Validación IDP' | 'Coordinación Cooperante';
   tema: string;
   actaDocumento: string;
-  estado: 'Aprobada' | 'Registrada' | 'Programada' | 'Confirmada / Programada';
+  estado: 'Aprobada' | 'Registrada' | 'Programada' | 'Confirmada / Programada' | 'Realizada';
   participantes: string;
   imagenActa?: string;
 }
@@ -504,6 +506,17 @@ export const mesasReales: MesaTrabajoReal[] = [
 // 4. SESIONES OFICIALES CON MESAS DE TRABAJO Y MINISTRO
 // -------------------------------------------------------------
 export const sesionesReales: SesionMesaReal[] = [
+  ...confirmedWorkSessions.slice().reverse().map((s): SesionMesaReal => ({
+    id: s.key,
+    mesaId: 0,
+    mesaNombre: 'Coordinación técnica transversal',
+    fecha: s.start.slice(0,10),
+    tipo: 'Sesión de Mesa',
+    tema: s.title + ' · Virtual, 09:00–11:00',
+    actaDocumento: 'Captura interna recibida; no publicada',
+    estado: 'Realizada',
+    participantes: s.organization,
+  })),
   {
     id: 'SES-01',
     mesaId: 0,

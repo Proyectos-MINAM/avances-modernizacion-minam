@@ -41,7 +41,7 @@ const sectionSpec: Record<string, SectionSpec> = {
   sesiones: {
     eyebrow:'Actividad de las mesas',accent:'blue',icon:CalendarCheck,
     source:'Informe parcial de los primeros 70 días',date:'17/11/2026',
-    note:'Las 57 sesiones corresponden al informe parcial, no a una cuenta verificada en tiempo real.',
+    note:'57 sesiones del informe parcial y sesiones posteriores reportadas por el equipo; no es una cuenta verificada en tiempo real.',
     visualTag:'Actividad institucional',
   },
   'arboles-problemas': {

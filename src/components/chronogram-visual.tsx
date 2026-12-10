@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { HitoHojaRuta } from '@/data/minam-real';
 import { cifrasOficiales, espaciosDialogoReales, hitosHojaRuta, mesasReales } from '@/data/minam-real';
+import { confirmedWorkSessions } from '@/data/confirmed-work-sessions';
 import { cn } from '@/lib/utils';
 import { driveFile } from '@/data/documentary';
 import { auditCutoff, processSources, timelineExceptions } from '@/data/process-audit';
@@ -81,7 +82,7 @@ export default function ChronogramVisual() {
   const stats = [
     { icon: UsersRound, number: mesasReales.length, title: 'Mesas de trabajo', caption: 'Instaladas el 7 de octubre', tone: 'green' },
     { icon: GitFork, number: cifrasOficiales.arbolesAprobados, title: 'Árboles de problemas', caption: 'Validados por la IDP', tone: 'blue' },
-    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro + 2, title: 'Sesiones reportadas', caption: '57 del informe + 2 sesiones posteriores', tone: 'gold' },
+    { icon: CalendarDays, number: cifrasOficiales.sesionesMesas + cifrasOficiales.sesionesMinistro + confirmedWorkSessions.length, title: 'Sesiones reportadas', caption: '57 del informe + '+confirmedWorkSessions.length+' sesiones posteriores', tone: 'gold' },
     { icon: MessagesSquare, number: espaciosDialogoReales.filter(e => e.estado === 'Realizado').length, title: 'Espacios de diálogo', caption: 'Encuentros realizados', tone: 'purple' },
     { icon: Handshake, number: cifrasOficiales.cooperantes, title: 'Organismos de apoyo', caption: 'BM, BID, UE, GIZ y SERVIR', tone: 'teal' },
   ];

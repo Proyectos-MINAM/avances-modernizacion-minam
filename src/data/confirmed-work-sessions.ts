@@ -5,7 +5,7 @@ export const confirmedWorkSessions: CalendarMeeting[] = ['08','09'].map(day=>({
   title: 'Sesión de trabajo: convergencia de medidas de solución',
   start: '2026-12-'+day+'T09:00:00-05:00',
   end: '2026-12-'+day+'T11:00:00-05:00',
-  category: 'Coordinación',
+  category: 'Mesas técnicas',
   organization: 'OGPP, SG y GA',
   mesa: null,
   calendarStatus: 'confirmed',

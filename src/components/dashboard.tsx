@@ -854,7 +854,8 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
               </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Kpi title="Reuniones del proceso" value={57} detail="Informe parcial de los 70 días" icon={CalendarDays} color="green" />
+                <Kpi title="Reuniones del proceso" value={57 + sesionesReales.filter(s=>s.id.startsWith('documented-')).length} detail="57 del informe parcial + sesiones posteriores" icon={CalendarDays} color="green" />
+                <Kpi title="Sesiones de mesas de trabajo" value={46 + sesionesReales.filter(s=>s.id.startsWith('documented-') && s.tipo==='Sesión de Mesa').length} detail="46 del informe + sesiones transversales posteriores" icon={Layers} color="green" />
                 <Kpi title="Formulación de árboles" value={35} icon={GitFork} color="blue" />
                 <Kpi title="Reuniones con el ministro" value={11} icon={Target} color="green" />
                 <Kpi title="Aprobación de diagnósticos" value={11} icon={FileCheck2} color="gold" />
@@ -879,6 +880,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                     className="h-10 text-xs"
                   >
                     <option value="all">Todas las Mesas</option>
+                    <option value="0">Sesiones transversales / plenarias</option>
                     {mesasReales.map((m) => (
                       <option key={m.id} value={m.id}>
                         Mesa {m.id}: {m.nombre.slice(0, 40)}...
@@ -947,6 +949,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                         ) : (
                           <Pill tone={statusTone(s.estado)}>{s.estado}</Pill>
                         )}
+                        {s.id.startsWith('documented-') && <p className="mt-1 text-xs text-muted">{s.actaDocumento}</p>}
                       </td>
                     </tr>
                   ))}
