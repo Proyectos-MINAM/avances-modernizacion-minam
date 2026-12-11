@@ -1,6 +1,6 @@
 import { confirmedWorkSessions } from './confirmed-work-sessions';
 import { iquitosDialogues } from './iquitos-dialogues';
-import { ueDec14Records } from './ue-dec14';
+import { ueDec14Records, conapDialogue } from './ue-dec14';
 
 export interface HitoHojaRuta {
   numero: number;
@@ -1398,11 +1398,13 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     id: 'ED-12',
     grupoActor: 'Actores del Poder Ejecutivo — segunda convocatoria',
     fecha: '2026-12-14',
-    objetivo: 'Encuentro adicional con actores del Ejecutivo, previsto en la agenda del 27/11 de 11:00 a 12:00. Lugar por confirmar.',
-    facilitacion: 'GIZ (según programación general)',
+    objetivo: 'Espacio de diálogo de SM con actores del Poder Ejecutivo.',
+    facilitacion: '',
     estado: 'Programado',
-    participantes: 'Participantes y lugar pendientes de confirmación.',
-    modalidad: 'Por definir',
+    participantes: 'SM y actores del Poder Ejecutivo.',
+    modalidad: 'Presencial',
+    horario: '11:00–12:00',
+    lugar: 'Sala MINAM',
   },
   {
     id: 'ED-13',
@@ -1414,6 +1416,7 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     participantes: 'Asistentes aún no reportados.',
     modalidad: 'Presencial (Embajada de Canadá)',
   },
+  conapDialogue,
   ...iquitosDialogues,
 ];
 

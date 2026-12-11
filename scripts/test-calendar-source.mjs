@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import snapshot from '../src/data/calendar-snapshot.json' with {type:'json'};
 import {iquitosAgenda,iquitosDialogues,includeIquitosDialogues} from '../src/data/iquitos-dialogues.ts';
-import {ueDec14Records,includeUeDec14} from '../src/data/ue-dec14.ts';
+import {ueDec14Records,includeUeDec14,conapDialogue} from '../src/data/ue-dec14.ts';
 import {
   parseReformaCalendarId,normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
 } from '../src/lib/calendar-meetings.ts';
@@ -16,6 +16,11 @@ check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',(
   assert.equal(result.length,meetings.length+2);
   assert.equal(includeUeDec14(result).length,result.length);
   assert.equal(ueDec14Records.filter(r=>r.estado==='Programada').length,2);
+  assert.equal(conapDialogue.modalidad,'Virtual');
+  assert.equal(conapDialogue.estado,'Programado');
+  assert.equal(conapDialogue.asistentesReportados,undefined);
+  assert.equal(result.filter(e=>e.title.includes('CONAP')).length,1);
+  assert.equal(result.filter(e=>e.title.includes('Sala MINAM')&&e.start.startsWith('2026-12-14')).length,1);
   const monday=result.filter(e=>e.start.startsWith('2026-12-14'));
   const e3=monday.find(e=>e.mesa===3),e9=monday.find(e=>e.mesa===9);
   assert(e3&&e9);
