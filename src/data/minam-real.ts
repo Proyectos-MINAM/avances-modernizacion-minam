@@ -91,7 +91,7 @@ export interface EspacioDialogoReal {
   fecha: string;
   objetivo: string;
   facilitacion: string;
-  estado: 'Realizado' | 'Programado' | 'Por confirmar';
+  estado: 'Realizado' | 'Programado' | 'Por confirmar' | 'Cancelado';
   participantes: string;
   modalidad: string;
   horario?: string;
@@ -1400,7 +1400,7 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     fecha: '2026-12-14',
     objetivo: 'Espacio de diálogo de SM con actores del Poder Ejecutivo.',
     facilitacion: '',
-    estado: 'Programado',
+    estado: 'Cancelado',
     participantes: 'SM y actores del Poder Ejecutivo.',
     modalidad: 'Presencial',
     horario: '11:00–12:00',

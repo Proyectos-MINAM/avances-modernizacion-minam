@@ -169,6 +169,7 @@ const landscapeConfigs: Record<string,{title:string;description:string;items:Bar
       {label:'Realizados',count:espaciosDialogoReales.filter(x=>x.estado==='Realizado').length,color:'#269769'},
       {label:'Por confirmar',count:espaciosDialogoReales.filter(x=>x.estado==='Por confirmar').length,color:'#e1a63e'},
       {label:'Programados',count:espaciosDialogoReales.filter(x=>x.estado==='Programado').length,color:'#668fce'},
+      {label:'Cancelados',count:espaciosDialogoReales.filter(x=>x.estado==='Cancelado').length,color:'#9b7272'},
     ],
   },
   cooperantes: {

@@ -21,6 +21,8 @@ check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',(
   assert.equal(conapDialogue.asistentesReportados,undefined);
   assert.equal(result.filter(e=>e.title.includes('CONAP')).length,1);
   assert.equal(result.filter(e=>e.title.includes('Sala MINAM')&&e.start.startsWith('2026-12-14')).length,1);
+  assert.equal(result.find(e=>e.key==='dialogo-20261214-1100').calendarStatus,'cancelled');
+  assert.equal(meetingState(result.find(e=>e.key==='dialogo-20261214-1100'),new Date('2026-12-11T10:00:00-05:00')),'Cancelada');
   const monday=result.filter(e=>e.start.startsWith('2026-12-14'));
   const e3=monday.find(e=>e.mesa===3),e9=monday.find(e=>e.mesa===9);
   assert(e3&&e9);

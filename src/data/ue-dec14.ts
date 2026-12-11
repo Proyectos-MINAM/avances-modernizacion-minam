@@ -23,7 +23,7 @@ const dialogue:CalendarMeeting={
 };
 const executive:CalendarMeeting={
   key:'dialogo-20261214-1100',title:'SM – Actores del Poder Ejecutivo · Sala MINAM',start:'2026-12-14T11:00:00-05:00',end:'2026-12-14T12:00:00-05:00',
-  category:'Espacios de diálogo',organization:'MINAM / Coordinación',mesa:null,calendarStatus:'confirmed',sources:['reforma'],
+  category:'Espacios de diálogo',organization:'MINAM / Coordinación',mesa:null,calendarStatus:'cancelled',sources:['reforma'],
 };
 export function includeUeDec14(events:CalendarMeeting[]):CalendarMeeting[]{
   const additions=[...ueDec14Agenda,dialogue,executive];

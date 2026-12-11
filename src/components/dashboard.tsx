@@ -174,7 +174,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
   // Filters
   const [search, setSearch] = useState('');
   const [cooperanteFilter, setCooperanteFilter] = useState('all');
-  const [dialogoFilter, setDialogoFilter] = useState<'todos' | 'realizados' | 'proximos' | 'por-confirmar'>('todos');
+  const [dialogoFilter, setDialogoFilter] = useState<'todos' | 'realizados' | 'proximos' | 'por-confirmar' | 'cancelados'>('todos');
   const [galleryEventId, setGalleryEventId] = useState<string | null>(null);
   const [mesaFilter, setMesaFilter] = useState('all');
   const [tipoSesionFilter, setTipoSesionFilter] = useState('all');
@@ -277,6 +277,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
       if (dialogoFilter === 'realizados' && e.estado !== 'Realizado') return false;
       if (dialogoFilter === 'proximos' && e.estado !== 'Programado') return false;
       if (dialogoFilter === 'por-confirmar' && e.estado !== 'Por confirmar') return false;
+      if (dialogoFilter === 'cancelados' && e.estado !== 'Cancelado') return false;
       if (!search.trim()) return true;
       const q = search.toLowerCase();
       return (
@@ -1312,6 +1313,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                       ['realizados', 'Realizados', espaciosDialogoReales.filter(e => e.estado === 'Realizado').length],
                       ['proximos', 'Programados', espaciosDialogoReales.filter(e => e.estado === 'Programado').length],
                       ['por-confirmar', 'Por confirmar', espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length],
+                      ['cancelados', 'Cancelados', espaciosDialogoReales.filter(e => e.estado === 'Cancelado').length],
                     ] as const).map(([value, label, count]) => (
                       <button type="button" key={value} aria-pressed={dialogoFilter === value}
                         onClick={() => setDialogoFilter(value)}
