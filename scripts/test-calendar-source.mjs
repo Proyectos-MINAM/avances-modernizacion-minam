@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import snapshot from '../src/data/calendar-snapshot.json' with {type:'json'};
 import {iquitosAgenda,iquitosDialogues,includeIquitosDialogues} from '../src/data/iquitos-dialogues.ts';
+import {ueDec14Records,includeUeDec14} from '../src/data/ue-dec14.ts';
 import {
   parseReformaCalendarId,normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
 } from '../src/lib/calendar-meetings.ts';
@@ -10,6 +11,17 @@ const check=(name,fn)=>{fn();tests++;console.log('PASS',name)};
 const raw=snapshot.events;
 const meetings=normalizeMeetings(raw);
 const cutoff=new Date('2026-12-07T00:05:00-05:00');
+check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',()=>{
+  const result=includeUeDec14(meetings);
+  assert.equal(result.length,meetings.length+2);
+  assert.equal(includeUeDec14(result).length,result.length);
+  assert.equal(ueDec14Records.filter(r=>r.estado==='Programada').length,2);
+  const monday=result.filter(e=>e.start.startsWith('2026-12-14'));
+  const e3=monday.find(e=>e.mesa===3),e9=monday.find(e=>e.mesa===9);
+  assert(e3&&e9);
+  assert.equal(monday.filter(e=>e.key!==e3.key&&Date.parse(e.start)<Date.parse(e3.end)&&Date.parse(e.end)>Date.parse(e3.start)).length,1);
+  assert.equal(monday.filter(e=>e.key!==e9.key&&Date.parse(e.start)<Date.parse(e9.end)&&Date.parse(e.end)>Date.parse(e9.start)).length,0);
+});
 
 check('Iquitos: dos encuentros programados, sin duplicados ni asistencia inventada',()=>{
   const combined=includeIquitosDialogues(meetings);

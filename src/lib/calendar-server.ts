@@ -5,6 +5,7 @@ import { unstable_cache } from 'next/cache';
 import snapshot from '@/data/calendar-snapshot.json';
 import { includeConfirmedWorkSessions } from '@/data/confirmed-work-sessions';
 import { includeIquitosDialogues } from '@/data/iquitos-dialogues';
+import { includeUeDec14 } from '@/data/ue-dec14';
 import {
   normalizeMeetings, parseReformaCalendarId, type CalendarAgendaResponse, type CalendarRawMeeting,
 } from '@/lib/calendar-meetings';
@@ -132,7 +133,7 @@ const loadLiveCalendar=unstable_cache(async()=>{
 
 export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   const base:CalendarAgendaResponse={
-    events:includeIquitosDialogues(includeConfirmedWorkSessions(snapshotEvents)),mode:'instantanea',lastSync:snapshot.snapshotDate,sourceCount:2,
+    events:includeUeDec14(includeIquitosDialogues(includeConfirmedWorkSessions(snapshotEvents))),mode:'instantanea',lastSync:snapshot.snapshotDate,sourceCount:2,
   };
   const oauthConfigured=Boolean(process.env.GOOGLE_OAUTH_CLIENT_ID&&process.env.GOOGLE_OAUTH_CLIENT_SECRET&&process.env.GOOGLE_OAUTH_REFRESH_TOKEN);
   const serviceConfigured=Boolean(process.env.GOOGLE_CALENDAR_SERVICE_ACCOUNT_EMAIL&&process.env.GOOGLE_CALENDAR_PRIVATE_KEY);
@@ -140,7 +141,7 @@ export async function getCalendarAgenda():Promise<CalendarAgendaResponse>{
   if(!configured)return base;
   try {
     const {events,fetchedAt}=await loadLiveCalendar();
-    return {events:includeIquitosDialogues(includeConfirmedWorkSessions(events)),mode:'automatico',lastSync:fetchedAt,sourceCount:1};
+    return {events:includeUeDec14(includeIquitosDialogues(includeConfirmedWorkSessions(events))),mode:'automatico',lastSync:fetchedAt,sourceCount:1};
   }catch(error){
     // Fallar ruidosamente en logs y en UI; no disfrazar un error de sincronización.
     console.error('[MINAM Calendar] Live synchronization failed:',error);

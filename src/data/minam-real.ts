@@ -1,5 +1,6 @@
 import { confirmedWorkSessions } from './confirmed-work-sessions';
 import { iquitosDialogues } from './iquitos-dialogues';
+import { ueDec14Records } from './ue-dec14';
 
 export interface HitoHojaRuta {
   numero: number;
@@ -1246,6 +1247,7 @@ export const reunionesCooperantesReales: ReunionCooperanteReal[] = [
     participantesMINAM: 'SM según agenda; no se detalla nómina.',
     estado: 'Programada',
   },
+  ...ueDec14Records,
 ];
 
 // -------------------------------------------------------------
