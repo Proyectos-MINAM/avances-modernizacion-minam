@@ -1,4 +1,5 @@
 import { confirmedWorkSessions } from './confirmed-work-sessions';
+import { iquitosDialogues } from './iquitos-dialogues';
 
 export interface HitoHojaRuta {
   numero: number;
@@ -1411,6 +1412,7 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     participantes: 'Asistentes aún no reportados.',
     modalidad: 'Presencial (Embajada de Canadá)',
   },
+  ...iquitosDialogues,
 ];
 
 // -------------------------------------------------------------

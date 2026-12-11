@@ -1291,15 +1291,15 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
             <>
               <Heading section={active}
                 title="Espacios de Diálogo Multiactor"
-                subtitle="Resultados y programación del 17 de noviembre al 15 de diciembre de 2026 · Facilitación por GIZ"
+                subtitle="Resultados y programación de encuentros con actores del sector ambiental"
               />
               <Link href="/agenda?tipo=Espacios%20de%20di%C3%A1logo" className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#cbe3d3] bg-[#edf8f1] p-4 text-xs font-semibold text-[#1e7955] hover:bg-[#e3f4e9]">
-                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Consultar encuentros anteriores y programados en Google Calendar</span><ArrowRight size={17}/>
+                <span className="inline-flex items-center gap-2"><CalendarDays size={19}/> Agenda de espacios de diálogo</span><ArrowRight size={17}/>
               </Link>
 
               <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kpi title="Encuentros Realizados" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').length} detail="17, 19, 20, 23, 24 y 30 de noviembre" icon={MessagesSquare} color="green" />
-                <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} detail="14 y 15 de diciembre" icon={CalendarDays} color="blue" />
+                <Kpi title="Encuentros Programados" value={espaciosDialogoReales.filter(e => e.estado === 'Programado').length} icon={CalendarDays} color="blue" />
                 <Kpi title="Por Confirmar" value={espaciosDialogoReales.filter(e => e.estado === 'Por confirmar').length} detail="Fechas o realización sin confirmar" icon={Handshake} color="gold" />
                 <Kpi title="Participaciones Reportadas" value={espaciosDialogoReales.filter(e => e.estado === 'Realizado').reduce((total, e) => total + (e.asistentesReportados ?? 0), 0)} detail="Suma por sesión; no personas únicas" icon={Users} color="green" />
               </div>
@@ -1334,20 +1334,20 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                   <div key={e.id} className="dialogue-entry">
                     <details className="record-disclosure">
                       <summary className="record-strip dialogue-strip">
-                        <div className="record-date"><CalendarDays size={19}/><strong>{e.fecha}</strong><span>{e.modalidad}</span></div>
+                        <div className="record-date"><CalendarDays size={19}/><strong>{e.fecha}</strong><span>{e.horario||e.modalidad}</span></div>
                         <div className="record-main"><h3>{e.grupoActor}</h3><p className="record-summary">{e.objetivo}</p></div>
-                        <div className="record-side"><Pill tone={statusTone(e.estado)}>{e.estado}</Pill><span className="record-label mt-2">Facilitación</span><span>{e.facilitacion}</span></div>
+                        <div className="record-side"><Pill tone={statusTone(e.estado)}>{e.estado}</Pill>{e.facilitacion&&<><span className="record-label mt-2">Facilitación</span><span>{e.facilitacion}</span></>}</div>
                         <span className="record-action">Ver detalle <ChevronDown size={16}/></span>
                       </summary>
                       <div className="record-expanded">
-                        {e.asistentesReportados !== undefined && (
+                        {(e.asistentesReportados !== undefined || e.horario || e.lugar) && (
                           <div className="mb-3 flex flex-wrap gap-3 rounded-md border border-[#d4e7da] bg-[#f2faf4] px-4 py-3">
-                            <div><p className="record-label mb-1">Asistentes reportados</p><strong className="text-lg text-pine">{e.asistentesReportados}</strong></div>
-                            <div><p className="record-label mb-1">Hora de inicio</p><strong className="text-sm text-ink">{e.horario}</strong></div>
-                            <div><p className="record-label mb-1">Lugar</p><strong className="text-sm text-ink">{e.lugar}</strong></div>
+                            {e.asistentesReportados!==undefined&&<div><p className="record-label mb-1">Asistentes reportados</p><strong className="text-lg text-pine">{e.asistentesReportados}</strong></div>}
+                            {e.horario&&<div><p className="record-label mb-1">Horario</p><strong className="text-sm text-ink">{e.horario}</strong></div>}
+                            {e.lugar&&<div><p className="record-label mb-1">Lugar</p><strong className="text-sm text-ink">{e.lugar}</strong></div>}
                           </div>
                         )}
-                        <p className="record-label mb-1">Participación y coordinación</p>
+                        <p className="record-label mb-1">{e.estado==='Programado'?'Convocatoria':'Participación y coordinación'}</p>
                         <p className="text-sm leading-relaxed">{e.participantes}</p>
                         <p className="mt-3 record-label">Descripción del espacio</p>
                         <p className="text-sm leading-relaxed">{e.objetivo}</p>
@@ -1370,7 +1370,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                         )}
                       </div>
                     </details>
-                    <div className="dialogue-gallery-actions">
+                    {e.estado==='Realizado'&&<div className="dialogue-gallery-actions">
                       <button
                         type="button"
                         data-dialogue-gallery={e.id}
@@ -1386,7 +1386,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                             : 'Sin fotografías'}
                         </span>
                       </button>
-                    </div>
+                    </div>}
                   </div>
                 ))}
                 {filteredEspacios.length===0&&<Empty/>}

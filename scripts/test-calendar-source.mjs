@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import snapshot from '../src/data/calendar-snapshot.json' with {type:'json'};
+import {iquitosAgenda,iquitosDialogues,includeIquitosDialogues} from '../src/data/iquitos-dialogues.ts';
 import {
   parseReformaCalendarId,normalizeMeetings,meetingState,isRelevantMeeting,organizationOf,categoryOf,mesaOf,
 } from '../src/lib/calendar-meetings.ts';
@@ -9,6 +10,24 @@ const check=(name,fn)=>{fn();tests++;console.log('PASS',name)};
 const raw=snapshot.events;
 const meetings=normalizeMeetings(raw);
 const cutoff=new Date('2026-12-07T00:05:00-05:00');
+
+check('Iquitos: dos encuentros programados, sin duplicados ni asistencia inventada',()=>{
+  const combined=includeIquitosDialogues(meetings);
+  assert.equal(combined.length,meetings.length+2);
+  assert.equal(includeIquitosDialogues(combined).length,combined.length);
+  assert.equal(iquitosDialogues.length,2);
+  for(const d of iquitosDialogues){
+    assert.equal(d.estado,'Programado');
+    assert.equal(d.asistentesReportados,undefined);
+    assert.equal(d.lugar,'Sede IIAP, Iquitos');
+  }
+  for(const e of iquitosAgenda){
+    assert.equal(e.category,'Espacios de diálogo');
+    assert.equal(meetingState(e,new Date('2026-12-11T10:00:00-05:00')),'Programada');
+    assert.equal(meetingState(e,new Date('2026-12-17T10:00:00-05:00')),'Finalizada en agenda');
+    assert.equal(Date.parse(e.end)-Date.parse(e.start),7200000);
+  }
+});
 
 check('79 registros de dos fuentes y 58 actividades únicas',()=>{
   assert.equal(raw.length,79);
