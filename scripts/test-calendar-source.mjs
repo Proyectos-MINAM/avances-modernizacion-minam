@@ -15,19 +15,31 @@ check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',(
   const result=includeUeDec14(meetings);
   assert.equal(result.length,meetings.length+2);
   assert.equal(includeUeDec14(result).length,result.length);
-  assert.equal(ueDec14Records.filter(r=>r.estado==='Programada').length,2);
+  assert.equal(ueDec14Records.filter(r=>r.estado==='Programada').length,3);
+  assert.equal(conapDialogue.facilitacion,'Ana');
   assert.equal(conapDialogue.modalidad,'Virtual');
   assert.equal(conapDialogue.estado,'Programado');
   assert.equal(conapDialogue.asistentesReportados,undefined);
   assert.equal(result.filter(e=>e.title.includes('CONAP')).length,1);
-  assert.equal(result.filter(e=>e.title.includes('Sala MINAM')&&e.start.startsWith('2026-12-14')).length,1);
-  assert.equal(result.find(e=>e.key==='dialogo-20261214-1100').calendarStatus,'cancelled');
-  assert.equal(meetingState(result.find(e=>e.key==='dialogo-20261214-1100'),new Date('2026-12-11T10:00:00-05:00')),'Cancelada');
+  assert.equal(result.filter(e=>e.title.includes('Sala MINAM')&&e.start.startsWith('2026-12-14')).length,0);
   const monday=result.filter(e=>e.start.startsWith('2026-12-14'));
+  assert.equal(monday.length,4);
+  assert.equal(monday.find(e=>e.key==='giz-sm-20261214-1100').organization,'GIZ');
   const e3=monday.find(e=>e.mesa===3),e9=monday.find(e=>e.mesa===9);
   assert(e3&&e9);
   assert.equal(monday.filter(e=>e.key!==e3.key&&Date.parse(e.start)<Date.parse(e3.end)&&Date.parse(e.end)>Date.parse(e3.start)).length,1);
   assert.equal(monday.filter(e=>e.key!==e9.key&&Date.parse(e.start)<Date.parse(e9.end)&&Date.parse(e.end)>Date.parse(e9.start)).length,0);
+});
+
+check('Programación definitiva 14–16: exactamente siete actividades, incluso con eventos adicionales de origen',()=>{
+  const extra={...meetings[0],key:'extra',start:'2026-12-16T12:00:00-05:00',end:'2026-12-16T13:00:00-05:00'};
+  const result=includeUeDec14(includeIquitosDialogues([...meetings,extra]));
+  const days=result.filter(e=>['2026-12-14','2026-12-15','2026-12-16'].includes(e.start.slice(0,10)));
+  assert.equal(days.length,7);
+  assert.equal(days.filter(e=>e.category==='Cooperación').length,3);
+  assert.equal(days.filter(e=>e.category==='Espacios de diálogo').length,4);
+  assert(days.every(e=>e.calendarStatus==='confirmed'));
+  assert(!days.some(e=>e.key==='extra'||e.title.includes('Poder Ejecutivo')));
 });
 
 check('Iquitos: dos encuentros programados, sin duplicados ni asistencia inventada',()=>{

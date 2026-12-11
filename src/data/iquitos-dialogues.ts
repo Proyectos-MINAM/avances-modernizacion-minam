@@ -29,8 +29,11 @@ export const iquitosAgenda: CalendarMeeting[] = sessions.map(s=>({
 }));
 
 export function includeIquitosDialogues(events: CalendarMeeting[]): CalendarMeeting[] {
-  return [...events.filter(e=>!iquitosAgenda.some(s=>e.key===s.key ||
-    (e.category===s.category && Date.parse(e.start)===Date.parse(s.start) &&
-    Date.parse(e.end)===Date.parse(s.end) && /iquitos/i.test(e.title+' '+e.organization)))),
-    ...iquitosAgenda].sort((a,b)=>Date.parse(b.start)-Date.parse(a.start));
+  const gremios:CalendarMeeting={
+    key:'dialogo-gremios-20261215',title:'Espacio de diálogo con gremios · Desayuno empresarial',
+    start:'2026-12-15T08:00:00-05:00',end:'2026-12-15T10:00:00-05:00',
+    category:'Espacios de diálogo',organization:'MINAM / Coordinación',mesa:null,calendarStatus:'confirmed',sources:['reforma'],
+  };
+  return [...events.filter(e=>!['2026-12-15','2026-12-16'].includes(e.start.slice(0,10))),
+    gremios,...iquitosAgenda].sort((a,b)=>Date.parse(b.start)-Date.parse(a.start));
 }
