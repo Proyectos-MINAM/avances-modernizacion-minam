@@ -29,6 +29,7 @@ export interface CalendarMeeting {
   sources: CalendarSource[];
   timeConflict?: boolean;
   documented?: boolean;
+  endUnspecified?: boolean;
 }
 
 export interface CalendarAgendaResponse {

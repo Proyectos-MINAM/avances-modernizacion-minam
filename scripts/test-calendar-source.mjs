@@ -13,17 +13,19 @@ const meetings=normalizeMeetings(raw);
 const cutoff=new Date('2026-12-07T00:05:00-05:00');
 check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',()=>{
   const result=includeUeDec14(meetings);
-  assert.equal(result.length,meetings.length+2);
+  assert.equal(result.length,meetings.length+3);
   assert.equal(includeUeDec14(result).length,result.length);
   assert.equal(ueDec14Records.filter(r=>r.estado==='Programada').length,3);
-  assert.equal(conapDialogue.facilitacion,'Ana');
+  assert.equal(conapDialogue.facilitacion,'Sorobabel (GIZ)');
   assert.equal(conapDialogue.modalidad,'Virtual');
   assert.equal(conapDialogue.estado,'Programado');
   assert.equal(conapDialogue.asistentesReportados,undefined);
   assert.equal(result.filter(e=>e.title.includes('CONAP')).length,1);
   assert.equal(result.filter(e=>e.title.includes('Sala MINAM')&&e.start.startsWith('2026-12-14')).length,0);
   const monday=result.filter(e=>e.start.startsWith('2026-12-14'));
-  assert.equal(monday.length,4);
+  assert.equal(monday.length,5);
+  const bid=monday.find(e=>e.key==='bid-20261214-1700');
+  assert(bid&&bid.endUnspecified&&bid.calendarStatus==='tentative');
   assert.equal(monday.find(e=>e.key==='giz-sm-20261214-1100').organization,'GIZ');
   const e3=monday.find(e=>e.mesa===3),e9=monday.find(e=>e.mesa===9);
   assert(e3&&e9);
@@ -31,22 +33,23 @@ check('UE 14/12: dos ejes, sin duplicar Eje 3, cruce de diálogo identificado',(
   assert.equal(monday.filter(e=>e.key!==e9.key&&Date.parse(e.start)<Date.parse(e9.end)&&Date.parse(e.end)>Date.parse(e9.start)).length,0);
 });
 
-check('Programación definitiva 14–16: exactamente siete actividades, incluso con eventos adicionales de origen',()=>{
+check('Programación definitiva 14–16: diez actividades, una tentativa',()=>{
   const extra={...meetings[0],key:'extra',start:'2026-12-16T12:00:00-05:00',end:'2026-12-16T13:00:00-05:00'};
   const result=includeUeDec14(includeIquitosDialogues([...meetings,extra]));
   const days=result.filter(e=>['2026-12-14','2026-12-15','2026-12-16'].includes(e.start.slice(0,10)));
-  assert.equal(days.length,7);
-  assert.equal(days.filter(e=>e.category==='Cooperación').length,3);
-  assert.equal(days.filter(e=>e.category==='Espacios de diálogo').length,4);
-  assert(days.every(e=>e.calendarStatus==='confirmed'));
+  assert.equal(days.length,10);
+  assert.equal(days.filter(e=>e.category==='Cooperación').length,4);
+  assert.equal(days.filter(e=>e.category==='Espacios de diálogo').length,6);
+  assert.equal(days.filter(e=>e.calendarStatus==='confirmed').length,9);
+  assert.equal(days.filter(e=>e.calendarStatus==='tentative').length,1);
   assert(!days.some(e=>e.key==='extra'||e.title.includes('Poder Ejecutivo')));
 });
 
-check('Iquitos: dos encuentros programados, sin duplicados ni asistencia inventada',()=>{
+check('Iquitos: cuatro encuentros programados, sin duplicados ni asistencia inventada',()=>{
   const combined=includeIquitosDialogues(meetings);
-  assert.equal(combined.length,meetings.length+2);
+  assert.equal(combined.length,meetings.length+4);
   assert.equal(includeIquitosDialogues(combined).length,combined.length);
-  assert.equal(iquitosDialogues.length,2);
+  assert.equal(iquitosDialogues.length,4);
   for(const d of iquitosDialogues){
     assert.equal(d.estado,'Programado');
     assert.equal(d.asistentesReportados,undefined);
@@ -56,7 +59,7 @@ check('Iquitos: dos encuentros programados, sin duplicados ni asistencia inventa
     assert.equal(e.category,'Espacios de diálogo');
     assert.equal(meetingState(e,new Date('2026-12-11T10:00:00-05:00')),'Programada');
     assert.equal(meetingState(e,new Date('2026-12-17T10:00:00-05:00')),'Finalizada en agenda');
-    assert.equal(Date.parse(e.end)-Date.parse(e.start),7200000);
+    assert.equal(Date.parse(e.end)-Date.parse(e.start),e.key.endsWith('ed-14')?7200000:3600000);
   }
 });
 

@@ -3,14 +3,24 @@ import type { CalendarMeeting } from '../lib/calendar-meetings';
 
 const sessions = [
   {
-    id: 'ED-14', start: '09:00', end: '11:00',
-    grupoActor: 'Iquitos — Mujeres, juventudes, academia y sociedad civil',
-    participantes: 'Mujeres; juventudes; academia (Facultad de Derecho y Facultad Forestal de la Universidad Nacional de la Amazonía Peruana); ONG y sociedad civil.',
+    id: 'ED-17', start: '08:30', end: '09:30',
+    grupoActor: 'Iquitos — Actores del sector ambiental',
+    participantes: 'Actores del sector ambiental.',
   },
   {
-    id: 'ED-15', start: '15:00', end: '17:00',
-    grupoActor: 'Iquitos — Gremios, sector público y colegios profesionales',
-    participantes: 'Gremios; servidores públicos (comisario, Ministerio Público, Fiscalía de Delitos Ambientales, Poder Judicial, Indecopi, OSIPTEL, Osinergmin, SUNASS y Defensoría del Pueblo); Gerencia de Comercialización, para extender la convocatoria a emprendedores; Gerencia de Desarrollo y Saneamiento Ambiental; alcaldes de San Juan Bautista, Belén y Punchana; Gobierno Regional de Loreto; Colegio de Abogados y Colegio de Ingenieros.',
+    id: 'ED-14', start: '10:00', end: '12:00',
+    grupoActor: 'Iquitos — Mujeres, juventudes, ONG, sociedad civil y PPIIOO',
+    participantes: 'Mujeres; juventudes; ONG; sociedad civil; representantes de pueblos indígenas u originarios (PPIIOO).',
+  },
+  {
+    id: 'ED-15', start: '15:00', end: '16:00',
+    grupoActor: 'Iquitos — Gremios',
+    participantes: 'Gremios.',
+  },
+  {
+    id: 'ED-18', start: '16:30', end: '17:30',
+    grupoActor: 'Iquitos — Actores del Ejecutivo, academia y colegios profesionales',
+    participantes: 'Actores del Ejecutivo; academia; colegios profesionales.',
   },
 ] as const;
 

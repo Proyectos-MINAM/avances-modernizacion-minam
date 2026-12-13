@@ -53,16 +53,16 @@ await test('Cooperación: filtro exclusivo y mismo conjunto de agenda',async()=>
  await go('/reuniones-cooperantes');assert.equal(await count('[data-agenda-event]'),agenda.events.filter(e=>e.category==='Cooperación').length);
  assert.equal(await count('[data-agenda-event^=documented-convergencia]'),0);
 });
-await test('Iquitos: dos espacios en agenda y fichas, sin galería ni asistencia ficticia',async()=>{
+await test('Iquitos: cuatro espacios en agenda y fichas, sin galería ni asistencia ficticia',async()=>{
  await go('/agenda');
- assert.equal(await count('[data-agenda-event^=dialogo-iquitos]'),2);
+ assert.equal(await count('[data-agenda-event^=dialogo-iquitos]'),4);
  await go('/espacios-dialogo');
  const n=await js('[...document.querySelectorAll(".dialogue-entry")].filter(e=>e.innerText.includes("Iquitos")).length');
- assert.equal(n,2);
+ assert.equal(n,4);
  assert.equal(await count('[data-dialogue-gallery="ED-14"],[data-dialogue-gallery="ED-15"]'),0);
  await js('[...document.querySelectorAll(".dialogue-entry")].filter(e=>e.innerText.includes("Iquitos")).forEach(e=>e.querySelector("details").open=true)');
  assert(await js('document.querySelector("main").innerText.includes("Sede IIAP, Iquitos")'));
- assert(await js('document.querySelector("main").innerText.includes("09:00–11:00")&&document.querySelector("main").innerText.includes("15:00–17:00")'));
+ assert(await js('["08:30–09:30","10:00–12:00","15:00–16:00","16:30–17:30"].every(h=>document.querySelector("main").innerText.includes(h))'));
 });
 await test('Reportería: cinco láminas, detalles y modo impresión',async()=>{
  await go('/reporteria');assert(await js('document.querySelector("[data-report-page=panorama]").innerText.includes("59")'));

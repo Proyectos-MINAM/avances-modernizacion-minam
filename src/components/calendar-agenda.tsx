@@ -42,7 +42,7 @@ function AgendaCard({item,now}:{item:CalendarMeeting;now:Date}){
       <div className="ca-item-primary">
         <span className="ca-item-type">{item.category}{item.mesa?' · Mesa '+item.mesa:''}</span>
         <h3>{item.title}</h3>
-        <p><Clock3 size={13}/>{formatDate(item.start,{hour:'2-digit',minute:'2-digit',hour12:true})} – {formatDate(item.end,{hour:'2-digit',minute:'2-digit',hour12:true})}</p>
+        <p><Clock3 size={13}/>{formatDate(item.start,{hour:'2-digit',minute:'2-digit',hour12:true})}{!item.endUnspecified&&<> – {formatDate(item.end,{hour:'2-digit',minute:'2-digit',hour12:true})}</>}</p>
       </div>
       <span className={`ca-state ca-state--${state==='Programada'?'future':['Realizada','Finalizada en agenda'].includes(state)?'past':'other'}`}>{state==='Finalizada en agenda'?'Agendada':state}</span>
       <ChevronDown size={18} className={`ca-item-chevron ${open?'is-open':''}`}/>

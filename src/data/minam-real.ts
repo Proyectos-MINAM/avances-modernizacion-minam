@@ -1401,7 +1401,7 @@ export const espaciosDialogoReales: EspacioDialogoReal[] = [
     objetivo: 'Espacio de diálogo con gremios — desayuno empresarial.',
     facilitacion: 'GIZ (según programación general)',
     estado: 'Programado',
-    participantes: 'Asistentes aún no reportados.',
+    participantes: 'Gremios, SM y SG.',
     modalidad: 'Presencial (Embajada de Canadá)',
     horario: '08:00–10:00',
     lugar: 'Embajada de Canadá',
