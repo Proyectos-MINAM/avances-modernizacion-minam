@@ -148,6 +148,9 @@ function Table({ headers, children }: { headers: string[]; children: ReactNode }
 }
 
 const ALL_SECTIONS = [
+  'inicio',
+  'agenda-semanal',
+  'matriz-mesas',
   'agenda',
   'reporteria',
   'cronograma',
@@ -346,6 +349,9 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
             <p className="px-2 pb-1.5 text-[11px] font-semibold text-muted uppercase">
               Planificación
             </p>
+            <Link href="/" onClick={()=>setMenuOpen(false)} aria-current={active==='inicio'?'page':undefined} className={cn('flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px]',active==='inicio'?'bg-[#e7f3ef] font-semibold text-pine':'text-[#42555b] hover:bg-[#f1f6f5]')}><LayoutGrid size={17}/>Inicio ejecutivo</Link>
+            <Link href="/agenda-semanal" onClick={()=>setMenuOpen(false)} aria-current={active==='agenda-semanal'?'page':undefined} className={cn('flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px]',active==='agenda-semanal'?'bg-[#e7f3ef] font-semibold text-pine':'text-[#42555b] hover:bg-[#f1f6f5]')}><CalendarDays size={17}/>Agenda semanal</Link>
+            <Link href="/matriz-mesas" onClick={()=>setMenuOpen(false)} aria-current={active==='matriz-mesas'?'page':undefined} className={cn('flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px]',active==='matriz-mesas'?'bg-[#e7f3ef] font-semibold text-pine':'text-[#42555b] hover:bg-[#f1f6f5]')}><TableProperties size={17}/>Seguimiento de mesas</Link>
             <Link
               href="/cronograma"
               onClick={() => setMenuOpen(false)}
@@ -588,7 +594,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                 Ministerio del Ambiente · Modernización Institucional
               </p>
               <p className="text-sm font-semibold text-ink">
-                {active === 'cronograma' || active === 'resumen'
+                {active === 'inicio' ? 'Panel ejecutivo' : active === 'agenda-semanal' ? 'Agenda semanal' : active === 'matriz-mesas' ? 'Seguimiento de mesas' : active === 'cronograma' || active === 'resumen'
                   ? 'Cronograma Institucional y Hoja de Ruta'
                   : active === 'agenda' ? 'Agenda de reuniones'
                   : active === 'reporteria' ? 'Centro de Reportes Ejecutivos'
@@ -619,7 +625,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
         </header>
 
         <main className="minam-visual-module mx-auto max-w-[1510px] px-5 pb-14 pt-7 md:px-9" data-active-module={active}>
-          {(active === 'agenda' || active === 'reporteria') && children}
+          {(['inicio','agenda','reporteria','agenda-semanal','matriz-mesas'].includes(active)) && children}
           {/* ========================================================= */}
           {/* CRONOGRAMA: UNA SOLA VISTA VISUAL, CON 24 HITOS INTEGRADOS */}
           {/* ========================================================= */}
