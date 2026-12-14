@@ -94,15 +94,15 @@
 /* Lámina 01 — gran panorama */
 .er-hero{background:radial-gradient(circle at 77% 10%,rgba(102,218,163,.2),transparent 33%),linear-gradient(114deg,#073b32,#125e4b 55%,#1b7e5b);color:#fff;border-radius:16px;min-height:337px;padding:37px clamp(22px,3.1vw,43px);display:grid;grid-template-columns:minmax(0,1.16fr) minmax(260px,.84fr);gap:17px;overflow:hidden;position:relative}
 .er-hero::before{content:'';pointer-events:none;position:absolute;top:-150px;right:-120px;width:540px;height:540px;border-radius:50%;border:1px solid rgba(210,255,212,.16);box-shadow:0 0 0 52px rgba(255,255,255,.018),0 0 0 103px rgba(255,255,255,.022)}
-.er-hero-content{position:relative;z-index:1}
+.er-hero-content{position:relative;z-index:1;min-width:0;align-self:center}
 .er-hero-kicker{display:flex;align-items:center;gap:8px;letter-spacing:.14em;color:#c8f6d1;font-weight:850;font-size:10px}
 .er-hero-kicker span{width:17px;height:2px;background:#d0f1a6}
-.er-hero h2{font-size:clamp(36px,4.5vw,64px);font-weight:900;line-height:1.04;letter-spacing:-.055em;margin-top:27px;white-space:nowrap}
+.er-hero h2{font-size:clamp(30px,3.4vw,48px);font-weight:850;line-height:1.12;letter-spacing:-.035em;margin-top:22px;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 .er-hero h2 em{color:#d3f5a0;font-style:normal}
 .er-hero-content>p{font-size:13px;color:#c8e7d8;line-height:1.72;max-width:420px;margin-top:18px}
 .er-hero-bottom{display:flex;gap:13px 21px;flex-wrap:wrap;margin-top:28px}
 .er-hero-bottom>span{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#dbf2e1}
-.er-hero-graphic{display:flex;align-items:center;justify-content:center;position:relative;z-index:1;min-height:260px}
+.er-hero-graphic{display:flex;align-items:center;justify-content:center;position:relative;z-index:1;min-height:260px;min-width:0}
 .er-orbit{position:absolute;inset:0;border:1px dashed rgba(216,252,225,.2);border-radius:50%;transform:scale(1.07)}
 .er-orbit-two{transform:scale(.87);border-style:solid}
 .er-hero-donut{--er-percent:70%;background:conic-gradient(#d7f4a4 0% var(--er-percent),#60a889 var(--er-percent) 100%);width:238px;height:238px;border-radius:50%;display:grid;place-items:center;box-shadow:0 15px 45px rgba(0,30,28,.18);position:relative}
@@ -348,7 +348,7 @@
   .er-workspace{grid-template-columns:208px minmax(0,1fr)}
   .er-rail-tab{font-size:11px;gap:8px;padding:9px}
   .er-hero{grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr)}
-  .er-hero h2{font-size:clamp(34px,4.1vw,52px)}
+  .er-hero h2{font-size:clamp(28px,3.1vw,40px)}
   .er-hero-donut{width:190px;height:190px}.er-hero-donut-center{height:153px;width:153px}.er-hero-donut-center strong{font-size:42px}
   .er-hero-donut-center small{font-size:19px}
   .er-metric{padding:16px 12px;gap:10px}.er-metric-icon{width:35px;height:35px}.er-metric strong{font-size:29px}
@@ -380,7 +380,7 @@
   .er-slide-body{padding:18px}
   .er-slide-panorama .er-slide-body{padding:12px}
   .er-hero{grid-template-columns:1fr;padding:24px;gap:3px}
-  .er-hero h2{white-space:normal;font-size:38px}.er-hero-content>p{font-size:12px}
+  .er-hero h2{white-space:normal;font-size:clamp(25px,6vw,38px)}.er-hero-content>p{font-size:12px}
   .er-hero-graphic{min-height:206px}
   .er-hero-donut{height:171px;width:171px}.er-hero-donut-center{height:137px;width:137px}.er-hero-donut-center strong{font-size:37px}.er-hero-donut-center span{font-size:10px}
   .er-floating-note{font-size:9px;right:6px}
@@ -435,29 +435,36 @@
   .er-main{padding:0!important;width:100%!important;max-width:none!important}
   .er-slide-stack{display:block!important}
   .er-mode-single .er-slide,.er-mode-all .er-slide{display:block!important;margin:0!important}
-  /* Reducción uniforme de lámina en A4 horizontal para evitar hojas extra;
-     ampliamos la anchura lógica para compensar el zoom físico en Chromium. */
-  .er-slide{width:116.279%!important;zoom:.86!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important;break-inside:avoid!important;page-break-inside:avoid!important;overflow:visible!important}
+  /* Compensación de escala para las cinco láminas en A4 horizontal. */
+  .er-slide{width:125%!important;zoom:.8!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important;break-inside:avoid!important;page-break-inside:avoid!important;overflow:visible!important}
   .er-slide:last-child{break-after:auto!important;page-break-after:auto!important}
   .er-slide-body{padding:2mm 6mm 0!important}
   .er-slide-panorama .er-slide-body{padding:1mm 6mm 0!important}
   .er-slide-top,.er-slide-footer{padding:2mm 6mm!important}
   .er-hero{min-height:60mm!important;grid-template-columns:1.2fr .8fr!important;padding:6mm 9mm!important}
-  .er-hero h2{font-size:43px!important}
+  .er-hero h2{font-size:32px!important;white-space:normal!important;line-height:1.1!important}
+  .er-hero-graphic{min-height:175px!important}
   .er-hero-donut{width:175px!important;height:175px!important}
   .er-hero-donut-center{width:142px!important;height:142px!important}
   .er-metrics-grid{margin-top:3mm!important;gap:3mm!important}
   .er-metric{padding:3mm!important}
   .er-bottom-grid{margin-top:3mm!important}
   .er-section-head h2{font-size:28px!important}
+  .er-section-head{padding-bottom:8px!important}
+  .er-watermark{font-size:65px!important}
   .er-three-numbers,.er-dialogue-top,.er-coop-metrics,.er-coop-layout{margin-top:4mm!important}
   .er-mesas-layout{margin-top:4mm!important}
   .er-mesa-tile{min-height:0!important;padding:5px 8px!important;gap:3px!important}
   .er-mesa-grid{gap:4px!important}
   .er-mesa-name{font-size:10px!important}
   .er-mesa-detail{padding:16px!important}
-  .er-photo-grid{margin-top:4mm!important}.er-photo{aspect-ratio:1.9!important}
-  .er-dialogue-big{padding:17px!important}
+  .er-photo-grid{margin-top:4mm!important}.er-photo{aspect-ratio:2.5!important}
+  .er-dialogue-big{padding:12px!important}
+  .er-tag-row{margin-top:8px!important}
+  .er-dialogue-bars{padding:10px!important}
+  .er-coop-context,.er-coop-bars{padding:14px!important}
+  .er-coop-row{padding:7px!important}
+  .er-coop-legend{gap:4px!important;margin-top:7px!important}
   .er-dialogue-big strong{font-size:69px!important}
   .er-attendance-chart{height:140px!important}
   .er-attendance-date{display:none!important}
