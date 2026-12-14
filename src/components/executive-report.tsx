@@ -279,7 +279,7 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
 
   return <div className="er-app" data-testid="executive-reporter">
     <header className="er-topbar">
-      <div className="er-topbar-title"><span className="er-tiny-label">MODERNIZACIÓN INSTITUCIONAL</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
+      <div className="er-topbar-title"><span className="er-tiny-label">MIA · MODERNIZACIÓN INSTITUCIONAL AMBIENTAL</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
       <div className="er-topbar-actions">
         <button type="button" onClick={()=>setInfoOpen(v=>!v)} aria-expanded={infoOpen} className="er-info-button"><ShieldCheck size={17}/><span>Fuentes</span><ChevronDown size={15}/></button>
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
@@ -308,7 +308,7 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
         </div>
         <div className="er-slide-stack">
           {pages.map((page,i)=><section key={slides[i].key} data-report-page={slides[i].key} className={`er-slide er-slide-${slides[i].key} ${index===i?'is-active':''}`}>
-            <div className="er-slide-top"><span className="er-document-tag"><span/> INFORME DE MODERNIZACIÓN</span><span>MINAM</span></div>
+            <div className="er-slide-top"><span className="er-document-tag"><Image src="/mia-logo.webp" alt="MIA" width={640} height={396} className="er-mia-brand" unoptimized/> INFORME DE MODERNIZACIÓN</span><span>MINAM</span></div>
             {page}
             <footer className="er-slide-footer"><span>MINISTERIO DEL AMBIENTE · MODERNIZACIÓN INSTITUCIONAL</span><span>{String(i+1).padStart(2,'0')} / 05</span></footer>
           </section>)}

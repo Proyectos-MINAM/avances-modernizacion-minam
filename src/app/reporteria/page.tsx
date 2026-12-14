@@ -5,7 +5,7 @@ import Dashboard from '@/components/dashboard';
 import '@/components/executive-report.css';
 
 export const metadata: Metadata = {
-  title: 'Centro de Reportes Ejecutivos | MINAM',
+  title: 'Centro de Reportes Ejecutivos | MIA · MINAM',
   description: 'Informe ejecutivo visual sobre el proceso de modernización institucional del Sector Ambiente, con fuentes y fechas de corte.',
 };
 

@@ -325,8 +325,8 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
                 priority
                 className="h-auto w-full max-w-[190px] object-contain transition-opacity group-hover:opacity-90"
               />
-              <div className="mt-4 text-sm font-semibold text-ink">
-                Modernización Institucional
+              <div className="mt-4 border-t border-border pt-3">
+                <Image src="/mia-logo.webp" alt="MIA · Modernización Institucional Ambiental" width={640} height={396} priority className="mx-auto h-auto w-[172px] max-w-full object-contain" data-testid="mia-brand"/>
               </div>
             </Link>
             <button
@@ -585,7 +585,7 @@ export default function Dashboard({ section = 'cronograma', children }: { sectio
             </button>
             <div>
               <p className="text-[11px] font-medium text-muted">
-                Ministerio del Ambiente · Modernización Institucional
+                Ministerio del Ambiente · MIA
               </p>
               <p className="text-sm font-semibold text-ink">
                 {active === 'cronograma' || active === 'resumen'
