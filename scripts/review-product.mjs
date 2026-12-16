@@ -65,10 +65,10 @@ await test('Iquitos: cuatro espacios en agenda y fichas, sin galería ni asisten
  assert(await js('["08:30–09:30","10:00–12:00","15:00–16:00","16:30–17:30"].every(h=>document.querySelector("main").innerText.includes(h))'));
 });
 await test('Reportería: cinco láminas, detalles y modo impresión',async()=>{
- await go('/reporteria');assert(await js('document.querySelector("[data-report-page=panorama]").innerText.includes("59")'));
+ await go('/reporteria');assert(await js('document.querySelector("[data-testid=executive-overview]").innerText.includes("59")'));await click('[data-report-mode=presentacion]');
  for(const tab of ['mesas','participacion','cooperacion','decisiones']){await click('[data-report-tab='+tab+']');assert(await js('getComputedStyle(document.querySelector("[data-report-page='+tab+']")).display!=="none"'))}
  await click('[data-report-open-hito="20"]');assert.equal(await count('[data-testid=report-detail-drawer]'),1);await click('.er-dr-close');
- await click('[data-report-mode=informe]');assert.equal(await js('[...document.querySelectorAll("[data-report-page]")].filter(e=>getComputedStyle(e).display!=="none").length'),5);
+ await click('[data-report-mode=informe]');await click('[data-report-tab=panorama]');assert.equal(await count('[data-testid=executive-overview]'),1);
  await call('Emulation.setEmulatedMedia',{media:'print'});assert.equal(await js('[...document.querySelectorAll("[data-report-page]")].filter(e=>getComputedStyle(e).display!=="none").length'),5);
  await call('Emulation.setEmulatedMedia',{media:'screen'});
 });

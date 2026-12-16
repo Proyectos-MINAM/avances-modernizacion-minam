@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -278,7 +278,7 @@ function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
 
 export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
   const [index,setIndex]=useState(0);
-  const [mode,setMode]=useState<'presentacion'|'informe'>('presentacion');
+  const [mode,setMode]=useState<'presentacion'|'informe'>('informe');
   const [mesa,setMesa]=useState(1);
   const [organismo,setOrganismo]=useState<string>('Todos');
   const [infoOpen,setInfoOpen]=useState(false);
@@ -294,10 +294,25 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
   ],[mesa,organismo,openDetail,aportes]);
   const goTo=(i:number)=>setIndex(Math.max(0,Math.min(slides.length-1,i)));
 
-  return <div className="er-app" data-testid="executive-reporter">
+  useEffect(()=>{
+    if(mode!=='presentacion')return;
+    const key=(e:KeyboardEvent)=>{
+      if(detail||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement&&['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)))return;
+      if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();setIndex(i=>Math.min(slides.length-1,i+1));}
+      if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();setIndex(i=>Math.max(0,i-1));}
+    };
+    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+  },[mode,detail]);
+  async function toggleFullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.er-app')?.requestFullscreen();}catch{setInfoOpen(true);}}
+  return <div className={`er-app er-dual ${mode==='informe'?'er-executive':'er-presentation'}`} data-testid="executive-reporter">
     <header className="er-topbar">
       <div className="er-topbar-title"><span className="er-tiny-label">MIA · MODERNIZACIÓN INSTITUCIONAL AMBIENTAL</span><strong>Centro de Reportes <span>Ejecutivos</span></strong></div>
       <div className="er-topbar-actions">
+        <div className="er-mode-toggle" role="group" aria-label="Modo de visualización">
+          <button type="button" data-report-mode="informe" aria-pressed={mode==='informe'} onClick={()=>setMode('informe')}><LayoutGrid size={16}/> Ejecutivo</button>
+          <button type="button" data-report-mode="presentacion" aria-pressed={mode==='presentacion'} onClick={()=>setMode('presentacion')}><Maximize2 size={16}/> Presentación</button>
+        </div>
+        {mode==='presentacion'&&<button type="button" className="er-info-button" onClick={toggleFullscreen} aria-label="Alternar pantalla completa"><Maximize2 size={17}/><span>Pantalla completa</span></button>}
         <button type="button" onClick={()=>setInfoOpen(v=>!v)} aria-expanded={infoOpen} className="er-info-button"><ShieldCheck size={17}/><span>Fuentes</span><ChevronDown size={15}/></button>
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
@@ -305,27 +320,32 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
     {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. El consolidado de aportes ciudadanos corresponde al archivo proporcionado; la consulta automática de Google Sheets, cuando esté habilitada, se presenta por separado. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
     <div className="er-workspace">
       <aside className="er-rail" aria-label="Navegación del reporte">
-        <p className="er-rail-heading">LAS CINCO VISTAS</p>
+        <p className="er-rail-heading">SECCIONES</p>
         <div className="er-rail-menu">
           {slides.map((item,i)=>{const Icon=item.icon;return <button key={item.key} type="button" data-report-tab={item.key} onClick={()=>goTo(i)} aria-pressed={index===i} className={`er-rail-tab ${index===i?'is-active':''}`}>
             <span className="er-rail-n">{String(i+1).padStart(2,'0')}</span><Icon size={18}/><span>{item.label}</span>{index===i&&<span className="er-rail-dot"/>}
           </button>})}
         </div>
-        <div className="er-rail-divider"/>
-        <p className="er-rail-heading">VISUALIZACIÓN</p>
-        <div className="er-view-switch" role="group" aria-label="Modo de visualización">
-          <button type="button" data-report-mode="presentacion" aria-pressed={mode==='presentacion'} onClick={()=>setMode('presentacion')}><Maximize2 size={16}/> Presentación</button>
-          <button type="button" data-report-mode="informe" aria-pressed={mode==='informe'} onClick={()=>setMode('informe')}><FileText size={16}/> Informe completo</button>
-        </div>
       </aside>
-      <main className={`er-main ${mode==='informe'?'er-mode-all':'er-mode-single'}`}>
+      <main className={`er-main ${'er-mode-single'}`}>
         <div className="er-main-head">
-          <div><p className="er-tiny-label">INFORME EJECUTIVO · MODERNIZACIÓN DEL SECTOR AMBIENTE</p><h1>{mode==='informe'?'Lectura integral del proceso':slides[index].label}</h1></div>
-          <div className="er-slide-breadcrumb"><span>{mode==='informe'?'05':'0'+(index+1)}</span> / 05 <span className="er-breadcrumb-text">LÁMINAS</span></div>
+          <div><p className="er-tiny-label">INFORME EJECUTIVO · MODERNIZACIÓN DEL SECTOR AMBIENTE</p><h1>{slides[index].label}</h1></div>
+          <div className="er-slide-breadcrumb"><span>{'0'+(index+1)}</span> / 05 <span className="er-breadcrumb-text">LÁMINAS</span></div>
         </div>
+        {mode==='informe'&&index===0&&<div className="er-exec-home" data-testid="executive-overview">
+          <div className="er-exec-intro"><div><h2>Modernización del Sector Ambiente</h2><p>Seguimiento del proceso institucional</p></div><span>D.S. N.° 012-2026-MINAM</span></div>
+          <div className="er-exec-kpis">{[
+            {n:mesasReales.length,t:'Mesas de trabajo',i:Layers3,tab:1},
+            {n:cifrasOficiales.sesionesMesas+cifrasOficiales.sesionesMinistro,t:'Sesiones realizadas',i:CalendarDays,tab:1},
+            {n:dialogosRealizados.length,t:'Espacios de diálogo',i:UsersRound,tab:2},
+            {n:citizenTotal,t:'Aportes ciudadanos',i:MessageCircle,tab:2}
+          ].map(({n,t,i:Icon,tab})=><button key={t} type="button" onClick={()=>goTo(tab)}><Icon size={20}/><strong>{n}</strong><span>{t}</span><ArrowRight size={15}/></button>)}</div>
+          <div className="er-exec-grid"><section><h3>Estado de los hitos</h3><div className="er-exec-progress">{[{n:realizados,t:'Realizados',c:'#247952'},{n:enCurso,t:'En curso',c:'#e5b252'},{n:pendientes,t:'Pendientes',c:'#9aabba'}].map(x=><div key={x.t} style={{flex:x.n,background:x.c}}/>)}</div><div className="er-exec-legend">{[{n:realizados,t:'Realizados'},{n:enCurso,t:'En curso'},{n:pendientes,t:'Pendientes'}].map(x=><span key={x.t}><strong>{x.n}</strong> {x.t}</span>)}</div><button onClick={()=>goTo(4)}>Consultar próximos hitos <ArrowRight size={15}/></button></section><section><h3>Aportes por eje temático</h3>{citizenAxes.map(a=><div className="er-exec-axis" key={a.n}><span>Eje {a.n} · {a.label}</span><strong>{a.items.length}</strong><div><i style={{width:`${a.items.length/2*100}%`}}/></div></div>)}<button onClick={()=>goTo(2)}>Consultar participación <ArrowRight size={15}/></button></section></div>
+          <div className="er-exec-links"><button onClick={()=>goTo(3)}><Handshake size={19}/> Cooperación y reuniones <ArrowRight size={15}/></button><Link href="/agenda"><CalendarClock size={19}/> Agenda institucional <ArrowRight size={15}/></Link></div>
+        </div>}
         <div className="er-slide-stack">
           {pages.map((page,i)=><section key={slides[i].key} data-report-page={slides[i].key} className={`er-slide er-slide-${slides[i].key} ${index===i?'is-active':''}`}>
-            <div className="er-slide-top"><span className="er-document-tag"><Image src="/mia-logo.webp" alt="MIA" width={640} height={396} className="er-mia-brand" unoptimized/> INFORME DE MODERNIZACIÓN</span><span>MINAM</span></div>
+            <div className="er-slide-top"><span className="er-document-tag"><Image src="/mia-logo.webp" alt="MIA" width={640} height={396} className="er-mia-brand" unoptimized/> INFORME DE MODERNIZACIÓN</span><Image src="/minam.jpg" alt="Ministerio del Ambiente" width={180} height={50} className="er-official-brand" unoptimized/></div>
             {page}
             <footer className="er-slide-footer"><span>MINISTERIO DEL AMBIENTE · MODERNIZACIÓN INSTITUCIONAL</span><span>{String(i+1).padStart(2,'0')} / 05</span></footer>
           </section>)}
