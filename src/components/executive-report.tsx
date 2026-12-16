@@ -11,8 +11,6 @@ import {
   PieChart, Printer, ShieldCheck, Target, UsersRound, AlertTriangle,
   Building2, ExternalLink, Leaf, CalendarClock,
 } from 'lucide-react';
-import Aportes from './aportes';
-import type {AportesData} from '@/lib/aportes';
 import ReportDetailDrawer, { type ReportDetail } from './report-detail-drawer';
 import {
   cifrasOficiales, hitosHojaRuta, mesasReales,
@@ -181,7 +179,7 @@ function TablesSlide({mesa,setMesa,onOpen}:{mesa:number;setMesa:(id:number)=>voi
   </div>;
 }
 
-function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;aportes:AportesData}) {
+function DialogueSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   const max=Math.max(...dialogosRealizados.map(d=>d.asistentesReportados??0));
   return <div className="er-slide-body" data-report-slide="participacion">
     <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="Participación ciudadana" description="Espacios de diálogo y aportes por eje temático."/>
@@ -206,7 +204,6 @@ function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;apor
       </figure>)}
     </div>
     <CitizenSummary/>
-    {aportes.mode==='automatico'&&<Aportes initial={aportes} compact/>}
     <Caption>Asistencias acumuladas por encuentro.</Caption>
   </div>;
 }
@@ -276,7 +273,7 @@ function DecisionsSlide({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
   </div>;
 }
 
-export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
+export default function ExecutiveReport() {
   const [index,setIndex]=useState(0);
   const [mode,setMode]=useState<'presentacion'|'informe'>('informe');
   const [mesa,setMesa]=useState(1);
@@ -288,10 +285,10 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
   const pages = useMemo(()=>[
     <Overview key="panorama" onOpen={openDetail}/>,
     <TablesSlide key="mesas" mesa={mesa} setMesa={setMesa} onOpen={openDetail}/>,
-    <DialogueSlide key="participacion" onOpen={openDetail} aportes={aportes}/>,
+    <DialogueSlide key="participacion" onOpen={openDetail}/>,
     <CooperationSlide key="cooperacion" organismo={organismo} setOrganismo={setOrganismo} onOpen={openDetail}/>,
     <DecisionsSlide key="decisiones" onOpen={openDetail}/>,
-  ],[mesa,organismo,openDetail,aportes]);
+  ],[mesa,organismo,openDetail]);
   const goTo=(i:number)=>setIndex(Math.max(0,Math.min(slides.length-1,i)));
 
   useEffect(()=>{
@@ -317,7 +314,7 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
     </header>
-    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. El consolidado de aportes ciudadanos corresponde al archivo proporcionado; la consulta automática de Google Sheets, cuando esté habilitada, se presenta por separado. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
+    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. El consolidado de aportes ciudadanos corresponde al archivo proporcionado. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
     <div className="er-workspace">
       <aside className="er-rail" aria-label="Navegación del reporte">
         <p className="er-rail-heading">SECCIONES</p>
