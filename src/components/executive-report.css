@@ -488,3 +488,16 @@
 [data-testid="aportes-en-participacion"] select{max-width:100%;text-overflow:ellipsis}
 [data-testid="aportes-en-participacion"] article{overflow-wrap:anywhere}
 @media print{[data-testid="aportes-en-participacion"]{display:none!important}}
+
+.er-citizen{margin-top:14px;border:1px solid #dce7df;border-radius:12px;padding:14px;background:#fbfdfb}
+.er-citizen-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.er-citizen-head h3{font-size:16px;font-weight:800;color:#173f35}.er-citizen-head p,.er-citizen-note{font-size:11px;color:#52665c}
+.er-citizen-count{font-size:12px;color:#173f35;white-space:nowrap}.er-citizen-count strong{font-size:24px;font-weight:850}.er-citizen-count span{color:#52665c}
+.er-citizen-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.er-citizen-axes details{border:1px solid #dce7df;border-radius:6px;min-width:0;background:white}
+.er-citizen-axes summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px;font-size:12px;color:#173f35}
+.er-citizen-axes summary::-webkit-details-marker{display:none}.er-citizen-axes summary span{flex:1;min-width:0;overflow-wrap:anywhere}.er-citizen-axes summary strong{font-weight:800}.er-citizen-axes summary svg{flex-shrink:0}
+.er-citizen-items{padding:0 10px 8px;font-size:12px;line-height:1.5;color:#334b41}.er-citizen-items p{border-top:1px solid #dce7df;padding-top:6px;margin-top:6px}
+.er-citizen-note{margin-top:8px}.er-citizen-overview{font-size:13px!important;margin-top:8px!important}
+@media(max-width:700px){.er-citizen-axes{grid-template-columns:1fr}}
+@media print{.er-citizen{padding:7px!important;margin-top:5px!important}.er-citizen-head{margin-bottom:4px!important}.er-citizen-head h3{font-size:13px!important}.er-citizen-axes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}.er-citizen-axes summary{padding:4px!important;font-size:10px!important}.er-citizen-items,.er-citizen-axes summary svg{display:none!important}.er-citizen-note{margin-top:3px!important}.er-slide-body[data-report-slide="participacion"] .er-photo-grid{display:none!important}}

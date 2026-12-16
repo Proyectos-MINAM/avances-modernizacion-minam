@@ -28,6 +28,22 @@ const slides = [
   { key:'decisiones',short:'Decisiones',label:'Próximos hitos',icon:Flag },
 ] as const;
 
+const citizenAxes = [
+  {n:1,label:'Gobernanza ambiental',items:['Incorporar el enfoque de derechos humanos, la progresividad ambiental, la consulta previa y la interculturalidad; fortalecer la rectoría del MINAM, la prevención de riesgos, las capacidades de fiscalización y la transparencia y participación en la reforma.']},
+  {n:2,label:'Servicios al ciudadano y simplificación administrativa',items:['Utilizar sistemas tecnológicos para mejorar los servicios y la gestión administrativa.']},
+  {n:7,label:'Optimización del proceso de certificación ambiental',items:['Evaluar y aprobar metodologías estandarizadas para herramientas digitales de cadenas de valor y reducción de huella de carbono, facilitando su uso y reduciendo costos.','Atender la superposición de permisos, los costos de certificación y la falta de marcos normativos diferenciados para negocios verdes.']},
+  {n:9,label:'Trabajo articulado contra economías ilegales',items:['Promover la regularización de negocios y empresas a nivel nacional para fortalecer su competitividad.']},
+  {n:10,label:'Optimización de la fiscalización ambiental',items:['Supervisar daños ambientales ocasionados por empresas privadas, orientar el diálogo y promover la recuperación de áreas afectadas para evitar contaminación.']},
+];
+const citizenTotal=citizenAxes.reduce((n,a)=>n+a.items.length,0);
+
+function CitizenSummary(){
+  return <section className="er-citizen" data-testid="citizen-summary">
+    <div className="er-citizen-head"><div><h3>Aportes ciudadanos por eje temático</h3><p>Consolidado del formulario de participación ciudadana</p></div><div className="er-citizen-count"><strong>{citizenTotal}</strong> aportes <span>· {citizenAxes.length} ejes</span></div></div>
+    <div className="er-citizen-axes">{citizenAxes.map(a=><details key={a.n} data-citizen-axis={a.n}><summary><span>Eje {a.n} · {a.label}</span><strong>{a.items.length}</strong><ChevronDown size={15}/></summary><div className="er-citizen-items">{a.items.map((item,i)=><p key={i}>{item}</p>)}</div></details>)}</div>
+    <p className="er-citizen-note">Resúmenes de las propuestas recibidas, sin datos personales.</p>
+  </section>;
+}
 const total = hitosHojaRuta.length;
 const realizados = hitosHojaRuta.filter(h=>h.tipo==='Realizado').length;
 const enCurso = hitosHojaRuta.filter(h=>h.tipo==='En Curso').length;
@@ -87,7 +103,7 @@ function Overview({onOpen}:{onOpen:(detail:ReportDetail)=>void}) {
       <div className="er-hero-content">
         <div className="er-hero-kicker"><span/> MODERNIZACIÓN DEL SECTOR AMBIENTE</div>
         <h2>Avances del proceso de modernización</h2>
-        <p>Seguimiento de hitos, mesas de trabajo y participación ciudadana.</p>
+        <p>Seguimiento de hitos, mesas de trabajo y participación ciudadana.</p><p className="er-citizen-overview"><strong>{citizenTotal} aportes ciudadanos</strong> · {citizenAxes.length} ejes temáticos</p>
         <div className="er-hero-bottom">
           <span><CalendarClock size={18}/> Plazo normativo: 120 días</span>
           <span><Leaf size={18}/> D.S. N.° 012-2026-MINAM</span>
@@ -168,7 +184,7 @@ function TablesSlide({mesa,setMesa,onOpen}:{mesa:number;setMesa:(id:number)=>voi
 function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;aportes:AportesData}) {
   const max=Math.max(...dialogosRealizados.map(d=>d.asistentesReportados??0));
   return <div className="er-slide-body" data-report-slide="participacion">
-    <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="Espacios de diálogo" description="Encuentros y asistencia por grupo de actores."/>
+    <SectionHeading eyebrow="03 · PARTICIPACIÓN" number="03" title="Participación ciudadana" description="Espacios de diálogo y aportes por eje temático."/>
     <div className="er-dialogue-top">
       <div className="er-dialogue-big"><span className="er-tiny-label">PARTICIPACIONES REPORTADAS</span><strong>{participaciones}</strong><p>7 encuentros realizados</p>
         <div className="er-tag-row"><span><CheckCircle2 size={14}/> {dialogosRealizados.length} realizados</span><span><CalendarDays size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Programado').length} programados</span><span><AlertTriangle size={14}/> {espaciosDialogoReales.filter(x=>x.estado==='Por confirmar').length} por confirmar</span></div>
@@ -189,6 +205,7 @@ function DialogueSlide({onOpen,aportes}:{onOpen:(detail:ReportDetail)=>void;apor
         <figcaption><Images size={14}/>{photo.caption}</figcaption>
       </figure>)}
     </div>
+    <CitizenSummary/>
     {aportes.mode==='automatico'&&<Aportes initial={aportes} compact/>}
     <Caption>Asistencias acumuladas por encuentro.</Caption>
   </div>;
@@ -285,7 +302,7 @@ export default function ExecutiveReport({aportes}:{aportes:AportesData}) {
         <button type="button" className="er-print-button" data-testid="report-print" onClick={()=>window.print()}><Printer size={18}/><span>Imprimir / PDF</span></button>
       </div>
     </header>
-    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. El bloque de aportes en participación ciudadana consulta Google Sheets y tiene su propio corte de actualización. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
+    {infoOpen && <section className="er-info-panel"><strong><ShieldCheck size={17}/> Fuentes y alcance de los datos</strong><p>Los indicadores proceden de los registros del proceso de modernización, con corte documental {auditCutoff}. El consolidado de aportes ciudadanos corresponde al archivo proporcionado; la consulta automática de Google Sheets, cuando esté habilitada, se presenta por separado. La información de seguimiento debe contrastarse con las actas institucionales; el reporte no sustituye su validación. El botón Imprimir / PDF abre las opciones de impresión del navegador.</p><div><a href={processSources.cronograma.url} target="_blank" rel="noopener noreferrer">Cronograma v3 <ExternalLink size={13}/></a><a href={processSources.bid.url} target="_blank" rel="noopener noreferrer">Presentación 04/12 <ExternalLink size={13}/></a></div></section>}
     <div className="er-workspace">
       <aside className="er-rail" aria-label="Navegación del reporte">
         <p className="er-rail-heading">LAS CINCO VISTAS</p>
